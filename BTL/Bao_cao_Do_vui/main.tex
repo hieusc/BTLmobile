@@ -1,0 +1,393 @@
+\documentclass[12pt,a4paper,oneside]{article}
+\usepackage[left=3cm,right=2cm,top=2.5cm,bottom=2.5cm]{geometry}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage[T5]{fontenc}
+\else
+  \usepackage{fontspec}
+  \IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{TeX Gyre Termes}}
+\fi
+\usepackage{array,longtable,graphicx,indentfirst,setspace}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={Đố vui — Lập trình ứng dụng di động},pdfauthor={Nguyễn Minh Huy và Tạ Trung Hiếu}}
+\urlstyle{same}
+\renewcommand{\contentsname}{MỤC LỤC}
+\renewcommand{\listtablename}{DANH MỤC BẢNG}
+\renewcommand{\listfigurename}{DANH MỤC HÌNH}
+\renewcommand{\tablename}{Bảng}
+\renewcommand{\figurename}{Hình}
+\setlength{\parindent}{1cm}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{3em}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.25}
+\setcounter{tocdepth}{3}
+\setcounter{secnumdepth}{3}
+\newcommand{\chuong}[1]{\clearpage\refstepcounter{section}\phantomsection\addcontentsline{toc}{section}{CHƯƠNG \thesection. #1}\begin{center}{\large\bfseries CHƯƠNG \thesection. #1}\end{center}\nopagebreak}
+\newcommand{\mucdau}[1]{\clearpage\phantomsection\addcontentsline{toc}{section}{#1}\begin{center}{\large\bfseries #1}\end{center}\nopagebreak}
+\begin{document}
+\begin{titlepage}
+\centering
+\setlength{\fboxsep}{9pt}
+\setlength{\fboxrule}{1.1pt}
+\fbox{\begin{minipage}[c][0.935\textheight][c]{0.92\textwidth}
+\centering
+{\large\bfseries TRƯỜNG ĐẠI HỌC THĂNG LONG\par}
+{\large\bfseries KHOA CÔNG NGHỆ THÔNG TIN\par}
+\rule{5cm}{0.6pt}
+\vspace{2.1cm}
+
+{\LARGE\bfseries BÁO CÁO BÀI TẬP LỚN\par}
+\vspace{3mm}
+{\large\bfseries HỌC PHẦN LẬP TRÌNH ỨNG DỤNG DI ĐỘNG\par}
+\vspace{2.15cm}
+{\large\bfseries ĐỀ TÀI\par}
+\vspace{4mm}
+{\LARGE\bfseries XÂY DỰNG ỨNG DỤNG ĐỐ VUI\par}
+{\LARGE\bfseries TRÊN NỀN TẢNG ANDROID\par}
+\vspace{2.3cm}
+\begin{tabular}{@{}ll@{}}
+\textbf{Giảng viên hướng dẫn} & Nguyễn Hùng Cường\\
+\textbf{Lớp học phần} & 261CS31801\\
+\textbf{Sinh viên thực hiện} & Nguyễn Minh Huy \enspace A49877\\
+& Tạ Trung Hiếu \enspace A50001
+\end{tabular}
+\vspace{2.3cm}
+
+\textbf{Hà Nội, năm 2026}
+\end{minipage}}
+\end{titlepage}
+\pagenumbering{roman}
+\tableofcontents
+\clearpage
+\listoftables
+\clearpage
+\pagenumbering{arabic}
+\setstretch{1.3}
+\mucdau{LỜI MỞ ĐẦU}
+Trong một lượt đố vui trên điện thoại, người chơi cần đọc được câu hỏi, chọn một trong bốn phương án và biết ngay mình vừa được cộng bao nhiêu điểm. Nếu trả lời đúng ba câu rồi sai ở câu thứ tư mà kết quả lại hiển thị 0 điểm, người chơi khó phân biệt đó là luật của trò chơi hay lỗi ứng dụng. Từ tình huống này, nhóm chọn cách hiển thị riêng điểm thưởng của câu hiện tại và tổng điểm đã tích lũy.
+
+Đề tài xây dựng ứng dụng Đố vui trên nền tảng Android, với hai chế độ sử dụng chung giao diện trả lời nhưng khác nhau về nội dung và cách tính điểm. Leo thang trí tuệ tăng dần độ khó qua 15 bậc. Đuổi hình bắt chữ kết hợp hình gợi ý với đố mẹo, ca dao và tục ngữ. Sau mỗi lượt, người chơi có thể xem kết quả, chơi lại hoặc đối chiếu thành tích trên bảng xếp hạng.
+
+Nhóm thực hiện đề tài trong học phần Lập trình ứng dụng di động, lớp 261CS31801, dưới sự hướng dẫn của giảng viên Nguyễn Hùng Cường. Báo cáo trình bày các yêu cầu, thiết kế dữ liệu, quá trình cài đặt và kết quả kiểm thử trên máy ảo Android.
+
+\chuong{TỔNG QUAN ĐỀ TÀI}
+\subsection{Lý do chọn đề tài}
+Một câu hỏi có bốn phương án là bài toán phù hợp để thực hành xử lý sự kiện, chuyển màn hình và lưu trữ dữ liệu trên Android. Hai thao tác chạm liên tiếp hoặc việc tạm rời ứng dụng khi đồng hồ sắp về 0 đều có thể làm sai điểm nếu trạng thái câu hỏi chưa được kiểm soát. Trò chơi vì vậy vừa có mục đích giải trí, vừa tạo điều kiện để nhóm kiểm chứng các kiến thức của học phần.
+
+Nhóm lựa chọn cả câu hỏi kiến thức và câu hỏi dựa vào hình ảnh. Ở chế độ thứ nhất, người chơi cần vượt qua những bậc khó dần. Ở chế độ thứ hai, người chơi dựa vào hình để nhận ra câu nói dân gian hoặc giải một tình huống đố mẹo.
+
+\subsection{Mục tiêu của đề tài}
+Xây dựng một ứng dụng mà người chơi có thể hoàn thành trọn vẹn một lượt từ lúc đăng nhập đến khi nhận điểm. Mỗi câu có một đáp án đúng duy nhất. Khi người chơi chạm vào một phương án, ứng dụng khóa cả bốn nút, công bố kết quả và chỉ cộng điểm một lần.
+
+Ngoài việc tạo đề, ứng dụng phải phân biệt điểm của một lượt với kỷ lục của tài khoản. Một lượt chơi thấp điểm vẫn được ghi lại trên máy nhưng không được làm giảm kỷ lục trực tuyến. Thông báo kết quả cần phân biệt trường hợp đã lưu trên thiết bị với trường hợp đã đồng bộ lên máy chủ.
+
+\subsection{Đối tượng và phạm vi nghiên cứu}
+Ứng dụng dành cho người dùng Android từ API 24, hiển thị theo chiều dọc và sử dụng tiếng Việt. Phiên bản hiện tại hỗ trợ chơi đơn, đăng nhập bằng email và mật khẩu, lưu kết quả trên thiết bị và xem Top 5 trực tuyến. Dữ liệu câu hỏi nằm trong mã nguồn và không yêu cầu tải về sau khi đăng nhập.
+
+Nhóm chưa triển khai thi đấu trực tiếp giữa nhiều người, trang quản trị ngân hàng câu hỏi hoặc cơ chế xác minh từng đáp án trên máy chủ. Khi thay đổi nội dung câu hỏi, nhóm cần biên dịch và phát hành bản ứng dụng mới.
+
+\subsection{Phương pháp thực hiện}
+Nhóm xác định các tình huống sử dụng, thiết kế luồng màn hình và phân tách luật chơi khỏi giao diện. Các phép tính điểm và cách chọn câu được kiểm thử bằng JUnit. Những thao tác liên quan đến bộ đếm thời gian, bố cục và dữ liệu SQLite được kiểm tra trên máy ảo.
+
+\chuong{CƠ SỞ LÝ THUYẾT}
+\subsection{Nền tảng Android và công cụ phát triển}
+\subsubsection{Android Studio, Java và XML}
+Ứng dụng được viết bằng Java và dùng XML để mô tả các thành phần giao diện. Ví dụ, thẻ chọn chế độ được khai báo trong man\_hinh\_trang\_chu.xml. Khi người chơi chạm vào thẻ, lớp ManHinhTrangChu tạo Intent và chuyển mã chế độ cho màn chơi. Nhờ tách bố cục khỏi mã xử lý, nhóm có thể thay đổi khoảng cách giữa các thẻ mà không tác động đến cách tính điểm.
+
+\subsubsection{Vòng đời Activity}
+Activity là thành phần cung cấp một màn hình để người dùng tương tác [1]. Ứng dụng có bảy màn hình chính. Mỗi màn hình đảm nhận một công việc như xác thực tài khoản, tổ chức lượt chơi hoặc hiển thị kết quả.
+
+Trên màn chơi, ứng dụng phải tạm ngừng đồng hồ khi cửa sổ mất tiêu điểm do người dùng rời ứng dụng. Khi quay lại, ứng dụng kiểm tra xem người chơi đang chọn đáp án, đã khóa đáp án hay vừa xem kết quả để thực hiện đúng bước tiếp theo. Nếu đã công bố kết quả, ứng dụng không cộng lại điểm.
+
+\subsection{Lưu trữ dữ liệu trên thiết bị}
+\subsubsection{SQLite}
+SQLite cho phép lưu các bản ghi trong bảng và truy vấn tại thiết bị [2]. Mỗi lượt chơi hoàn thành tạo một dòng trong bảng bang\_diem. Khi người chơi cần xem kỷ lục, ứng dụng có thể tìm giá trị lớn nhất theo tài khoản và chế độ mà không phải xóa những kết quả thấp hơn.
+
+\subsubsection{SharedPreferences}
+SharedPreferences lưu các cặp khóa và giá trị [8]. Trong ứng dụng, lựa chọn bật âm thanh là một giá trị đúng hoặc sai. Mã các câu đã đưa vào đề được lưu theo danh sách có thứ tự để phần tạo đề nhận biết câu cũ sau khi ứng dụng được mở lại.
+
+\subsection{Các dịch vụ Firebase}
+\subsubsection{Firebase Authentication}
+Firebase Authentication cung cấp chức năng tạo tài khoản, xác thực bằng email và mật khẩu, gửi thư đặt lại mật khẩu và quản lý phiên đăng nhập [3]. Mỗi tài khoản có mã UID. Ứng dụng dùng mã này để phân biệt hai người chơi đặt cùng tên hoặc nhận diện một người sau khi đổi tên hiển thị.
+
+\subsubsection{Cloud Firestore}
+Cloud Firestore lưu dữ liệu trong tài liệu và bộ sưu tập. Khi một lượt kết thúc, ứng dụng đọc kỷ lục của người chơi trong một giao dịch, so sánh với điểm mới rồi cập nhật các trường liên quan. Nếu tài liệu thay đổi trong lúc xử lý, Firebase có thể thực hiện lại giao dịch. Giao dịch cần kết nối mạng [4].
+
+Khi xem bảng xếp hạng, ứng dụng đăng ký nhận thông báo thay đổi từ truy vấn Top 5 [5]. Nếu người chơi đổi bộ lọc hoặc rời màn hình, ứng dụng gỡ đăng ký cũ để kết quả trước đó không che mất nội dung mới.
+
+\chuong{PHÂN TÍCH VÀ THIẾT KẾ HỆ THỐNG}
+\subsection{Yêu cầu chức năng}
+\subsubsection{Xác định tác nhân}
+Người chơi là tác nhân trực tiếp sử dụng ứng dụng. Hai dịch vụ bên ngoài là Firebase Authentication và Cloud Firestore. Hoạt động nhận diện người chơi do dịch vụ xác thực xử lý. Dữ liệu kỷ lục được đọc và ghi qua Firestore. SQLite và SharedPreferences nằm trong thiết bị, vì vậy chúng được xem là thành phần nội bộ.
+
+\begingroup\setstretch{1.07}\small
+\begin{longtable}{|>{\raggedright\arraybackslash}p{3.60cm}|>{\raggedright\arraybackslash}p{11.60cm}|}
+\caption{Các thành phần tham gia}\\\hline
+\textbf{Thành phần} & \textbf{Vai trò} \\ \hline
+\endfirsthead
+\hline \textbf{Thành phần} & \textbf{Vai trò} \\ \hline
+\endhead
+Người chơi & Đăng ký tài khoản, đăng nhập, chọn chế độ, trả lời, dừng lượt, xem điểm và chỉnh hồ sơ. \\ \hline
+Firebase Authentication & Xác thực email và mật khẩu, cấp UID, lưu tên hiển thị và gửi thư đặt lại mật khẩu. \\ \hline
+Cloud Firestore & Lưu kỷ lục theo UID, trả về tối đa năm hồ sơ có điểm cao nhất theo bộ lọc. \\ \hline
+SQLite & Lưu từng lượt chơi trên thiết bị, kể cả khi không thể kết nối dịch vụ. \\ \hline
+SharedPreferences & Ghi lựa chọn âm thanh, mã các câu đã xuất hiện theo chế độ và độ khó. \\ \hline
+\end{longtable}
+\endgroup
+\subsubsection{Các chức năng chính}
+Khi mở ứng dụng, người chơi có phiên đăng nhập hợp lệ được đưa thẳng tới trang chủ. Tại đây, người chơi chọn một trong hai chế độ, mở bảng xếp hạng hoặc truy cập cài đặt. Thẻ chế độ hiển thị tên và kỷ lục để người chơi có thể chọn nhanh.
+
+\begingroup\setstretch{1.07}\small
+\begin{longtable}{|>{\raggedright\arraybackslash}p{1.60cm}|>{\raggedright\arraybackslash}p{4.10cm}|>{\raggedright\arraybackslash}p{9.10cm}|}
+\caption{Nhóm chức năng chính}\\\hline
+\textbf{Mã} & \textbf{Chức năng} & \textbf{Kết quả mong đợi} \\ \hline
+\endfirsthead
+\hline \textbf{Mã} & \textbf{Chức năng} & \textbf{Kết quả mong đợi} \\ \hline
+\endhead
+CN01 & Xác thực & Đăng ký, đăng nhập và lấy lại mật khẩu qua email. \\ \hline
+CN02 & Tạo đề & Chọn đủ câu và xáo trộn bốn lựa chọn của mỗi câu. \\ \hline
+CN03 & Chơi & Khóa đáp án, hiển thị kết quả và cập nhật điểm. \\ \hline
+CN04 & Chốt lượt & Ghi điểm, thông báo trạng thái đồng bộ, cho phép chơi lại. \\ \hline
+CN05 & Xếp hạng & Chọn nguồn dữ liệu và lọc theo chế độ. \\ \hline
+CN06 & Cài đặt & Đổi tên, điều chỉnh âm thanh, xem luật và đăng xuất. \\ \hline
+\end{longtable}
+\endgroup
+\subsection{Yêu cầu phi chức năng}
+Các nút đáp án phải có đủ chỗ cho một câu ca dao dài. Trên màn hình hẹp, nội dung được phép xuống dòng và cuộn theo chiều dọc. Khi công bố, ứng dụng kết hợp màu nền với dòng chữ báo kết quả để người chơi biết mình đúng, sai hay hết giờ.
+
+Việc ghi và truy vấn dữ liệu trên máy chạy ở luồng nền. Nếu giao dịch trực tuyến không hoàn tất, người chơi vẫn nhận được kết quả đã lưu trên thiết bị. Ứng dụng không đưa mật khẩu vào bảng điểm, không gửi email lên bảng xếp hạng và không lấy tên hiển thị làm khóa tài khoản.
+
+\subsection{Đặc tả các ca sử dụng}
+\subsubsection{Đăng ký và đăng nhập}
+\begingroup\setstretch{1.07}\small
+\begin{longtable}{|>{\raggedright\arraybackslash}p{3.60cm}|>{\raggedright\arraybackslash}p{11.60cm}|}
+\caption{Ca sử dụng đăng ký và đăng nhập}\\\hline
+\textbf{Thuộc tính} & \textbf{Nội dung} \\ \hline
+\endfirsthead
+\hline \textbf{Thuộc tính} & \textbf{Nội dung} \\ \hline
+\endhead
+Tác nhân & Người chơi, Firebase Authentication. \\ \hline
+Điều kiện đầu & Chưa có phiên đăng nhập trên thiết bị. \\ \hline
+Luồng chính & Mở ứng dụng, nhập email và mật khẩu, xác nhận đăng nhập. Dịch vụ trả về tài khoản hợp lệ và ứng dụng mở trang chủ. \\ \hline
+Luồng thay thế & Nếu chưa có tài khoản, người chơi đăng ký. Nếu quên mật khẩu, người chơi yêu cầu gửi liên kết đến email đã đăng ký. \\ \hline
+Ngoại lệ & Thông tin nhập không hợp lệ hoặc mất kết nối. Màn hình hiển thị lỗi và cho phép nhập lại. \\ \hline
+Kết quả & Ứng dụng nhận được mã UID để nhận diện người chơi. \\ \hline
+\end{longtable}
+\endgroup
+\subsubsection{Chơi và chốt điểm}
+\begingroup\setstretch{1.07}\small
+\begin{longtable}{|>{\raggedright\arraybackslash}p{3.60cm}|>{\raggedright\arraybackslash}p{11.60cm}|}
+\caption{Ca sử dụng chơi và chốt điểm}\\\hline
+\textbf{Thuộc tính} & \textbf{Nội dung} \\ \hline
+\endfirsthead
+\hline \textbf{Thuộc tính} & \textbf{Nội dung} \\ \hline
+\endhead
+Tác nhân & Người chơi. \\ \hline
+Điều kiện đầu & Người chơi đã vào trang chủ. \\ \hline
+Luồng chính & Chọn chế độ, nhận đề, đọc câu hỏi, chọn một phương án. Nếu đúng, ứng dụng cộng điểm và chuyển câu. Khi hoàn thành, ứng dụng chốt lượt. \\ \hline
+Luồng thay thế & Bấm Dừng rồi xác nhận để giữ điểm hiện tại. Hủy hộp thoại để tiếp tục trả lời. \\ \hline
+Ngoại lệ & Trả lời sai hoặc hết giờ. Ứng dụng chỉ giữ tổng điểm đã đạt được. \\ \hline
+Kết quả & Điểm được ghi tại thiết bị và chuyển sang màn kết quả. \\ \hline
+\end{longtable}
+\endgroup
+\subsubsection{Xem bảng xếp hạng}
+\begingroup\setstretch{1.07}\small
+\begin{longtable}{|>{\raggedright\arraybackslash}p{3.60cm}|>{\raggedright\arraybackslash}p{11.60cm}|}
+\caption{Ca sử dụng xem bảng xếp hạng}\\\hline
+\textbf{Thuộc tính} & \textbf{Nội dung} \\ \hline
+\endfirsthead
+\hline \textbf{Thuộc tính} & \textbf{Nội dung} \\ \hline
+\endhead
+Tác nhân & Người chơi, Cloud Firestore. \\ \hline
+Điều kiện đầu & Có thể mở bảng xếp hạng từ trang chủ hoặc màn kết quả. \\ \hline
+Luồng chính & Chọn nguồn trực tuyến hoặc trên máy, chọn bộ lọc và xem danh sách tối đa năm người chơi. \\ \hline
+Ngoại lệ & Nếu chưa có kết quả, ứng dụng thông báo danh sách trống. Khi mất mạng, ứng dụng có thể hiển thị dữ liệu đã lưu tạm. \\ \hline
+Kết quả & Hiển thị đúng danh sách của nguồn dữ liệu và chế độ đã chọn. \\ \hline
+\end{longtable}
+\endgroup
+\subsection{Thiết kế luồng xử lý}
+\subsubsection{Luồng điều hướng}
+Từ trang chủ, người chơi có thể đi đến màn chơi, màn cài đặt hoặc màn xếp hạng. Khi hoàn tất lượt, màn kết quả cung cấp ba lựa chọn gồm chơi lại, xem bảng xếp hạng và về trang chủ. Chơi lại tạo một đề mới trong cùng chế độ. Đăng xuất đưa người chơi về màn đăng nhập và xóa các màn yêu cầu xác thực khỏi ngăn xếp điều hướng.
+
+\begin{center}\fbox{\begin{minipage}{0.87\linewidth}\centering Đăng nhập $\longrightarrow$ Trang chủ $\longrightarrow$ Chọn chế độ\\ $\downarrow$ \\ Chơi $\longrightarrow$ Chốt điểm $\longrightarrow$ Xem kết quả\\ $\downarrow$ \\ Chơi lại $\quad|\quad$ Xếp hạng $\quad|\quad$ Trang chủ\end{minipage}}\end{center}
+\subsubsection{Trạng thái của một câu hỏi}
+Trước khi có lựa chọn, đồng hồ đếm ngược và bốn nút đều nhận sự kiện. Khi người chơi chọn đáp án, ứng dụng dừng đồng hồ và khóa các nút. Nếu hết thời gian trước khi người chơi chọn, vị trí được chọn giữ giá trị $-$1. Hai nhánh đều đi qua bước công bố nên không thể đồng thời tính một câu vừa đúng vừa hết giờ.
+
+\begingroup\setstretch{1.07}\small
+\begin{longtable}{|>{\raggedright\arraybackslash}p{3.40cm}|>{\raggedright\arraybackslash}p{5.60cm}|>{\raggedright\arraybackslash}p{5.80cm}|}
+\caption{Trạng thái xử lý câu hỏi}\\\hline
+\textbf{Trạng thái} & \textbf{Sự kiện} & \textbf{Cách xử lý} \\ \hline
+\endfirsthead
+\hline \textbf{Trạng thái} & \textbf{Sự kiện} & \textbf{Cách xử lý} \\ \hline
+\endhead
+Chờ trả lời & Hiển thị câu mới & Bật đồng hồ và mở bốn nút đáp án. \\ \hline
+Đã khóa & Chạm vào một đáp án & Dừng đồng hồ, đổi màu lựa chọn, bỏ qua thao tác chạm tiếp theo. \\ \hline
+Đã công bố & So sánh đáp án & Tô màu đáp án đúng, cập nhật điểm nếu đúng. \\ \hline
+Chuyển bước & Đã hiện kết quả & Mở câu mới hoặc chốt lượt. \\ \hline
+\end{longtable}
+\endgroup
+\subsection{Thiết kế dữ liệu}
+\subsubsection{Thông tin câu hỏi}
+Mỗi đối tượng CauHoi mang độ khó, chủ đề, chuỗi hình gợi ý, nội dung câu hỏi, một đáp án đúng và ba phương án nhiễu. Hàm khởi tạo xáo trộn các lựa chọn. Mã nhận diện được tạo từ gợi ý, nội dung và đáp án đúng nên không thay đổi khi thứ tự A, B, C, D thay đổi.
+
+\subsubsection{Bảng điểm SQLite}
+Tệp game.db lưu bảng bang\_diem. Một người có thể có nhiều lượt chơi. Mỗi lượt lưu điểm cuối cùng, chế độ và thời gian, cho phép ứng dụng tính kỷ lục mà vẫn giữ được các lần chơi trước.
+
+\begingroup\setstretch{1.07}\small
+\begin{longtable}{|>{\raggedright\arraybackslash}p{4.10cm}|>{\raggedright\arraybackslash}p{2.60cm}|>{\raggedright\arraybackslash}p{8.10cm}|}
+\caption{Cấu trúc bảng bang\_diem}\\\hline
+\textbf{Trường} & \textbf{Kiểu} & \textbf{Ý nghĩa} \\ \hline
+\endfirsthead
+\hline \textbf{Trường} & \textbf{Kiểu} & \textbf{Ý nghĩa} \\ \hline
+\endhead
+ma & INTEGER & Khóa chính của lượt chơi. \\ \hline
+ma\_nguoi\_dung & TEXT & UID tài khoản, cho phép trống với dữ liệu cũ. \\ \hline
+ten\_nguoi\_choi & TEXT & Tên hiển thị tại thời điểm ghi điểm. \\ \hline
+che\_do & TEXT & Mã do\_chu hoặc duoi\_hinh. \\ \hline
+diem & INTEGER & Điểm cuối cùng đã chốt. \\ \hline
+thoi\_gian\_choi & INTEGER & Thời điểm lưu lượt. \\ \hline
+\end{longtable}
+\endgroup
+\subsubsection{Bộ sưu tập trên Cloud Firestore}
+Đường dẫn bang\_xep\_hang/\{uid\} xác định duy nhất tài liệu của một tài khoản. Mỗi tài liệu có thể chứa kỷ lục của từng chế độ và thông tin về điểm cao nhất trong cả hai chế độ.
+
+\begingroup\setstretch{1.07}\small
+\begin{longtable}{|>{\raggedright\arraybackslash}p{5.40cm}|>{\raggedright\arraybackslash}p{9.80cm}|}
+\caption{Các trường của tài liệu xếp hạng}\\\hline
+\textbf{Trường} & \textbf{Ý nghĩa} \\ \hline
+\endfirsthead
+\hline \textbf{Trường} & \textbf{Ý nghĩa} \\ \hline
+\endhead
+tenNguoiChoi & Tên hiển thị của tài khoản, tối đa 20 ký tự. \\ \hline
+diemLeoThang, thoiGianLeoThang & Điểm tốt nhất và thời điểm đạt kỷ lục Leo thang. \\ \hline
+diemDuoiHinh, thoiGianDuoiHinh & Điểm tốt nhất và thời điểm đạt kỷ lục Đuổi hình. \\ \hline
+diemCaoNhat, cheDoCaoNhat, thoiGianCaoNhat & Điểm cao nhất giữa hai chế độ, chế độ tương ứng và thời điểm ghi nhận. \\ \hline
+\end{longtable}
+\endgroup
+Với bộ lọc tất cả, ứng dụng so sánh điểm thô. Ví dụ, người chơi đạt 400 điểm ở Leo thang sẽ đứng trước người đạt 300 điểm ở Đuổi hình dù số câu trả lời đúng có thể ít hơn. Hai bộ lọc riêng vì vậy phù hợp hơn khi so sánh khả năng của người chơi trong từng chế độ.
+
+\chuong{CÀI ĐẶT VÀ KẾT QUẢ THỰC HIỆN}
+\subsection{Môi trường triển khai}
+\begingroup\setstretch{1.07}\small
+\begin{longtable}{|>{\raggedright\arraybackslash}p{5.10cm}|>{\raggedright\arraybackslash}p{10.10cm}|}
+\caption{Môi trường phát triển ứng dụng}\\\hline
+\textbf{Thành phần} & \textbf{Công nghệ sử dụng} \\ \hline
+\endfirsthead
+\hline \textbf{Thành phần} & \textbf{Công nghệ sử dụng} \\ \hline
+\endhead
+Môi trường phát triển & Android Studio, Gradle và Android SDK. \\ \hline
+Ngôn ngữ & Java 11, XML. \\ \hline
+Nền tảng & Android, API tối thiểu 24 và API mục tiêu 37. \\ \hline
+Giao diện & Material Components, RecyclerView. \\ \hline
+Dữ liệu & SQLite, SharedPreferences, Cloud Firestore. \\ \hline
+Xác thực & Firebase Authentication với email và mật khẩu. \\ \hline
+Kiểm thử & JUnit, AndroidX Test, máy ảo Android API 37. \\ \hline
+\end{longtable}
+\endgroup
+Ứng dụng có mã gói com.example.btl. Tên hiển thị được khai báo tại tài nguyên app\_name với giá trị Đố vui. Việc sửa tên hiển thị không yêu cầu thay đổi mã gói, cơ sở dữ liệu hoặc tài khoản đã đăng ký.
+
+\subsection{Cài đặt chức năng xác thực}
+Khi đăng ký, ứng dụng yêu cầu tên hiển thị, email, mật khẩu và mật khẩu xác nhận. Tên được giới hạn ở 20 ký tự. Ứng dụng kiểm tra định dạng email, độ dài tối thiểu sáu ký tự của mật khẩu và sự khớp nhau của hai lần nhập trước khi gọi dịch vụ.
+
+Khi đăng nhập thành công, màn hình trang chủ đọc tên hiển thị và UID từ tài khoản hiện tại. Nếu người chơi quên mật khẩu, ứng dụng yêu cầu email để gửi liên kết đặt lại. Người dùng thay đổi mật khẩu qua liên kết do dịch vụ xác thực gửi.
+
+\subsection{Cài đặt chức năng chơi}
+\subsubsection{Tạo đề theo chủ đề và lịch sử}
+Leo thang có 210 câu thuộc 21 chủ đề, gồm 70 câu dễ, 70 câu trung bình và 70 câu khó. Mỗi lượt lấy 5 câu ở mỗi mức theo thứ tự từ dễ đến khó. Với một kho chưa có lịch sử, mỗi nhóm 70 câu đủ cho 14 lượt trước khi cần dùng lại câu cũ.
+
+Đuổi hình có 18 câu đố mẹo, 18 câu tục ngữ và 14 câu ca dao. Mỗi lượt lấy 10 câu. Nếu chưa có lịch sử và kho không thay đổi, người chơi nhận được 5 bộ đề trước khi bắt đầu vòng mới.
+
+Khi chọn câu, ứng dụng loại các mã đã xuất hiện khỏi danh sách ưu tiên, xáo trộn danh sách còn lại, sau đó ưu tiên chủ đề ít xuất hiện trong lượt hiện tại. Khi không đủ câu mới, bộ chọn lấy thêm từ phần lịch sử cũ nhất. Việc ghi lịch sử diễn ra khi tạo đề, do đó các câu chưa kịp chơi trong một lượt dừng sớm cũng đã được đánh dấu.
+
+\subsubsection{Chế độ Leo thang trí tuệ}
+Người chơi có 30 giây cho mỗi câu. Gọi S(k) là tổng điểm sau k câu đúng, với S(0) = 0. Khi người chơi vượt qua câu thứ k, số điểm được cộng bằng S(k) $-$ S(k $-$ 1). Mỗi ô trên thang điểm biểu thị tổng sau khi vượt bậc, còn nhãn trên câu hỏi biểu thị phần thưởng riêng của bậc đó.
+
+\begingroup\setstretch{1.07}\small
+\begin{longtable}{|>{\raggedright\arraybackslash}p{2.60cm}|>{\raggedright\arraybackslash}p{4.60cm}|>{\raggedright\arraybackslash}p{7.60cm}|}
+\caption{Điểm tích lũy theo từng bậc}\\\hline
+\textbf{Bậc} & \textbf{Mức độ} & \textbf{Tổng điểm sau từng câu} \\ \hline
+\endfirsthead
+\hline \textbf{Bậc} & \textbf{Mức độ} & \textbf{Tổng điểm sau từng câu} \\ \hline
+\endhead
+1 – 5 & Dễ & 10 · 20 · 30 · 50 · 100 \\ \hline
+6 – 10 & Trung bình & 150 · 250 · 400 · 600 · 1.000 \\ \hline
+11 – 15 & Khó & 1.500 · 2.500 · 4.000 · 6.000 · 10.000 \\ \hline
+\end{longtable}
+\endgroup
+Ví dụ, sau ba câu đúng người chơi có 30 điểm. Bậc thứ tư có tổng 50 điểm nên nếu đúng, ứng dụng cộng 20. Nếu sai, hết giờ hoặc chọn Dừng tại bậc này, người chơi vẫn giữ 30 điểm. Thao tác thoát bằng nút quay lại có hộp thoại riêng và có thể hủy lượt mà không lưu.
+
+\IfFileExists{../build/kiem_tra_diem/cong-nho.png}{\begin{figure}[htbp]\centering
+\includegraphics[width=4.8cm]{../build/kiem_tra_diem/cong-nho.png}\hspace{0.6cm}\includegraphics[width=4.8cm]{../build/kiem_tra_diem/ketquamoi-nho.png}
+\caption{Cộng điểm và chốt lượt ở chế độ Leo thang trí tuệ}\end{figure}}{}
+\subsubsection{Chế độ Đuổi hình bắt chữ}
+Mỗi câu có 20 giây. Người chơi nhận 10 điểm cơ bản cộng số giây còn lại, làm tròn lên. Từ lần trả lời đúng thứ ba liên tiếp, mỗi câu đúng được thưởng thêm 5 điểm. Chẳng hạn, câu thứ ba được trả lời đúng khi còn 12 giây đem lại 27 điểm.
+
+Các hình gợi ý được đóng gói vào ứng dụng từ bộ Fluent Emoji của Microsoft [7]. Lớp HinhGoiY tính kích thước hiển thị theo chiều rộng khả dụng. Hình ảnh nằm trên một hàng, còn nội dung câu và các đáp án dài có thể xuống dòng.
+
+\IfFileExists{../build/kiem_tra_diem/hinhmoi-nho.png}{\begin{figure}[htbp]\centering
+\includegraphics[width=4.8cm]{../build/kiem_tra_diem/hinhmoi-nho.png}\hspace{0.6cm}\includegraphics[width=4.8cm]{../build/kiem_tra_diem/cadaomoi-nho.png}
+\caption{Câu hỏi tục ngữ và ca dao trong chế độ Đuổi hình bắt chữ}\end{figure}}{}
+Ở câu tục ngữ, hình chó và mèo gợi hai vế của câu “Chó treo, mèo đậy”. Ở câu ca dao, hình núi và sóng biển gợi mối liên hệ giữa công cha, nghĩa mẹ và những hình ảnh thiên nhiên.
+
+\subsection{Lưu điểm và hiển thị bảng xếp hạng}
+Sau khi chốt lượt, màn chơi dùng cùng một giá trị điểm để ghi vào SQLite và gửi sang màn kết quả. Cách làm này tránh tình trạng điểm trên giao diện khác với điểm truy vấn lại từ cơ sở dữ liệu.
+
+Trên máy, các lượt được nhóm theo tài khoản và lấy điểm lớn nhất. Trực tuyến, ứng dụng truy vấn tối đa năm tài liệu theo thứ tự giảm dần của trường điểm tương ứng với chế độ đang chọn. Người chơi nhận ra dòng của mình bằng dấu hiệu “Bạn”.
+
+Bộ quy tắc Firestore cho phép người đã xác thực đọc bảng xếp hạng. Quyền ghi được đối chiếu với UID của tài liệu và các giới hạn điểm [6]. Các kiểm tra này giới hạn dữ liệu đầu vào nhưng chưa chứng minh một người đã thực sự trả lời đúng các câu tương ứng.
+
+\subsection{Cài đặt cá nhân}
+Người chơi mở màn hình cài đặt bằng biểu tượng bánh răng hoặc ảnh đại diện. Tại đây có thể bật hoặc tắt âm thanh, đổi tên, yêu cầu đặt lại mật khẩu, xem luật chơi và đăng xuất. Việc tách nhóm thao tác tài khoản khỏi trang chủ giúp người chơi tiếp cận trực tiếp hai chế độ và bảng xếp hạng.
+
+\chuong{KIỂM THỬ VÀ ĐÁNH GIÁ}
+\subsection{Phương pháp kiểm thử}
+Nhóm kiểm tra các lớp tính điểm và sinh đề độc lập với giao diện. Sau đó, nhóm chạy lượt chơi trên máy ảo, đối chiếu số điểm trên màn chơi, màn kết quả và bản ghi SQLite. Bản thử riêng không dùng tài khoản Firebase thật, nhờ đó dữ liệu thử không ảnh hưởng đến thành tích trực tuyến.
+
+\subsection{Các trường hợp kiểm thử}
+\begingroup\setstretch{1.07}\small
+\begin{longtable}{|>{\raggedright\arraybackslash}p{1.15cm}|>{\raggedright\arraybackslash}p{3.00cm}|>{\raggedright\arraybackslash}p{5.05cm}|>{\raggedright\arraybackslash}p{5.20cm}|}
+\caption{Kết quả kiểm tra các tình huống tiêu biểu}\\\hline
+\textbf{Mã} & \textbf{Tình huống} & \textbf{Thao tác} & \textbf{Kết quả ghi nhận} \\ \hline
+\endfirsthead
+\hline \textbf{Mã} & \textbf{Tình huống} & \textbf{Thao tác} & \textbf{Kết quả ghi nhận} \\ \hline
+\endhead
+TC01 & Sai ngay câu đầu & Chọn phương án sai ở bậc 1. & Kết thúc với 0 điểm. \\ \hline
+TC02 & Sai sau ba câu đúng & Trả lời đúng 3 câu, sai ở bậc 4. & Kết quả hiển thị 30 điểm. SQLite lưu 30. \\ \hline
+TC03 & Dừng chủ động & Trả lời đúng 4 câu, chọn Dừng và xác nhận. & Chốt 50 điểm, không tính câu thứ 5. \\ \hline
+TC04 & Hết giờ & Trả lời đúng câu đầu, để hết 30 giây ở câu 2. & Giữ 10 điểm và nêu rõ câu bị hết giờ. \\ \hline
+TC05 & Chinh phục 15 bậc & Chọn đúng từ câu 1 đến câu 15. & Chốt 10.000 điểm, không tạo câu thứ 16. \\ \hline
+TC06 & Chạm lặp & Chạm nhanh hai lần vào đáp án đúng trước khi công bố. & Mỗi câu chỉ được cộng một lần. \\ \hline
+TC07 & Khung hình hẹp & Đo khung gợi ý ở chiều rộng 320 dp với cả 50 câu. & Hình nằm trên một dòng, đáp án không bị cắt. \\ \hline
+\end{longtable}
+\endgroup
+\subsection{Đánh giá kết quả}
+Bộ kiểm thử đơn vị đã chạy 18 trường hợp, gồm 15 trường hợp cho luật chơi và 3 trường hợp cho các hàm xử lý dữ liệu bảng xếp hạng. Các kiểm thử trên máy ảo phát hiện một cặp hình gợi ý trùng và một lỗi nhãn chủ đề. Sau khi sửa, 50 bộ hình có nội dung riêng và nhãn Đố mẹo hiển thị đầy đủ.
+
+Kiểm thử trong môi trường riêng đã xác nhận điểm chốt của các nhánh sai, hết giờ, dừng và chiến thắng. Các phép thử này chưa đánh giá hiệu năng khi có nhiều thiết bị đồng thời gửi điểm lên Firestore. Kết quả trên máy ảo cũng chưa đủ để kết luận về khả năng hiển thị trên mọi kích thước màn hình thực tế.
+
+\chuong{KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN}
+\subsection{Kết quả đạt được}
+Nhóm đã xây dựng ứng dụng Đố vui cho Android với 260 câu hỏi. Ứng dụng cho phép đăng nhập, chọn chế độ, tạo đề có xét lịch sử, ghi điểm từng lượt và so sánh kỷ lục. Kết quả kiểm thử cho thấy khi người chơi trả lời đúng ba câu rồi sai câu thứ tư, điểm hiển thị và điểm đã lưu cùng bằng 30. Như vậy, cách cộng theo chênh lệch giữa hai bậc đã giải quyết được tình huống mất điểm từng gặp khi chơi.
+
+\subsection{Hạn chế}
+Dữ liệu câu hỏi nằm trong ứng dụng nên việc bổ sung nội dung cần một bản cập nhật. Lịch sử câu hỏi được ghi trên thiết bị, chưa đồng bộ giữa các máy. Một lượt kết thúc khi mất mạng có thể được lưu vào SQLite nhưng chưa trở thành kỷ lục trên Firestore khi kết nối trở lại.
+
+\subsection{Hướng phát triển}
+Ưu tiên đầu tiên là bổ sung hàng đợi lưu điểm chưa đồng bộ. Mỗi lượt có một mã duy nhất và trạng thái gửi để khi mạng phục hồi, ứng dụng có thể thử lại mà không tạo bản ghi trùng. Tình huống cần kiểm thử là hoàn thành lượt khi mất mạng, tắt ứng dụng, kết nối lại và xác nhận kỷ lục chỉ thay đổi một lần.
+
+Tiếp theo, nhóm có thể tách nội dung câu hỏi thành các gói có phiên bản, bổ sung công cụ duyệt đáp án và kiểm tra trùng trước khi phát hành. Với bảng xếp hạng trực tuyến, nên xác minh điểm phía máy chủ và tách thành tích hai chế độ khi tổ chức thi đấu.
+
+\mucdau{TÀI LIỆU THAM KHẢO}
+\begin{enumerate}
+\item[{[1]}] Android Developers. \emph{Activities}. \url{https://developer.android.com/guide/components/activities/intro-activities}
+\item[{[2]}] Android Developers. \emph{Save data using SQLite}. \url{https://developer.android.com/training/data-storage/sqlite}
+\item[{[3]}] Firebase. \emph{Authenticate with Firebase using Password-Based Accounts on Android}. \url{https://firebase.google.com/docs/auth/android/password-auth}
+\item[{[4]}] Firebase. \emph{Transactions and batched writes}. \url{https://firebase.google.com/docs/firestore/manage-data/transactions}
+\item[{[5]}] Firebase. \emph{Get realtime updates with Cloud Firestore}. \url{https://firebase.google.com/docs/firestore/query-data/listen}
+\item[{[6]}] Firebase. \emph{Writing conditions for Cloud Firestore Security Rules}. \url{https://firebase.google.com/docs/firestore/security/rules-conditions}
+\item[{[7]}] Microsoft. \emph{Fluent Emoji}. \url{https://github.com/microsoft/fluentui-emoji}
+\item[{[8]}] Android Developers. \emph{Save simple data with SharedPreferences}. \url{https://developer.android.com/training/data-storage/shared-preferences}
+\end{enumerate}
+\end{document}

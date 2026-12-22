@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Màn hình chơi kiểu game show: thanh trên, thang điểm, đồng hồ, khung câu hỏi, 4 nút đáp án A/B/C/D -->
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/nen_san_khau"
+    android:fillViewport="true"
+    android:fitsSystemWindows="true"
+    tools:context=".trochoi.ManHinhChoiGame">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- ===== 1. Thanh trên: Câu x/y | Điểm | Dừng ===== -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tvTienDo"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                tools:text="Câu 1/15"
+                android:textColor="@color/mau_chu_chinh"
+                android:textSize="17sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvDiem"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/nen_nhan"
+                android:paddingStart="12dp"
+                android:paddingTop="6dp"
+                android:paddingEnd="12dp"
+                android:paddingBottom="6dp"
+                android:accessibilityLiveRegion="polite"
+                tools:text="0 điểm"
+                android:textColor="@color/mau_vang"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/btnDungCuocChoi"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:minWidth="0dp"
+                android:text="@string/nut_dung"
+                android:textColor="@color/mau_vang"
+                android:textSize="13sp"
+                app:strokeColor="@color/mau_vang" />
+        </LinearLayout>
+
+        <!-- ===== 2. Thang điểm 15 bậc (chỉ hiện ở Leo thang trí tuệ, tạo bằng code) ===== -->
+        <HorizontalScrollView
+            android:id="@+id/cuonThangDiem"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:id="@+id/khungThangDiem"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal" />
+        </HorizontalScrollView>
+
+        <!-- ===== 3. Đồng hồ đếm ngược ===== -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ProgressBar
+                android:id="@+id/pbThoiGian"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="0dp"
+                android:layout_height="10dp"
+                android:layout_weight="1"
+                android:max="30000"
+                android:progress="30000"
+                android:progressBackgroundTint="@color/mau_vien_mo"
+                android:progressTint="@color/mau_vang" />
+
+            <TextView
+                android:id="@+id/tvThoiGian"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:gravity="end"
+                android:minWidth="64dp"
+                tools:text="30s"
+                android:textColor="@color/mau_vang"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <!-- ===== 4. Khung câu hỏi (chiếm phần trống còn lại) ===== -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:layout_marginBottom="10dp"
+            android:layout_weight="1"
+            android:background="@drawable/nen_the_cau_hoi"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:padding="14dp">
+
+            <!-- Chủ đề của câu hỏi, ví dụ "Địa lý" -->
+            <TextView
+                android:id="@+id/tvChuDe"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp"
+                android:letterSpacing="0.04"
+                tools:text="Địa lý"
+                android:textColor="@color/mau_chu_phu"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvNhanCauHoi"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/nen_nhan"
+                android:gravity="center"
+                android:paddingStart="12dp"
+                android:paddingTop="5dp"
+                android:paddingEnd="12dp"
+                android:paddingBottom="5dp"
+                tools:text="+10 điểm"
+                android:textColor="@color/mau_vang"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <!-- Hình ảnh thực tế của chế độ Đuổi hình bắt chữ (tỷ lệ 4:3) -->
+            <ImageView
+                android:id="@+id/ivHinhAnh"
+                android:layout_width="256dp"
+                android:layout_height="192dp"
+                android:layout_marginTop="10dp"
+                android:adjustViewBounds="true"
+                android:background="@drawable/nen_khung_hinh"
+                android:contentDescription="@string/ten_che_do_duoi_hinh"
+                android:padding="6dp"
+                android:scaleType="fitCenter"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/tvCauHoi"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:gravity="center"
+                tools:text="Nội dung câu hỏi"
+                android:textColor="@color/mau_chu_chinh"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <!-- ===== 5. Bốn nút đáp án A/B/C/D ===== -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnDapAnA"
+            style="@style/NutDapAn"
+            tools:text="A:  Đáp án" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnDapAnB"
+            style="@style/NutDapAn"
+            tools:text="B:  Đáp án" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnDapAnC"
+            style="@style/NutDapAn"
+            tools:text="C:  Đáp án" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnDapAnD"
+            style="@style/NutDapAn"
+            android:layout_marginBottom="0dp"
+            tools:text="D:  Đáp án" />
+    </LinearLayout>
+</ScrollView>

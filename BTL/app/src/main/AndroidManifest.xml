@@ -2,6 +2,9 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <!-- Firebase Authentication cần Internet để đăng nhập/đăng ký -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
     <application
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -11,9 +14,10 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.BTL">
-        <!-- Màn hình chính (mở đầu tiên khi bấm icon app) -->
+
+        <!-- ===== Xác thực: màn hình đăng nhập mở đầu tiên khi bấm icon app ===== -->
         <activity
-            android:name=".MainActivity"
+            android:name=".xacthuc.ManHinhDangNhap"
             android:exported="true"
             android:screenOrientation="portrait"
             android:windowSoftInputMode="adjustResize">
@@ -23,16 +27,26 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <activity
+            android:name=".xacthuc.ManHinhDangKy"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize" />
 
-        <!-- Các màn hình còn lại: phải khai báo ở đây thì mới mở được -->
+        <!-- ===== Các màn hình sau khi đăng nhập ===== -->
         <activity
-            android:name=".GameActivity"
+            android:name=".trangchu.ManHinhTrangChu"
             android:screenOrientation="portrait" />
         <activity
-            android:name=".ResultActivity"
+            android:name=".trochoi.ManHinhChoiGame"
             android:screenOrientation="portrait" />
         <activity
-            android:name=".Top5Activity"
+            android:name=".ketqua.ManHinhKetQua"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".bangxephang.ManHinhBangXepHang"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".caidat.ManHinhCaiDat"
             android:screenOrientation="portrait" />
     </application>
 

@@ -1,0 +1,268 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Màn hình Cài đặt: hồ sơ, âm thanh, tài khoản, thông tin ứng dụng (bố cục nhóm thẻ như các app phổ biến) -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/nen_san_khau"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical"
+    tools:context=".caidat.ManHinhCaiDat">
+
+    <!-- ===== 1. Thanh tiêu đề (Material 3 Top App Bar) ===== -->
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/thanhTieuDe"
+        style="@style/ThanhTieuDe"
+        app:title="@string/tieu_de_cai_dat" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="28dp">
+
+            <!-- ===== 2. Hồ sơ người chơi ===== -->
+            <com.google.android.material.card.MaterialCardView style="@style/TheNhom">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="16dp">
+
+                    <TextView
+                        android:id="@+id/tvAnhDaiDien"
+                        android:layout_width="60dp"
+                        android:layout_height="60dp"
+                        android:background="@drawable/nen_anh_dai_dien"
+                        android:gravity="center"
+                        android:textColor="@color/mau_nen_dam"
+                        android:textSize="26sp"
+                        android:textStyle="bold"
+                        tools:text="H" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="16dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/tvTenNguoiChoi"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:ellipsize="end"
+                            android:maxLines="1"
+                            android:textColor="@color/mau_chu_chinh"
+                            android:textSize="19sp"
+                            android:textStyle="bold"
+                            tools:text="Huydz" />
+
+                        <TextView
+                            android:id="@+id/tvEmail"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:ellipsize="end"
+                            android:maxLines="1"
+                            android:textColor="@color/mau_chu_phu"
+                            android:textSize="13sp"
+                            tools:text="ban@gmail.com" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- ===== 3. Âm thanh ===== -->
+            <TextView
+                style="@style/NhanNhom"
+                android:text="@string/nhom_am_thanh" />
+
+            <com.google.android.material.card.MaterialCardView style="@style/TheNhom">
+
+                <LinearLayout
+                    android:id="@+id/dongAmThanh"
+                    style="@style/DongCaiDat">
+
+                    <ImageView
+                        android:id="@+id/anhAmThanh"
+                        style="@style/BieuTuongCaiDat"
+                        android:padding="8dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_am_thanh"
+                        app:tint="@color/mau_vang" />
+
+                    <LinearLayout style="@style/CotChuCaiDat">
+
+                        <TextView
+                            style="@style/TieuDeCaiDat"
+                            android:text="@string/cai_dat_am_thanh" />
+                    </LinearLayout>
+
+                    <com.google.android.material.materialswitch.MaterialSwitch
+                        android:id="@+id/swAmThanh"
+                        android:contentDescription="@string/cai_dat_am_thanh"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- ===== 4. Tài khoản ===== -->
+            <TextView
+                style="@style/NhanNhom"
+                android:text="@string/nhom_tai_khoan" />
+
+            <com.google.android.material.card.MaterialCardView style="@style/TheNhom">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <LinearLayout
+                        android:id="@+id/dongDoiTen"
+                        style="@style/DongCaiDat">
+
+                        <ImageView
+                            style="@style/BieuTuongCaiDat"
+                            android:padding="8dp"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/ic_doi_ten"
+                            app:tint="@color/mau_chu_phu" />
+
+                        <LinearLayout style="@style/CotChuCaiDat">
+
+                            <TextView
+                                style="@style/TieuDeCaiDat"
+                                android:text="@string/cai_dat_doi_ten" />
+                        </LinearLayout>
+
+                        <ImageView style="@style/MuiTenCaiDat" />
+                    </LinearLayout>
+
+                    <View style="@style/DuongKe" />
+
+                    <LinearLayout
+                        android:id="@+id/dongDoiMatKhau"
+                        style="@style/DongCaiDat">
+
+                        <ImageView
+                            style="@style/BieuTuongCaiDat"
+                            android:padding="8dp"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/ic_mat_khau"
+                            app:tint="@color/mau_chu_phu" />
+
+                        <LinearLayout style="@style/CotChuCaiDat">
+
+                            <TextView
+                                style="@style/TieuDeCaiDat"
+                                android:text="@string/cai_dat_doi_mat_khau" />
+                        </LinearLayout>
+
+                        <ImageView style="@style/MuiTenCaiDat" />
+                    </LinearLayout>
+
+                    <View style="@style/DuongKe" />
+
+                    <LinearLayout
+                        android:id="@+id/dongDangXuat"
+                        style="@style/DongCaiDat">
+
+                        <ImageView
+                            style="@style/BieuTuongCaiDat"
+                            android:padding="8dp"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/ic_dang_xuat"
+                            app:tint="@color/mau_sai" />
+
+                        <LinearLayout style="@style/CotChuCaiDat">
+
+                            <TextView
+                                style="@style/TieuDeCaiDat"
+                                android:text="@string/nut_dang_xuat"
+                                android:textColor="@color/mau_sai"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- ===== 5. Thông tin ===== -->
+            <TextView
+                style="@style/NhanNhom"
+                android:text="@string/nhom_thong_tin" />
+
+            <com.google.android.material.card.MaterialCardView style="@style/TheNhom">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <LinearLayout
+                        android:id="@+id/dongLuatChoi"
+                        style="@style/DongCaiDat">
+
+                        <ImageView
+                            style="@style/BieuTuongCaiDat"
+                            android:padding="8dp"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/ic_luat_choi"
+                            app:tint="@color/mau_chu_phu" />
+
+                        <LinearLayout style="@style/CotChuCaiDat">
+
+                            <TextView
+                                style="@style/TieuDeCaiDat"
+                                android:text="@string/cai_dat_luat_choi" />
+                        </LinearLayout>
+
+                        <ImageView style="@style/MuiTenCaiDat" />
+                    </LinearLayout>
+
+                    <View style="@style/DuongKe" />
+
+                    <!-- Dòng chỉ hiển thị, không bấm được -->
+                    <LinearLayout
+                        style="@style/DongCaiDat"
+                        android:background="@null"
+                        android:clickable="false"
+                        android:focusable="false">
+
+                        <ImageView
+                            style="@style/BieuTuongCaiDat"
+                            android:padding="8dp"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/ic_thong_tin"
+                            app:tint="@color/mau_chu_phu" />
+
+                        <LinearLayout style="@style/CotChuCaiDat">
+
+                            <TextView
+                                style="@style/TieuDeCaiDat"
+                                android:text="@string/cai_dat_phien_ban" />
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/tvPhienBan"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textColor="@color/mau_chu_phu"
+                            android:textSize="15sp"
+                            tools:text="1.0" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

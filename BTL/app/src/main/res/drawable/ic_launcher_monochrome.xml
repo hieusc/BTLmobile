@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Lớp đơn sắc cho "Biểu tượng theo chủ đề" (Android 13+): hệ thống tự tô màu theo hình nền -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M44,30H64A12,12 0,0 1,76 42V56A12,12 0,0 1,64 68H50L39,76.5L41.5,68H44A12,12 0,0 1,32 56V42A12,12 0,0 1,44 30Z"
+        android:strokeWidth="4"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineJoin="round" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M47.5,43.5C47.5,39.3 50.5,37 54.5,37C58.5,37 61.5,39.6 61.5,43C61.5,46.3 59.2,47.7 57.2,49.1C55.4,50.4 54.5,51.6 54.5,54"
+        android:strokeWidth="4.5"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M54.5,60.5m-2.8,0a2.8,2.8 0,1 1,5.6 0a2.8,2.8 0,1 1,-5.6 0" />
+</vector>

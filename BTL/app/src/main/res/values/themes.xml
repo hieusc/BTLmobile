@@ -1,18 +1,218 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Giao diện sáng, không có thanh tiêu đề -->
-    <style name="Base.Theme.BTL" parent="Theme.Material3.Light.NoActionBar">
-        <item name="colorPrimary">@color/primary</item>
+
+    <!-- ===== Giao diện chung: tối kiểu sân khấu game show, không có thanh tiêu đề ===== -->
+    <style name="Base.Theme.BTL" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/mau_vang</item>
+        <item name="colorOnPrimary">@color/mau_nen_dam</item>
+        <item name="colorPrimaryContainer">@color/mau_the</item>
+        <item name="colorOnPrimaryContainer">@color/mau_vang</item>
+        <item name="colorSecondary">@color/mau_vang</item>
+        <item name="colorOnSecondary">@color/mau_nen_dam</item>
+        <item name="colorSecondaryContainer">@color/mau_the_noi</item>
+        <item name="colorOnSecondaryContainer">@color/mau_vang</item>
+        <item name="colorSurface">@color/mau_the</item>
+        <item name="colorOnSurface">@color/mau_chu_chinh</item>
+        <item name="colorOnSurfaceVariant">@color/mau_chu_phu</item>
+        <item name="colorOutline">@color/mau_vien_mo</item>
+        <item name="colorError">@color/mau_sai</item>
+        <item name="android:colorBackground">@color/mau_nen_dam</item>
+        <item name="android:windowBackground">@color/mau_nen_dam</item>
     </style>
 
     <style name="Theme.BTL" parent="Base.Theme.BTL" />
 
-    <!-- Kiểu dùng chung cho 4 nút đáp án -->
-    <style name="AnswerButton" parent="Widget.Material3.Button">
+    <!-- ===== Nút đáp án A/B/C/D: bo tròn, viền vàng ===== -->
+    <style name="NutDapAn" parent="Widget.Material3.Button">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">58dp</item>
+        <item name="android:layout_marginBottom">10dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:gravity">start|center_vertical</item>
+        <item name="android:paddingStart">22dp</item>
+        <item name="android:paddingEnd">16dp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textSize">17sp</item>
+        <item name="android:textColor">@color/mau_trang</item>
+        <item name="backgroundTint">@color/mau_nut_dap_an</item>
+        <item name="strokeColor">@color/mau_vang</item>
+        <item name="strokeWidth">2dp</item>
+        <item name="cornerRadius">29dp</item>
+    </style>
+
+    <!-- ===== Nút hành động chính: nền vàng ===== -->
+    <style name="NutChinh" parent="Widget.Material3.Button">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">56dp</item>
+        <item name="android:textSize">17sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/mau_nen_dam</item>
+        <item name="backgroundTint">@color/mau_vang</item>
+        <item name="cornerRadius">28dp</item>
+    </style>
+
+    <!-- ===== Nút phụ: viền vàng, nền trong suốt ===== -->
+    <style name="NutPhu" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">56dp</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textColor">@color/mau_vang</item>
+        <item name="strokeColor">@color/mau_vang</item>
+        <item name="cornerRadius">28dp</item>
+    </style>
+
+    <!-- ===== Bảng xếp hạng: tab nguồn dữ liệu (Material 3 Primary Tabs) ===== -->
+    <style name="TabNguon" parent="Widget.Material3.TabLayout">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">48dp</item>
+        <item name="android:background">@android:color/transparent</item>
+        <item name="tabIndicatorColor">@color/mau_vang</item>
+        <item name="tabIndicatorFullWidth">false</item>
+        <item name="tabSelectedTextColor">@color/mau_vang</item>
+        <item name="tabTextColor">@color/mau_chu_phu</item>
+        <item name="tabIconTint">@color/mau_tab_chu</item>
+        <item name="tabInlineLabel">true</item>
+        <item name="tabRippleColor">@color/mau_vang_trong</item>
+        <item name="tabTextAppearance">@style/ChuTab</item>
+    </style>
+
+    <style name="ChuTab" parent="TextAppearance.Material3.TitleSmall">
+        <item name="android:textSize">15sp</item>
+        <item name="textAllCaps">false</item>
+    </style>
+
+    <!-- ===== Bảng xếp hạng: chip lọc chế độ (Material 3 Filter Chip) ===== -->
+    <style name="ChipLoc" parent="Widget.Material3.Chip.Filter">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">@color/mau_chip_chu</item>
+        <item name="android:textSize">14sp</item>
+        <item name="chipBackgroundColor">@color/mau_chip_nen</item>
+        <item name="chipStrokeColor">@color/mau_chip_vien</item>
+        <item name="chipStrokeWidth">1dp</item>
+        <item name="chipCornerRadius">18dp</item>
+        <item name="chipMinHeight">36dp</item>
+        <item name="checkedIconTint">@color/mau_vang</item>
+        <item name="rippleColor">@color/mau_vang_trong</item>
+    </style>
+
+    <!-- Dòng phụ dưới tiêu đề: trạng thái kết nối của bảng xếp hạng -->
+    <style name="ChuPhuDeManHinh" parent="TextAppearance.Material3.BodySmall">
+        <item name="android:textColor">@color/mau_chu_phu</item>
+        <item name="android:textSize">13sp</item>
+    </style>
+
+    <!-- ===== Nút biểu tượng tròn (quay lại, cài đặt) ===== -->
+    <style name="NutBieuTuong">
+        <item name="android:layout_width">48dp</item>
+        <item name="android:layout_height">48dp</item>
+        <item name="android:background">?attr/selectableItemBackgroundBorderless</item>
+        <item name="android:scaleType">center</item>
+        <item name="tint">@color/mau_vang</item>
+    </style>
+
+    <!-- ===== Thanh tiêu đề trên cùng (Material 3 Top App Bar): nút quay lại + tên màn hình ===== -->
+    <style name="ThanhTieuDe" parent="Widget.Material3.Toolbar">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">64dp</item>
-        <item name="android:layout_marginBottom">10dp</item>
-        <item name="android:textSize">18sp</item>
-        <item name="android:textColor">@color/white</item>
-        <item name="backgroundTint">@color/primary</item>
+        <item name="android:background">@android:color/transparent</item>
+        <item name="navigationIcon">@drawable/ic_quay_lai</item>
+        <item name="navigationIconTint">@color/mau_vang</item>
+        <item name="navigationContentDescription">@string/nut_quay_lai</item>
+        <item name="titleTextAppearance">@style/ChuTieuDeManHinh</item>
+        <item name="titleTextColor">@color/mau_vang</item>
+    </style>
+
+    <!-- Title Large (22sp) của Material 3, in đậm cho hợp phong cách game show -->
+    <style name="ChuTieuDeManHinh" parent="TextAppearance.Material3.TitleLarge">
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <!-- ===== Màn hình Cài đặt: nhãn nhóm, thẻ nhóm, từng dòng ===== -->
+    <!-- Nhãn nhóm theo kiểu Title Small màu chủ đạo, giống mục Cài đặt của Android -->
+    <style name="NhanNhom">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">24dp</item>
+        <item name="android:layout_marginBottom">8dp</item>
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textColor">@color/mau_vang</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+
+    <style name="TheNhom" parent="Widget.Material3.CardView.Outlined">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="cardBackgroundColor">@color/mau_the</item>
+        <item name="cardCornerRadius">20dp</item>
+        <item name="strokeColor">@color/mau_vien_mo</item>
+        <item name="strokeWidth">1dp</item>
+    </style>
+
+    <style name="DongCaiDat">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">72dp</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingEnd">16dp</item>
+        <item name="android:paddingTop">10dp</item>
+        <item name="android:paddingBottom">10dp</item>
+        <item name="android:background">?attr/selectableItemBackground</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+
+    <style name="BieuTuongCaiDat">
+        <item name="android:layout_width">40dp</item>
+        <item name="android:layout_height">40dp</item>
+        <item name="android:background">@drawable/nen_bieu_tuong</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textSize">19sp</item>
+    </style>
+
+    <style name="CotChuCaiDat">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_marginStart">16dp</item>
+        <item name="android:layout_marginEnd">8dp</item>
+        <item name="android:orientation">vertical</item>
+    </style>
+
+    <style name="TieuDeCaiDat">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">@color/mau_chu_chinh</item>
+        <item name="android:textSize">16sp</item>
+    </style>
+
+    <style name="MuiTenCaiDat">
+        <item name="android:layout_width">24dp</item>
+        <item name="android:layout_height">24dp</item>
+        <item name="android:src">@drawable/ic_mui_ten_phai</item>
+        <item name="tint">@color/mau_chu_phu</item>
+        <item name="android:importantForAccessibility">no</item>
+    </style>
+
+    <style name="DuongKe">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">1dp</item>
+        <item name="android:layout_marginStart">72dp</item>
+        <item name="android:background">@color/mau_vien_mo</item>
+    </style>
+
+    <!-- ===== Ô nhập liệu có viền bo tròn ===== -->
+    <style name="ONhapLieu" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginBottom">12dp</item>
+        <item name="boxCornerRadiusTopStart">16dp</item>
+        <item name="boxCornerRadiusTopEnd">16dp</item>
+        <item name="boxCornerRadiusBottomStart">16dp</item>
+        <item name="boxCornerRadiusBottomEnd">16dp</item>
     </style>
 </resources>

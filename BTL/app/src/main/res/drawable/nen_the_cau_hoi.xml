@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Khung câu hỏi kiểu màn hình game show: chuyển màu xanh, viền vàng kim -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <gradient
+        android:angle="270"
+        android:endColor="@color/mau_cau_hoi_duoi"
+        android:startColor="@color/mau_cau_hoi_tren" />
+    <stroke
+        android:width="2dp"
+        android:color="@color/mau_vang" />
+    <corners android:radius="24dp" />
+</shape>

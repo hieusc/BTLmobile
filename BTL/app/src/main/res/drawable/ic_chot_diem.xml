@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="88dp"
+    android:height="88dp"
+    android:viewportWidth="80"
+    android:viewportHeight="80">
+    <path
+        android:fillColor="@color/mau_anh_tim"
+        android:fillAlpha="0.22"
+        android:pathData="M40,6C59,6 74,21 74,40S59,74 40,74S6,59 6,40S21,6 40,6Z" />
+    <path
+        android:fillColor="@color/mau_tim"
+        android:pathData="M12,15q0,6 6,6q-6,0 -6,6q0,-6 -6,-6q6,0 6,-6Z" />
+    <path
+        android:fillColor="@color/mau_vang"
+        android:pathData="M67,3q0,7 7,7q-7,0 -7,7q0,-7 -7,-7q7,0 7,-7Z" />
+    <path
+        android:fillColor="@color/mau_trang"
+        android:pathData="M70,52q0,5 5,5q-5,0 -5,5q0,-5 -5,-5q5,0 5,-5Z" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="@color/mau_vang"
+        android:strokeWidth="4"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M30,32V24Q30,20 34,20H46Q50,20 50,24V32" />
+    <path
+        android:fillColor="@color/mau_cam"
+        android:pathData="M15,33Q15,28 20,28H60Q65,28 65,33V55Q65,60 60,60H20Q15,60 15,55Z" />
+    <path
+        android:fillColor="@color/mau_vang"
+        android:pathData="M15,33Q15,28 20,28H60Q65,28 65,33V41Q40,50 15,41Z" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="@color/mau_nen_dam"
+        android:strokeWidth="2.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M16,41Q40,50 64,41" />
+    <path
+        android:fillColor="@color/mau_nen_dam"
+        android:pathData="M36,41H44V50H36Z" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="@color/mau_vang"
+        android:strokeWidth="2.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M40,44V47" />
+</vector>

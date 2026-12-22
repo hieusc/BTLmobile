@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Màn hình bảng xếp hạng, bố cục theo các app game thật:
+    thanh tiêu đề (dòng phụ = trạng thái kết nối) → tab nguồn dữ liệu → chip lọc chế độ
+    → bục vinh danh Top 3 + các hạng tiếp theo → thẻ "Bạn" ghim ở cuối màn hình.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/nen_san_khau"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical"
+    tools:context=".bangxephang.ManHinhBangXepHang">
+
+    <!-- ===== 1. Thanh tiêu đề: tên màn hình + trạng thái kết nối ở dòng phụ ===== -->
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/thanhTieuDe"
+        style="@style/ThanhTieuDe"
+        app:subtitleTextAppearance="@style/ChuPhuDeManHinh"
+        app:title="@string/tieu_de_bang_xep_hang"
+        tools:subtitle="● Đang cập nhật trực tiếp" />
+
+    <!-- ===== 2. Tab nguồn dữ liệu: Firestore hoặc SQLite trên máy ===== -->
+    <com.google.android.material.tabs.TabLayout
+        android:id="@+id/tabNguon"
+        style="@style/TabNguon">
+
+        <com.google.android.material.tabs.TabItem
+            android:id="@+id/tabTrucTuyen"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:icon="@drawable/ic_toan_cau"
+            android:text="@string/nguon_truc_tuyen" />
+
+        <com.google.android.material.tabs.TabItem
+            android:id="@+id/tabTrenMay"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:icon="@drawable/ic_dien_thoai"
+            android:text="@string/nguon_tren_may" />
+    </com.google.android.material.tabs.TabLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/mau_vien_mo" />
+
+    <!-- ===== 3. Chip lọc theo chế độ chơi ===== -->
+    <com.google.android.material.chip.ChipGroup
+        android:id="@+id/nhomLocCheDo"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingStart="16dp"
+        android:paddingTop="12dp"
+        android:paddingEnd="16dp"
+        app:chipSpacingHorizontal="8dp"
+        app:selectionRequired="true"
+        app:singleLine="true"
+        app:singleSelection="true">
+
+        <com.google.android.material.chip.Chip
+            android:id="@+id/chipTatCa"
+            style="@style/ChipLoc"
+            android:text="@string/loc_tat_ca" />
+
+        <com.google.android.material.chip.Chip
+            android:id="@+id/chipLeoThang"
+            style="@style/ChipLoc"
+            android:text="@string/loc_leo_thang" />
+
+        <com.google.android.material.chip.Chip
+            android:id="@+id/chipDuoiHinh"
+            style="@style/ChipLoc"
+            android:text="@string/loc_duoi_hinh" />
+    </com.google.android.material.chip.ChipGroup>
+
+    <!-- ===== 4. Nội dung: danh sách / đang tải / trống / lỗi ===== -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <!-- Dòng đầu là bục vinh danh Top 3, các dòng sau là hạng 4, 5 -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvBangXepHang"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:layoutAnimation="@anim/hieu_ung_danh_sach"
+            android:paddingBottom="8dp" />
+
+        <!-- Trạng thái trống hoặc lỗi: biểu tượng + tiêu đề + mô tả (+ nút thử lại) -->
+        <LinearLayout
+            android:id="@+id/khungTrangThai"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:paddingStart="32dp"
+            android:paddingEnd="32dp"
+            android:visibility="gone">
+
+            <ImageView
+                android:id="@+id/ivTrangThai"
+                android:layout_width="72dp"
+                android:layout_height="72dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_cup" />
+
+            <TextView
+                android:id="@+id/tvTieuDeTrangThai"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:gravity="center"
+                android:text="@string/tieu_de_bang_trong"
+                android:textAppearance="@style/TextAppearance.Material3.TitleMedium"
+                android:textColor="@color/mau_chu_chinh"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvMoTaTrangThai"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:gravity="center"
+                android:lineSpacingExtra="2dp"
+                android:text="@string/thong_bao_chua_co_diem"
+                android:textAppearance="@style/TextAppearance.Material3.BodyMedium"
+                android:textColor="@color/mau_chu_phu" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnThuLai"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:text="@string/nut_thu_lai"
+                android:textColor="@color/mau_vang"
+                android:visibility="gone"
+                app:strokeColor="@color/mau_vang" />
+        </LinearLayout>
+
+        <com.google.android.material.progressindicator.CircularProgressIndicator
+            android:id="@+id/pbDangTai"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:indeterminate="true"
+            android:visibility="gone"
+            app:indicatorColor="@color/mau_vang"
+            app:trackColor="@android:color/transparent" />
+    </FrameLayout>
+
+    <!-- ===== 5. Thẻ "Bạn" ghim cuối màn hình: hạng và kỷ lục của chính người chơi ===== -->
+    <LinearLayout
+        android:id="@+id/theCuaBan"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginBottom="16dp"
+        android:background="@drawable/nen_dong_cua_ban"
+        android:gravity="center_vertical"
+        android:minHeight="72dp"
+        android:orientation="horizontal"
+        android:paddingStart="16dp"
+        android:paddingTop="12dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="12dp"
+        android:visibility="gone"
+        tools:visibility="visible">
+
+        <TextView
+            android:id="@+id/tvHangCuaBan"
+            android:layout_width="36dp"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:textColor="@color/mau_vang"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            tools:text="2" />
+
+        <TextView
+            android:id="@+id/tvAnhCuaBan"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_marginStart="8dp"
+            android:gravity="center"
+            android:textSize="17sp"
+            android:textStyle="bold"
+            tools:background="@drawable/nen_anh_dai_dien"
+            tools:text="H" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_marginEnd="8dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tvTenCuaBan"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textColor="@color/mau_chu_chinh"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                tools:text="Hieu (Bạn)" />
+
+            <TextView
+                android:id="@+id/tvMoTaCuaBan"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textColor="@color/mau_chu_phu"
+                android:textSize="13sp"
+                tools:text="Chưa vào Top 5 · chơi thêm để lọt bảng" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvDiemCuaBan"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="@color/mau_vang"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            tools:text="88 điểm" />
+    </LinearLayout>
+</LinearLayout>

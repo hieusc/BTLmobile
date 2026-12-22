@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="76dp"
+    android:height="76dp"
+    android:viewportWidth="80"
+    android:viewportHeight="80">
+    <path
+        android:fillColor="@color/mau_anh_tim"
+        android:fillAlpha="0.22"
+        android:pathData="M40,6C59,6 74,21 74,40S59,74 40,74S6,59 6,40S21,6 40,6Z" />
+    <path
+        android:fillColor="@color/mau_tim"
+        android:pathData="M12,15q0,6 6,6q-6,0 -6,6q0,-6 -6,-6q6,0 6,-6Z" />
+    <path
+        android:fillColor="@color/mau_vang"
+        android:pathData="M67,3q0,7 7,7q-7,0 -7,7q0,-7 -7,-7q7,0 7,-7Z" />
+    <path
+        android:fillColor="@color/mau_trang"
+        android:pathData="M70,52q0,5 5,5q-5,0 -5,5q0,-5 -5,-5q5,0 5,-5Z" />
+    <path
+        android:fillColor="@color/mau_cam"
+        android:pathData="M12,30Q12,26 16,26H64Q68,26 68,30V39A5,5 0,0 0,68 49V58Q68,62 64,62H16Q12,62 12,58V49A5,5 0,0 0,12 39Z" />
+    <path
+        android:fillColor="@color/mau_vang"
+        android:pathData="M12,26Q12,22 16,22H64Q68,22 68,26V35A5,5 0,0 0,68 45V54Q68,58 64,58H16Q12,58 12,54V45A5,5 0,0 0,12 35Z" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="@color/mau_nen_dam"
+        android:strokeWidth="2.6"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M50,25V29M50,35V38M50,43V46M50,52V55" />
+    <path
+        android:fillColor="@color/mau_nen_dam"
+        android:pathData="M32,27L36,35L45,36.5L38.5,43L40,52L32,47.5L24,52L25.5,43L19,36.5L28,35Z" />
+</vector>

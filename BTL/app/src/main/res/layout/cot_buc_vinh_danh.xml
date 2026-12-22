@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Một cột của bục vinh danh: vương miện | ảnh đại diện có viền huy chương | tên | điểm | khối bục -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="0dp"
+    android:layout_height="wrap_content"
+    android:layout_weight="1"
+    android:gravity="center_horizontal"
+    android:orientation="vertical">
+
+    <!-- Chỉ hiện ở cột hạng 1 -->
+    <ImageView
+        android:id="@+id/ivVuongMien"
+        android:layout_width="32dp"
+        android:layout_height="24dp"
+        android:layout_marginBottom="2dp"
+        android:importantForAccessibility="no"
+        android:src="@drawable/ic_vuong_mien"
+        android:visibility="gone" />
+
+    <!-- Kích thước đặt trong code: hạng 1 to hơn hạng 2, 3 -->
+    <TextView
+        android:id="@+id/tvAnhDaiDien"
+        android:layout_width="60dp"
+        android:layout_height="60dp"
+        android:gravity="center"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        tools:background="@drawable/nen_anh_dai_dien"
+        tools:text="H" />
+
+    <TextView
+        android:id="@+id/tvTenNguoiChoi"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:ellipsize="end"
+        android:gravity="center"
+        android:maxLines="1"
+        android:paddingStart="4dp"
+        android:paddingEnd="4dp"
+        android:textColor="@color/mau_chu_chinh"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        tools:text="Huy" />
+
+    <TextView
+        android:id="@+id/tvDiemSo"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:textColor="@color/mau_vang"
+        android:textSize="13sp"
+        android:textStyle="bold"
+        tools:text="100 điểm" />
+
+    <!-- Khối bục: chiều cao theo hạng (đặt trong code), số hạng màu huy chương -->
+    <TextView
+        android:id="@+id/tvKhoiBuc"
+        android:layout_width="match_parent"
+        android:layout_height="80dp"
+        android:layout_marginStart="6dp"
+        android:layout_marginTop="10dp"
+        android:layout_marginEnd="6dp"
+        android:background="@drawable/nen_buc"
+        android:gravity="center_horizontal"
+        android:paddingTop="10dp"
+        android:textSize="30sp"
+        android:textStyle="bold"
+        tools:text="1" />
+</LinearLayout>

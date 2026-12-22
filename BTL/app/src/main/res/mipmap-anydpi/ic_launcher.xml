@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Icon cho Android 7.x (chưa hỗ trợ icon thích ứng): nền vuông bo góc + bong bóng câu hỏi -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@drawable/nen_icon_vuong" />
+    <item android:drawable="@drawable/ic_launcher_foreground" />
+</layer-list>

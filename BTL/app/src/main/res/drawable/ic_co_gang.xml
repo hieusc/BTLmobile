@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="88dp"
+    android:height="88dp"
+    android:viewportWidth="80"
+    android:viewportHeight="80">
+    <path
+        android:fillColor="@color/mau_anh_tim"
+        android:fillAlpha="0.22"
+        android:pathData="M40,6C59,6 74,21 74,40S59,74 40,74S6,59 6,40S21,6 40,6Z" />
+    <path
+        android:fillColor="@color/mau_tim"
+        android:pathData="M12,15q0,6 6,6q-6,0 -6,6q0,-6 -6,-6q6,0 6,-6Z" />
+    <path
+        android:fillColor="@color/mau_vang"
+        android:pathData="M67,3q0,7 7,7q-7,0 -7,7q0,-7 -7,-7q7,0 7,-7Z" />
+    <path
+        android:fillColor="@color/mau_trang"
+        android:pathData="M70,52q0,5 5,5q-5,0 -5,5q0,-5 -5,-5q5,0 5,-5Z" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="@color/mau_trang"
+        android:strokeWidth="4"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M24,60V19" />
+    <path
+        android:fillColor="@color/mau_tim"
+        android:pathData="M26,21Q35,16 44,21T61,21L56,31L61,41Q53,46 44,41T26,41Z" />
+    <path
+        android:fillColor="@color/mau_vang"
+        android:pathData="M26,21Q35,16 44,21V41Q35,36 26,41Z" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="@color/mau_vang"
+        android:strokeWidth="4"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M18,61H31" />
+</vector>

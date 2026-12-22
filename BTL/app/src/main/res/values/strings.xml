@@ -1,3 +1,131 @@
 <resources>
-    <string name="app_name">Đố Vui 4 Đáp Án</string>
+    <string name="app_name">Đố vui</string>
+
+    <!-- ===== Dùng chung ===== -->
+    <string name="tieu_de_chinh">ĐỐ VUI</string>
+    <string name="nguoi_choi_mac_dinh">Người chơi</string>
+    <string name="nut_huy">Hủy</string>
+    <string name="nut_quay_lai">Quay lại</string>
+
+    <!-- ===== Đăng nhập ===== -->
+    <string name="goi_y_email">Email</string>
+    <string name="goi_y_mat_khau">Mật khẩu</string>
+    <string name="nut_dang_nhap">Đăng nhập</string>
+    <string name="nut_quen_mat_khau">Quên mật khẩu?</string>
+    <string name="chuyen_sang_dang_ky">Chưa có tài khoản? Đăng ký ngay</string>
+    <string name="dang_nhap_thanh_cong">Đăng nhập thành công!</string>
+
+    <!-- ===== Quên mật khẩu ===== -->
+    <string name="tieu_de_quen_mat_khau">Quên mật khẩu</string>
+    <string name="noi_dung_quen_mat_khau">Nhập email để nhận liên kết đặt lại mật khẩu.</string>
+    <string name="nut_gui">Gửi</string>
+    <string name="da_gui_email_dat_lai">Đã gửi liên kết đến %1$s.</string>
+
+    <!-- ===== Đăng ký ===== -->
+    <string name="tieu_de_dang_ky">Đăng ký tài khoản</string>
+    <string name="goi_y_ten_nguoi_choi">Tên người chơi</string>
+    <string name="goi_y_nhap_lai_mat_khau">Nhập lại mật khẩu</string>
+    <string name="nut_dang_ky">Đăng ký</string>
+    <string name="chuyen_sang_dang_nhap">Đã có tài khoản? Đăng nhập</string>
+    <string name="dang_ky_thanh_cong">Chào %1$s!</string>
+
+    <!-- ===== Lỗi đăng nhập / đăng ký ===== -->
+    <string name="loi_ten_trong">Bạn hãy nhập tên người chơi</string>
+    <string name="loi_ten_qua_dai">Tên người chơi tối đa %1$d ký tự</string>
+    <string name="loi_email_khong_hop_le">Email không hợp lệ</string>
+    <string name="loi_mat_khau_trong">Bạn hãy nhập mật khẩu</string>
+    <string name="loi_mat_khau_ngan">Mật khẩu phải có ít nhất %1$d ký tự</string>
+    <string name="loi_mat_khau_khong_khop">Mật khẩu nhập lại không khớp</string>
+    <string name="loi_sai_thong_tin">Email hoặc mật khẩu không đúng</string>
+    <string name="loi_email_da_ton_tai">Email này đã được đăng ký</string>
+    <string name="loi_tai_khoan_bi_khoa">Tài khoản này đã bị khóa</string>
+    <string name="loi_qua_nhieu_lan">Bạn thử quá nhiều lần, vui lòng đợi một lát</string>
+    <string name="loi_mang">Không có kết nối mạng, hãy kiểm tra Internet</string>
+    <string name="loi_chua_bat_email_mat_khau">Đăng nhập bằng email chưa được bật.</string>
+    <string name="loi_khong_xac_dinh">Đã có lỗi xảy ra, vui lòng thử lại</string>
+
+    <!-- ===== Trang chủ ===== -->
+    <string name="dinh_dang_ky_luc">Kỷ lục %1$s</string>
+    <string name="chua_co_ky_luc">Chơi ngay</string>
+    <string name="ten_che_do_leo_thang">Leo thang trí tuệ</string>
+    <string name="ten_che_do_duoi_hinh">Đuổi hình bắt chữ</string>
+
+    <!-- ===== Cài đặt ===== -->
+    <string name="tieu_de_cai_dat">Cài đặt</string>
+    <string name="nhom_am_thanh">Âm thanh</string>
+    <string name="nhom_tai_khoan">Tài khoản</string>
+    <string name="nhom_thong_tin">Thông tin</string>
+    <string name="cai_dat_am_thanh">Hiệu ứng âm thanh</string>
+    <string name="cai_dat_doi_ten">Đổi tên người chơi</string>
+    <string name="cai_dat_doi_mat_khau">Đặt lại mật khẩu</string>
+    <string name="noi_dung_doi_mat_khau">Gửi liên kết đến %1$s?</string>
+    <string name="cai_dat_luat_choi">Luật chơi</string>
+    <string name="cai_dat_phien_ban">Phiên bản</string>
+    <string name="nut_dang_xuat">Đăng xuất</string>
+    <string name="tieu_de_dang_xuat">Đăng xuất?</string>
+    <string name="noi_dung_dang_xuat">Bạn sẽ cần đăng nhập lại để chơi tiếp.</string>
+    <string name="nut_luu">Lưu</string>
+    <string name="nut_da_hieu">Đã hiểu</string>
+    <string name="da_doi_ten">Đã đổi tên người chơi</string>
+    <string name="noi_dung_luat_choi">Leo thang · 15 câu, mỗi câu 30 giây. Cộng điểm theo từng bậc, tối đa 10.000 điểm.\n\nĐuổi hình · 10 câu, mỗi câu 20 giây. Câu đúng được 10 điểm cộng số giây còn lại. Từ câu đúng thứ 3 liên tiếp, cộng thêm 5 điểm.\n\nSai, hết giờ hoặc bấm Dừng sẽ chốt điểm hiện có.</string>
+
+    <!-- ===== Màn hình chơi ===== -->
+    <string name="dinh_dang_tien_do">Câu %1$d/%2$d</string>
+    <string name="dinh_dang_thoi_gian">%1$ds</string>
+    <string name="dinh_dang_bac_thang">%1$d · %2$s</string>
+    <string name="dinh_dang_gia_tri_cau">+%1$s điểm</string>
+    <string name="dinh_dang_chinh_xac">Đúng +%1$s</string>
+    <string name="nhan_tra_loi_sai">Chưa đúng</string>
+    <string name="het_gio">Hết giờ</string>
+    <string name="tieu_de_dung_cuoc_choi">Dừng lượt chơi?</string>
+    <string name="noi_dung_dung_cuoc_choi">Chốt %1$s điểm?</string>
+    <string name="nut_dung">Dừng</string>
+    <string name="nut_choi_tiep">Chơi tiếp</string>
+    <string name="tieu_de_thoat_game">Thoát lượt chơi?</string>
+    <string name="noi_dung_thoat_game">Tiến độ hiện tại sẽ không được lưu.</string>
+    <string name="nut_tiep_tuc">Tiếp tục</string>
+    <string name="nut_thoat">Thoát</string>
+
+    <!-- ===== Màn hình kết quả ===== -->
+    <string name="sai_o_cau">Sai ở câu %1$d</string>
+    <string name="het_gio_o_cau">Hết giờ ở câu %1$d</string>
+    <string name="dinh_dang_diem_cuoi">%1$s điểm</string>
+    <string name="dinh_dang_so_cau_dung">Đúng %1$d/%2$d câu</string>
+    <string name="loi_nhan_chien_thang">Chinh phục 15 bậc!</string>
+    <string name="loi_nhan_dung_cuoc_choi">Đã chốt điểm</string>
+    <string name="danh_gia_xuat_sac">Xuất sắc!</string>
+    <string name="danh_gia_gioi">Rất tốt!</string>
+    <string name="danh_gia_kha">Khá tốt!</string>
+    <string name="danh_gia_can_co_gang">Thử lại nhé!</string>
+    <string name="nut_choi_lai">Chơi lại</string>
+    <string name="nut_ve_trang_chu">Trang chủ</string>
+    <string name="dong_bo_dang_gui">Đang lưu…</string>
+    <string name="dong_bo_ky_luc_moi">Kỷ lục mới!</string>
+    <string name="dong_bo_chua_pha_ky_luc">Đã đồng bộ</string>
+    <string name="dong_bo_that_bai">Chưa đồng bộ · %1$s</string>
+
+    <!-- ===== Bảng xếp hạng ===== -->
+    <string name="tieu_de_bang_xep_hang">Bảng xếp hạng</string>
+    <string name="nguon_truc_tuyen">Trực tuyến</string>
+    <string name="nguon_tren_may">Trên máy</string>
+    <string name="loi_firestore_quyen">Không có quyền truy cập</string>
+    <string name="loi_firestore_chua_tao">Chưa có bảng trực tuyến</string>
+    <string name="loi_firestore_mat_mang">không có kết nối mạng</string>
+    <string name="loc_tat_ca">Tất cả</string>
+    <string name="loc_leo_thang">Leo thang</string>
+    <string name="loc_duoi_hinh">Đuổi hình</string>
+    <string name="thong_bao_chua_co_diem">Chưa có điểm</string>
+    <string name="dinh_dang_ten_cua_ban">%1$s (Bạn)</string>
+    <!-- Dòng phụ dưới tiêu đề: trạng thái kết nối -->
+    <string name="phu_de_truc_tiep">Trực tiếp</string>
+    <string name="phu_de_ngoai_tuyen">Ngoại tuyến</string>
+    <!-- Trạng thái trống / lỗi -->
+    <string name="tieu_de_bang_trong">Bảng xếp hạng còn trống</string>
+    <string name="tieu_de_loi_bang">Không tải được bảng xếp hạng</string>
+    <string name="nut_thu_lai">Thử lại</string>
+    <!-- Bục vinh danh và thẻ "Bạn" -->
+    <string name="cho_trong">Còn trống</string>
+    <string name="mo_ta_hang_cua_ban">Hạng %1$d · %2$s</string>
+    <string name="mo_ta_ngoai_top">Ngoài Top 5</string>
+    <string name="nd_hang_tren_buc">Hạng %1$d: %2$s, %3$s điểm</string>
 </resources>
