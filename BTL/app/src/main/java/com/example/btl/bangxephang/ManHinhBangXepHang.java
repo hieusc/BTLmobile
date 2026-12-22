@@ -18,7 +18,6 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.btl.R;
 import com.example.btl.dulieu.BangXepHangTrucTuyen;
-import com.example.btl.dulieu.CoSoDuLieu;
 import com.example.btl.tienich.KhoaTruyenDuLieu;
 import com.example.btl.tienich.TienIchAnhDaiDien;
 import com.example.btl.trochoi.CheDoChoi;
@@ -28,7 +27,6 @@ import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.chip.ChipGroup;
 import com.google.android.material.progressindicator.CircularProgressIndicator;
-import com.google.android.material.tabs.TabLayout;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.firestore.ListenerRegistration;
@@ -36,12 +34,11 @@ import com.google.firebase.firestore.ListenerRegistration;
 import java.util.List;
 
 /**
- * Màn hình bảng xếp hạng Top 5, bố cục theo các app game thật:
- * - Tab nguồn dữ liệu: Trực tuyến (Cloud Firestore, cập nhật tức thì) / Trên máy (SQLite).
+ * Màn hình bảng xếp hạng Top 5 trực tuyến (Cloud Firestore, cập nhật tức thì):
  * - Chip lọc chế độ: Tất cả / Leo thang / Đuổi hình.
  * - Bục vinh danh Top 3, các hạng sau dạng danh sách.
  * - Thẻ "Bạn" ghim cuối màn hình: hạng và kỷ lục của chính người chơi, kể cả khi chưa vào Top 5.
- * - Dòng phụ dưới tiêu đề cho biết đang xem dữ liệu trực tiếp, lưu tạm hay trên máy.
+ * - Dòng phụ dưới tiêu đề cho biết đang xem dữ liệu trực tiếp hay bản lưu tạm ngoại tuyến.
  */
 public class ManHinhBangXepHang extends AppCompatActivity {
 
@@ -49,7 +46,6 @@ public class ManHinhBangXepHang extends AppCompatActivity {
     // 1. THÀNH PHẦN GIAO DIỆN
     // =====================================================================
     private MaterialToolbar thanhTieuDe;
-    private TabLayout tabNguon;
     private ChipGroup nhomLocCheDo;
     private RecyclerView rvBangXepHang;
     private CircularProgressIndicator pbDangTai;
@@ -76,7 +72,6 @@ public class ManHinhBangXepHang extends AppCompatActivity {
     private static final int CHUA_TAI_DIEM = Integer.MIN_VALUE;
 
     private FirebaseUser nguoiDung;
-    private boolean dangXemTrucTuyen = true;
     private String cheDoDangLoc = CheDoChoi.TAT_CA;
     private ListenerRegistration langNgheTrucTuyen;
     private int maLanTai = 0;          // Bỏ qua kết quả của lần tải cũ khi đổi bộ lọc liên tục
@@ -116,7 +111,6 @@ public class ManHinhBangXepHang extends AppCompatActivity {
     // =====================================================================
     private void anhXaGiaoDien() {
         thanhTieuDe = findViewById(R.id.thanhTieuDe);
-        tabNguon = findViewById(R.id.tabNguon);
         nhomLocCheDo = findViewById(R.id.nhomLocCheDo);
         rvBangXepHang = findViewById(R.id.rvBangXepHang);
         pbDangTai = findViewById(R.id.pbDangTai);
@@ -159,23 +153,6 @@ public class ManHinhBangXepHang extends AppCompatActivity {
     private void ganSuKien() {
         thanhTieuDe.setNavigationOnClickListener(khung -> finish());
 
-        tabNguon.addOnTabSelectedListener(new TabLayout.OnTabSelectedListener() {
-            @Override
-            public void onTabSelected(TabLayout.Tab tab) {
-                dangXemTrucTuyen = tab.getPosition() == 0;
-                taiBangXepHang();
-            }
-
-            @Override
-            public void onTabUnselected(TabLayout.Tab tab) {
-            }
-
-            @Override
-            public void onTabReselected(TabLayout.Tab tab) {
-                rvBangXepHang.smoothScrollToPosition(0);
-            }
-        });
-
         nhomLocCheDo.setOnCheckedStateChangeListener((nhom, danhSachId) -> {
             if (danhSachId.isEmpty()) {
                 return;
@@ -195,7 +172,7 @@ public class ManHinhBangXepHang extends AppCompatActivity {
     }
 
     // =====================================================================
-    // 5. TẢI DỮ LIỆU TỪ HAI NGUỒN
+    // 5. TẢI DỮ LIỆU TRỰC TUYẾN (FIRESTORE)
     // =====================================================================
     private void taiBangXepHang() {
         huyLangNgheTrucTuyen();
@@ -204,33 +181,23 @@ public class ManHinhBangXepHang extends AppCompatActivity {
         diemNgoaiTopDaTai = CHUA_TAI_DIEM;
         hienDangTai();
 
-        if (dangXemTrucTuyen) {
-            langNgheTrucTuyen = BangXepHangTrucTuyen.langNgheTop5(cheDoDangLoc,
-                    (danhSach, dangNgoaiTuyen) -> {
-                        if (lanTai != maLanTai) {
-                            return;
-                        }
-                        if (dangNgoaiTuyen) {
-                            datDongPhu(R.string.phu_de_ngoai_tuyen, R.color.mau_cam);
-                        } else {
-                            datDongPhu(R.string.phu_de_truc_tiep, R.color.mau_truc_tiep);
-                        }
-                        hienThiDanhSach(danhSach, lanTai);
-                    },
-                    loi -> {
-                        if (lanTai == maLanTai) {
-                            hienThiLoi(BangXepHangTrucTuyen.moTaLoi(this, loi));
-                        }
-                    });
-        } else {
-            CoSoDuLieu.layThucThe(this).layTop5BatDongBo(cheDoDangLoc, danhSach -> {
-                if (lanTai != maLanTai || isFinishing() || isDestroyed()) {
-                    return;
-                }
-                datDongPhu(R.string.nguon_tren_may, 0);
-                hienThiDanhSach(danhSach, lanTai);
-            });
-        }
+        langNgheTrucTuyen = BangXepHangTrucTuyen.langNgheTop5(cheDoDangLoc,
+                (danhSach, dangNgoaiTuyen) -> {
+                    if (lanTai != maLanTai) {
+                        return;
+                    }
+                    if (dangNgoaiTuyen) {
+                        datDongPhu(R.string.phu_de_ngoai_tuyen, R.color.mau_cam);
+                    } else {
+                        datDongPhu(R.string.phu_de_truc_tiep, R.color.mau_truc_tiep);
+                    }
+                    hienThiDanhSach(danhSach, lanTai);
+                },
+                loi -> {
+                    if (lanTai == maLanTai) {
+                        hienThiLoi(BangXepHangTrucTuyen.moTaLoi(this, loi));
+                    }
+                });
     }
 
     private void huyLangNgheTrucTuyen() {
@@ -333,26 +300,11 @@ public class ManHinhBangXepHang extends AppCompatActivity {
         }
         tvMoTaCuaBan.setText(R.string.mo_ta_ngoai_top);
         tvDiemCuaBan.setText("");
-        if (dangXemTrucTuyen) {
-            BangXepHangTrucTuyen.layDiemCuaToi(maCuaBan, cheDoDangLoc, diem -> {
-                if (lanTai == maLanTai && !isFinishing()) {
-                    ganDiemNgoaiTop(diem);
-                }
-            });
-        } else {
-            CoSoDuLieu.layThucThe(this).layKyLucBatDongBo(maCuaBan, (kyLucLeoThang, kyLucDuoiHinh) -> {
-                if (lanTai != maLanTai || isFinishing()) {
-                    return;
-                }
-                if (CheDoChoi.DO_CHU.equals(cheDoDangLoc)) {
-                    ganDiemNgoaiTop(kyLucLeoThang);
-                } else if (CheDoChoi.DUOI_HINH.equals(cheDoDangLoc)) {
-                    ganDiemNgoaiTop(kyLucDuoiHinh);
-                } else {
-                    ganDiemNgoaiTop(Math.max(kyLucLeoThang, kyLucDuoiHinh));
-                }
-            });
-        }
+        BangXepHangTrucTuyen.layDiemCuaToi(maCuaBan, cheDoDangLoc, diem -> {
+            if (lanTai == maLanTai && !isFinishing()) {
+                ganDiemNgoaiTop(diem);
+            }
+        });
     }
 
     /** @param diem kỷ lục của bạn ở bộ lọc đang xem; -1 nếu chưa chơi. */

@@ -25,7 +25,6 @@ import com.example.btl.trochoi.ThangDiem;
 public class ManHinhKetQua extends AppCompatActivity {
 
     // ===== 1. CÁC CÁCH KẾT THÚC LƯỢT CHƠI =====
-    public static final String LY_DO_CHIEN_THANG = "chien_thang";
     public static final String LY_DO_DUNG_CUOC_CHOI = "dung_cuoc_choi";
     public static final String LY_DO_TRA_LOI_SAI = "tra_loi_sai";
     public static final String LY_DO_HET_GIO = "het_gio";
@@ -87,13 +86,13 @@ public class ManHinhKetQua extends AppCompatActivity {
 
         tvCheDo.setText(CheDoChoi.layTenHienThi(cheDo));
         tvDiemCuoi.setText(getString(R.string.dinh_dang_diem_cuoi, ThangDiem.dinhDangDiem(diemSo)));
-        tvSoCauDung.setText(getString(R.string.dinh_dang_so_cau_dung, soCauDung, tongSoCau));
+        if (tongSoCau > 0) {
+            tvSoCauDung.setText(getString(R.string.dinh_dang_so_cau_dung, soCauDung, tongSoCau));
+        } else {
+            tvSoCauDung.setText(getString(R.string.dinh_dang_so_cau_dung_vo_tan, soCauDung));
+        }
 
         switch (lyDoKetThuc) {
-            case LY_DO_CHIEN_THANG:
-                anhKetQua.setImageResource(R.drawable.ic_cup);
-                tvLoiNhan.setText(R.string.loi_nhan_chien_thang);
-                break;
             case LY_DO_DUNG_CUOC_CHOI:
                 anhKetQua.setImageResource(R.drawable.ic_chot_diem);
                 tvLoiNhan.setText(R.string.loi_nhan_dung_cuoc_choi);

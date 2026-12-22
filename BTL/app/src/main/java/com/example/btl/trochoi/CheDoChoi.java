@@ -6,7 +6,7 @@ package com.example.btl.trochoi;
  */
 public final class CheDoChoi {
 
-    /** Leo thang trí tuệ: 15 câu tổng hợp khó dần, cộng điểm theo bậc. */
+    /** Leo thang trí tuệ: không giới hạn số câu, mỗi câu đúng 100 điểm + số giây còn lại. */
     public static final String DO_CHU = "do_chu";
 
     /** Đuổi hình bắt chữ: 10 câu hình ảnh thực tế chọn trong 4 đáp án. */

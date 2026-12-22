@@ -4,36 +4,27 @@ import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
 import java.util.Locale;
 
-/** Tổng điểm tích lũy sau mỗi câu đúng của Leo thang. */
+/** Tính điểm cơ bản bằng nhau cho mọi câu ở chế độ Leo thang trí tuệ. */
 public final class ThangDiem {
 
-    // ===== 1. BẢNG ĐIỂM =====
-    private static final int[] DIEM_MOI_BAC = {
-            10, 20, 30, 50, 100,          // Câu 1–5: dễ
-            150, 250, 400, 600, 1000,     // Câu 6–10: trung bình
-            1500, 2500, 4000, 6000, 10000 // Câu 11–15: khó
-    };
+    // ===== 1. ĐIỂM CƠ BẢN =====
+    public static final int DIEM_MOI_CAU = 100;
 
     private ThangDiem() {
     }
 
     // ===== 2. TRA CỨU =====
-    public static int laySoBac() {
-        return DIEM_MOI_BAC.length;
-    }
-
-    /** Tổng điểm sau khi vượt qua bậc soThuTu (tính từ 1). */
+    /** Tổng điểm cơ bản sau khi vượt qua soThuTu câu (tính từ 1). */
     public static int layDiemCuaBac(int soThuTu) {
         if (soThuTu < 1) {
             return 0;
         }
-        int chiSo = Math.min(soThuTu, DIEM_MOI_BAC.length) - 1;
-        return DIEM_MOI_BAC[chiSo];
+        return soThuTu * DIEM_MOI_CAU;
     }
 
-    /** Chỉ cộng phần tăng giữa hai bậc để tổng sau câu 15 là 10.000. */
+    /** Điểm cơ bản cộng cho mỗi câu đúng (mọi câu đều bằng nhau). */
     public static int diemThuong(int soThuTu) {
-        return layDiemCuaBac(soThuTu) - layDiemCuaBac(soThuTu - 1);
+        return soThuTu < 1 ? 0 : DIEM_MOI_CAU;
     }
 
     // ===== 3. ĐỊNH DẠNG HIỂN THỊ =====

@@ -21,31 +21,27 @@ public class KiemThuLuatChoi {
 
     // ===== 1. THANG ĐIỂM =====
     @Test
-    public void thangDiemCo15BacTangDan() {
-        assertEquals(15, ThangDiem.laySoBac());
-        for (int bac = 2; bac <= ThangDiem.laySoBac(); bac++) {
-            assertTrue("Bậc " + bac + " phải lớn hơn bậc trước",
-                    ThangDiem.layDiemCuaBac(bac) > ThangDiem.layDiemCuaBac(bac - 1));
+    public void moiCauDeuCoDiemBangNhau() {
+        for (int bac = 1; bac <= 30; bac++) {
+            assertEquals("Câu " + bac + " phải có điểm bằng nhau",
+                    ThangDiem.DIEM_MOI_CAU, ThangDiem.diemThuong(bac));
         }
-        assertEquals(10_000, ThangDiem.layDiemCuaBac(15));
     }
 
     @Test
-    public void thuongDungTungCauVaKhongCongTrungBac() {
-        int[] thuong = {10, 10, 10, 20, 50, 50, 100, 150, 200, 400, 500, 1000, 1500, 2000, 4000};
+    public void tongDiemCuaBacTangDeuVaKhongLech() {
         int tong = 0;
-        for (int bac = 1; bac <= thuong.length; bac++) {
-            assertEquals(thuong[bac - 1], ThangDiem.diemThuong(bac));
+        for (int bac = 1; bac <= 30; bac++) {
             tong += ThangDiem.diemThuong(bac);
+            assertEquals(bac * ThangDiem.DIEM_MOI_CAU, ThangDiem.layDiemCuaBac(bac));
             assertEquals(ThangDiem.layDiemCuaBac(bac), tong);
         }
-        assertEquals(10_000, tong);
     }
 
     @Test
-    public void ngoaiThangKhongNhanThuong() {
+    public void soThuTuKhongHopLeTraVeKhong() {
         assertEquals(0, ThangDiem.diemThuong(0));
-        assertEquals(0, ThangDiem.diemThuong(16));
+        assertEquals(0, ThangDiem.layDiemCuaBac(0));
     }
 
     @Test
@@ -201,6 +197,22 @@ public class KiemThuLuatChoi {
             for (int chiSo = 0; chiSo < deThi.size(); chiSo++) {
                 assertEquals(chiSo / KhoCauHoi.SO_CAU_MOI_MUC_DO + 1, deThi.get(chiSo).layDoKho());
             }
+        }
+    }
+
+    @Test
+    public void layThemCauLeoThangVoTanKhongLapLienTiep() {
+        LichSuCauHoi lichSu = LichSuCauHoi.trongBoNho();
+        Set<String> dotTruoc = new HashSet<>();
+        for (int dot = 0; dot < 30; dot++) {
+            List<CauHoi> cauThem = KhoCauHoi.layThemCauLeoThang(lichSu);
+            assertEquals(KhoCauHoi.SO_CAU_MOI_MUC_DO, cauThem.size());
+            for (CauHoi cau : cauThem) {
+                assertEquals(CauHoi.KHO, cau.layDoKho());
+            }
+            Set<String> dotNay = layTapMa(cauThem);
+            assertTrue("Đợt " + dot + " lặp câu của đợt ngay trước", Collections.disjoint(dotTruoc, dotNay));
+            dotTruoc = dotNay;
         }
     }
 

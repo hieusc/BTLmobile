@@ -13,15 +13,15 @@ service cloud.firestore {
     }
 
     // Giới hạn điểm:
-    // - Leo thang trí tuệ: bậc cao nhất 10.000 điểm
+    // - Leo thang trí tuệ: vô tận (mỗi câu đúng 100 điểm + số giây còn lại)
     // - Đuổi hình bắt chữ: 10 câu x (10 điểm + 20 giây + 5 thưởng chuỗi) = 350 điểm
     function taiLieuHopLe(duLieu) {
       return duLieu.tenNguoiChoi is string
         && duLieu.tenNguoiChoi.size() > 0
         && duLieu.tenNguoiChoi.size() <= 20
-        && diemHopLe(duLieu, 'diemLeoThang', 10000)
+        && diemHopLe(duLieu, 'diemLeoThang', 1000000)
         && diemHopLe(duLieu, 'diemDuoiHinh', 350)
-        && diemHopLe(duLieu, 'diemCaoNhat', 10000);
+        && diemHopLe(duLieu, 'diemCaoNhat', 1000000);
     }
 
     // ===== Bảng xếp hạng: mỗi tài khoản 1 tài liệu, id = UID =====

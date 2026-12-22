@@ -25,11 +25,10 @@
   - Tự động đăng nhập lại khi mở app (Firebase lưu phiên).
   - Kiểm tra dữ liệu nhập, báo lỗi tiếng Việt ngay dưới từng ô; vòng xoay chờ khi gọi Firebase.
   - Tên người chơi lưu vào `displayName` của tài khoản, dùng trên bảng xếp hạng.
-- **Leo thang trí tuệ**
-  - 15 câu chia 3 mức: 5 dễ → 5 trung bình → 5 khó, mỗi câu 30 giây.
-  - **210 câu, 21 chủ đề**, mỗi mức có 70 câu. Trong mỗi lượt, ưu tiên chủ đề ít xuất hiện nhất. Khi kho còn đầy, 15 câu thuộc 15 chủ đề khác nhau.
-  - Thang điểm 15 bậc: 10 · 20 · 30 · 50 · 100 · 150 · 250 · 400 · 600 · 1.000 · 1.500 · 2.500 · 4.000 · 6.000 · 10.000.
-  - Mỗi câu đúng cộng phần chênh lệch giữa hai bậc. Sai hoặc hết giờ thì chốt điểm đang có. Đúng ba câu rồi sai câu bốn vẫn được 30 điểm.
+- **Leo thang trí tuệ (chế độ vô tận)**
+  - Mở đầu với 15 câu chia 3 mức: 5 dễ → 5 trung bình → 5 khó, mỗi câu 30 giây. Vượt qua câu 15 sẽ tự động nạp thêm các đợt 5 câu khó mới (không giới hạn số câu).
+  - **210 câu, 21 chủ đề**, mỗi mức có 70 câu. Trong mỗi lượt, ưu tiên chủ đề ít xuất hiện nhất. Khi kho còn đầy, 15 câu đầu thuộc 15 chủ đề khác nhau.
+  - **Mọi câu đều có điểm cơ bản bằng nhau**: mỗi câu đúng cộng **100 điểm + số giây còn lại** (giúp phân định thứ hạng giữa người trả lời nhanh và chậm). Sai hoặc hết giờ thì chốt điểm đang có.
   - Nút **Dừng** để ra về với số điểm đang có.
 - **Đuổi hình bắt chữ** có **30 câu hình ảnh thực tế** lưu ngoại tuyến tại `app/src/main/assets/hinh_duoi_hinh/` (`dh_01.jpg`–`dh_30.jpg`). Mỗi lượt chọn 10 câu, mỗi câu có 20 giây để nhìn hình và chọn 1 trong 4 đáp án.
   - Điểm mỗi câu đúng = 10 + số giây còn lại; đúng liên tiếp từ câu thứ 3 được +5.
@@ -37,12 +36,11 @@
 - **Chống lặp câu** qua SharedPreferences `lich_su_cau_hoi`. Từ kho trống lịch sử, Leo thang có 14 lượt và Đuổi hình có 3 lượt không lặp. Khi hết kho sẽ ưu tiên các câu cũ nhất.
 - Hiệu ứng game show: chọn đáp án → nút **cam** (khóa đáp án, hồi hộp) → công bố **xanh** (đúng) / **đỏ** (sai).
 - Tạm dừng đồng hồ khi ẩn app (`onPause`/`onResume`) hoặc khi mở hộp thoại; xác nhận trước khi thoát giữa chừng.
-- Lưu điểm SQLite trên luồng nền (`ExecutorService`), **Top 5** theo từng tài khoản, lọc theo chế độ.
-- **Bảng xếp hạng trực tuyến (Cloud Firestore)**: sau mỗi lượt, kỷ lục được đẩy lên Firestore; màn hình kết quả báo "Kỷ lục mới!" khi bạn phá kỷ lục.
-  - Mất mạng vẫn xem được dữ liệu trực tuyến đã lưu tạm; điểm của lượt chơi khi mất mạng chỉ lưu trên máy.
+- **Bảng xếp hạng trực tuyến (Cloud Firestore)**: sau mỗi lượt, kỷ lục được đẩy lên Firestore; màn hình kết quả báo "Kỷ lục mới!" khi bạn phá kỷ lục. Kỷ lục cá nhân trên Trang chủ cũng đọc trực tiếp từ Firestore.
+  - Mất mạng vẫn xem được dữ liệu trực tuyến đã lưu tạm trong cache của Firestore.
 - **Màn hình bảng xếp hạng** bố cục như app thật:
-  - Dòng phụ dưới tiêu đề báo trạng thái: "● Đang cập nhật trực tiếp" (chấm xanh) hoặc "● Ngoại tuyến" (chấm cam). Listener dùng `MetadataChanges.INCLUDE` để chữ chuyển từ ngoại tuyến sang trực tiếp ngay khi máy chủ xác nhận.
-  - Hai tab **Trực tuyến / Trên máy** (`TabLayout`), hàng chip lọc **Tất cả / Leo thang / Đuổi hình**.
+  - Dòng phụ dưới tiêu đề báo trạng thái: "● Trực tiếp" (chấm xanh) hoặc "● Ngoại tuyến" (chấm cam). Listener dùng `MetadataChanges.INCLUDE` để chữ chuyển từ ngoại tuyến sang trực tiếp ngay khi máy chủ xác nhận.
+  - Hàng chip lọc **Tất cả / Leo thang / Đuổi hình**.
   - **Bục vinh danh** cho Top 3 (vương miện cho hạng 1, viền vàng/bạc/đồng); hạng 4–5 là các dòng bên dưới. Ảnh đại diện là chữ cái đầu, màu cố định theo từng người.
   - Thẻ **"Bạn"** ghim cuối màn hình: hạng, tên, điểm của bạn; nếu chưa vào Top 5 vẫn hiện điểm kỷ lục của bạn.
   - Trạng thái trống (chưa có điểm) và lỗi tải (có nút **Thử lại**) có biểu tượng riêng; danh sách hiện ra với hiệu ứng trượt lên.
@@ -83,14 +81,13 @@
 | | `NganHangCauHoi` | Ngân hàng câu hỏi chia theo chủ đề: 210 câu Leo thang (21 chủ đề) + 30 câu Đuổi hình bắt chữ có hình ảnh thực tế |
 | | `KhoCauHoi` | Tạo đề cho mỗi lượt, chọn câu ngẫu nhiên không lặp giữa các lượt |
 | | `LichSuCauHoi`, `LichSuCauHoiTrenMay` | Ghi nhớ câu đã hỏi (bản trong bộ nhớ cho kiểm thử, bản SharedPreferences cho app) |
-| | `ThangDiem` | Bảng điểm 15 bậc, điểm cộng từng bậc, định dạng số `10.000` |
+| | `ThangDiem` | Điểm cơ bản bằng nhau cho mọi câu (100 điểm/câu), định dạng số `10.000` |
 | | `CheDoChoi` | Hằng số chế độ chơi và tên hiển thị |
 | `ketqua` | `ManHinhKetQua` | Lời nhắn theo cách kết thúc, điểm, số câu đúng |
-| `bangxephang` | `ManHinhBangXepHang` | Tab nguồn, chip lọc chế độ, trạng thái trống/lỗi, thẻ "Bạn" ghim cuối màn hình |
+| `bangxephang` | `ManHinhBangXepHang` | Chip lọc chế độ, trạng thái trống/lỗi, thẻ "Bạn" ghim cuối màn hình (chỉ trực tuyến) |
 | | `BoDieuHopBangXepHang` | Adapter hai kiểu dòng: bục vinh danh Top 3 và các dòng hạng 4–5 |
 | | `BanGhiDiem` | Một dòng dữ liệu của bảng xếp hạng |
-| `dulieu` | `CoSoDuLieu` | Singleton `SQLiteOpenHelper` + luồng nền, nâng cấp dữ liệu cũ, kỷ lục cá nhân |
-| | `BangXepHangTrucTuyen` | Firestore: ghi kỷ lục bằng transaction, lắng nghe Top 5 thời gian thực |
+| `dulieu` | `BangXepHangTrucTuyen` | Firestore: ghi kỷ lục bằng transaction, đọc kỷ lục cá nhân, lắng nghe Top 5 thời gian thực |
 | `tienich` | `QuanLyAmThanh` | Âm thanh phản hồi (`ToneGenerator`) + cấu hình bật/tắt (chỉnh ở Cài đặt) |
 | | `KhoaTruyenDuLieu` | Tên các khóa truyền dữ liệu qua `Intent` |
 | | `TienIchAnhDaiDien` | Ảnh đại diện chữ cái đầu, màu cố định theo từng người |
@@ -103,7 +100,7 @@ ManHinhDangNhap ──(đã đăng nhập)──► ManHinhTrangChu
       │                                   │ Intent: ten_nguoi_choi, ma_nguoi_dung, che_do
       └─► ManHinhDangKy ──(đăng ký xong)─►│
                                           ▼
-                                   ManHinhChoiGame ──lưu SQLite (luồng nền)──► ManHinhKetQua ──► ManHinhBangXepHang
+                                   ManHinhChoiGame ────────────────────► ManHinhKetQua ──► ManHinhBangXepHang
                                                                                  │ đẩy kỷ lục        ▲ nghe Top 5
                                                                                  ▼                   │
                                                                          Firestore: bang_xep_hang/{UID}
@@ -124,28 +121,12 @@ Bộ sưu tập `bang_xep_hang`, **mỗi tài khoản một tài liệu** (id = 
 - Đọc bằng `orderBy(<trường điểm>, DESCENDING).limit(5)` + `addSnapshotListener` (thời gian thực). Mỗi người một tài liệu nên chỉ cần chỉ mục đơn do Firestore tự tạo, **không phải tạo chỉ mục phức hợp**.
 - Luật bảo mật ([`firestore.rules`](firestore.rules)): ai đã đăng nhập cũng được đọc; chỉ chủ tài khoản được ghi tài liệu của mình; điểm phải là số nguyên trong giới hạn của chế độ; không cho xóa.
 
-## Cơ sở dữ liệu (`game.db`, phiên bản 3)
-Bảng `bang_diem(ma, ma_nguoi_dung, ten_nguoi_choi, che_do, diem, thoi_gian_choi)`.
-`ma_nguoi_dung` là UID Firebase. Khi nâng cấp từ phiên bản cũ, dữ liệu bảng `scores` được chuyển sang bảng mới.
-
-```sql
-SELECT ma_nguoi_dung, ten_nguoi_choi, che_do, MAX(diem) AS diem_cao_nhat, thoi_gian_choi
-FROM bang_diem
-WHERE che_do = ?                     -- chỉ thêm khi lọc theo một chế độ
-GROUP BY COALESCE(ma_nguoi_dung, LOWER(ten_nguoi_choi))
-ORDER BY diem_cao_nhat DESC, thoi_gian_choi ASC
-LIMIT 5;
-```
-- Gộp theo tài khoản nên hai người trùng tên không bị gộp chung; dữ liệu cũ chưa có UID thì gộp theo tên.
-- Tham số `?` ràng buộc giá trị để chống SQL Injection.
-
 ## Kiểm thử
 - `app/src/test/.../KiemThuLuatChoi.java`: kiểm tra thang điểm, điểm cộng từng bậc, định dạng điểm, kho câu hỏi (không trùng câu, câu nào cũng có chủ đề), và việc bốc đề không lặp câu giữa các lượt kể cả khi quay vòng.
 - `app/src/test/.../KiemThuBangXepHangTrucTuyen.java`: kiểm tra tên trường Firestore theo chế độ và giới hạn tên 20 ký tự.
 - Chạy: Android Studio → chuột phải thư mục `test` → **Run Tests**, hoặc `gradlew testDebugUnitTest`.
 
 ## Xem dữ liệu khi demo
-- SQLite: View → Tool Windows → **App Inspection** → Database Inspector → `game.db` → bảng `bang_diem`.
 - Tài khoản: Firebase Console → Authentication → Users.
 - Bảng xếp hạng trực tuyến: Firebase Console → Firestore Database → Data → `bang_xep_hang`. Mở app trên 2 máy ảo để thấy Top 5 tự cập nhật khi máy kia phá kỷ lục.
 

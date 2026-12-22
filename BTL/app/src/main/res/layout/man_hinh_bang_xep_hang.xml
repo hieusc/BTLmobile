@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-    Màn hình bảng xếp hạng, bố cục theo các app game thật:
-    thanh tiêu đề (dòng phụ = trạng thái kết nối) → tab nguồn dữ liệu → chip lọc chế độ
+    Màn hình bảng xếp hạng trực tuyến (Cloud Firestore):
+    thanh tiêu đề (dòng phụ = trạng thái kết nối) → chip lọc chế độ
     → bục vinh danh Top 3 + các hạng tiếp theo → thẻ "Bạn" ghim ở cuối màn hình.
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
@@ -22,32 +22,7 @@
         app:title="@string/tieu_de_bang_xep_hang"
         tools:subtitle="● Đang cập nhật trực tiếp" />
 
-    <!-- ===== 2. Tab nguồn dữ liệu: Firestore hoặc SQLite trên máy ===== -->
-    <com.google.android.material.tabs.TabLayout
-        android:id="@+id/tabNguon"
-        style="@style/TabNguon">
-
-        <com.google.android.material.tabs.TabItem
-            android:id="@+id/tabTrucTuyen"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:icon="@drawable/ic_toan_cau"
-            android:text="@string/nguon_truc_tuyen" />
-
-        <com.google.android.material.tabs.TabItem
-            android:id="@+id/tabTrenMay"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:icon="@drawable/ic_dien_thoai"
-            android:text="@string/nguon_tren_may" />
-    </com.google.android.material.tabs.TabLayout>
-
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:background="@color/mau_vien_mo" />
-
-    <!-- ===== 3. Chip lọc theo chế độ chơi ===== -->
+    <!-- ===== 2. Chip lọc theo chế độ chơi ===== -->
     <com.google.android.material.chip.ChipGroup
         android:id="@+id/nhomLocCheDo"
         android:layout_width="match_parent"
@@ -76,7 +51,7 @@
             android:text="@string/loc_duoi_hinh" />
     </com.google.android.material.chip.ChipGroup>
 
-    <!-- ===== 4. Nội dung: danh sách / đang tải / trống / lỗi ===== -->
+    <!-- ===== 3. Nội dung: danh sách / đang tải / trống / lỗi ===== -->
     <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
@@ -154,7 +129,7 @@
             app:trackColor="@android:color/transparent" />
     </FrameLayout>
 
-    <!-- ===== 5. Thẻ "Bạn" ghim cuối màn hình: hạng và kỷ lục của chính người chơi ===== -->
+    <!-- ===== 4. Thẻ "Bạn" ghim cuối màn hình: hạng và kỷ lục của chính người chơi ===== -->
     <LinearLayout
         android:id="@+id/theCuaBan"
         android:layout_width="match_parent"

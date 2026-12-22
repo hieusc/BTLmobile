@@ -67,13 +67,14 @@
     <string name="nut_luu">Lưu</string>
     <string name="nut_da_hieu">Đã hiểu</string>
     <string name="da_doi_ten">Đã đổi tên người chơi</string>
-    <string name="noi_dung_luat_choi">Leo thang · 15 câu, mỗi câu 30 giây. Cộng điểm theo từng bậc, tối đa 10.000 điểm.\n\nĐuổi hình · 10 câu, mỗi câu 20 giây. Câu đúng được 10 điểm cộng số giây còn lại. Từ câu đúng thứ 3 liên tiếp, cộng thêm 5 điểm.\n\nSai, hết giờ hoặc bấm Dừng sẽ chốt điểm hiện có.</string>
+    <string name="noi_dung_luat_choi">Leo thang · Không giới hạn số câu, mỗi câu 30 giây. Mỗi câu đúng được 100 điểm cộng số giây còn lại.\n\nĐuổi hình · 10 câu, mỗi câu 20 giây. Câu đúng được 10 điểm cộng số giây còn lại. Từ câu đúng thứ 3 liên tiếp, cộng thêm 5 điểm.\n\nSai, hết giờ hoặc bấm Dừng sẽ chốt điểm hiện có.</string>
 
     <!-- ===== Màn hình chơi ===== -->
     <string name="dinh_dang_tien_do">Câu %1$d/%2$d</string>
+    <string name="dinh_dang_cau_hien_tai">Câu %1$d</string>
     <string name="dinh_dang_thoi_gian">%1$ds</string>
     <string name="dinh_dang_bac_thang">%1$d · %2$s</string>
-    <string name="dinh_dang_gia_tri_cau">+%1$s điểm</string>
+    <string name="dinh_dang_gia_tri_cau">+%1$s điểm + giây</string>
     <string name="dinh_dang_chinh_xac">Đúng +%1$s</string>
     <string name="nhan_tra_loi_sai">Chưa đúng</string>
     <string name="het_gio">Hết giờ</string>
@@ -91,7 +92,7 @@
     <string name="het_gio_o_cau">Hết giờ ở câu %1$d</string>
     <string name="dinh_dang_diem_cuoi">%1$s điểm</string>
     <string name="dinh_dang_so_cau_dung">Đúng %1$d/%2$d câu</string>
-    <string name="loi_nhan_chien_thang">Chinh phục 15 bậc!</string>
+    <string name="dinh_dang_so_cau_dung_vo_tan">Đúng %1$d câu</string>
     <string name="loi_nhan_dung_cuoc_choi">Đã chốt điểm</string>
     <string name="danh_gia_xuat_sac">Xuất sắc!</string>
     <string name="danh_gia_gioi">Rất tốt!</string>
@@ -106,8 +107,6 @@
 
     <!-- ===== Bảng xếp hạng ===== -->
     <string name="tieu_de_bang_xep_hang">Bảng xếp hạng</string>
-    <string name="nguon_truc_tuyen">Trực tuyến</string>
-    <string name="nguon_tren_may">Trên máy</string>
     <string name="loi_firestore_quyen">Không có quyền truy cập</string>
     <string name="loi_firestore_chua_tao">Chưa có bảng trực tuyến</string>
     <string name="loi_firestore_mat_mang">không có kết nối mạng</string>

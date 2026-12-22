@@ -61,6 +61,12 @@ public final class KhoCauHoi {
         return chonTheoNgan(layKhoDuoiHinh(), SO_CAU_DUOI_HINH, lichSu, NGAN_DUOI_HINH, new HashMap<>());
     }
 
+    /** Nạp thêm một đợt câu khó khi người chơi vượt qua 15 bậc đầu của Leo thang. */
+    public static List<CauHoi> layThemCauLeoThang(LichSuCauHoi lichSu) {
+        List<CauHoi> cauKho = locTheoDoKho(layKhoDoChu(), CauHoi.KHO);
+        return chonTheoNgan(cauKho, SO_CAU_MOI_MUC_DO, lichSu, NGAN_LEO_THANG + CauHoi.KHO, new HashMap<>());
+    }
+
     private static List<CauHoi> chonTheoNgan(List<CauHoi> kho, int soLuong,
                                               LichSuCauHoi lichSu, String ngan,
                                               Map<String, Integer> demChuDe) {

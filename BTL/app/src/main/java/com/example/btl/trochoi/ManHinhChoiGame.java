@@ -27,7 +27,6 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 
 import com.example.btl.R;
-import com.example.btl.dulieu.CoSoDuLieu;
 import com.example.btl.ketqua.ManHinhKetQua;
 import com.example.btl.tienich.HinhGoiY;
 import com.example.btl.tienich.KhoaTruyenDuLieu;
@@ -92,6 +91,7 @@ public class ManHinhChoiGame extends AppCompatActivity {
     private long thoiGianMoiCauMs;
 
     private List<CauHoi> danhSachCauHoi;
+    private LichSuCauHoi lichSuCauHoi;
     private int chiSoHienTai = 0;
     private int diemSo = 0;
     private int soCauDung = 0;
@@ -122,7 +122,8 @@ public class ManHinhChoiGame extends AppCompatActivity {
         anhXaGiaoDien();
         quanLyAmThanh = new QuanLyAmThanh(this);
         // Mỗi lượt bốc đề ngẫu nhiên, ưu tiên câu chưa gặp ở các lượt trước
-        danhSachCauHoi = KhoCauHoi.taoDeThi(cheDo, new LichSuCauHoiTrenMay(this));
+        lichSuCauHoi = new LichSuCauHoiTrenMay(this);
+        danhSachCauHoi = KhoCauHoi.taoDeThi(cheDo, lichSuCauHoi);
 
         caiDatTheoCheDo();
         ganSuKien();
@@ -232,7 +233,11 @@ public class ManHinhChoiGame extends AppCompatActivity {
         thoiGianConLaiMs = thoiGianMoiCauMs;
 
         CauHoi cauHoi = layCauHienTai();
-        tvTienDo.setText(getString(R.string.dinh_dang_tien_do, chiSoHienTai + 1, danhSachCauHoi.size()));
+        if (laLeoThang) {
+            tvTienDo.setText(getString(R.string.dinh_dang_cau_hien_tai, chiSoHienTai + 1));
+        } else {
+            tvTienDo.setText(getString(R.string.dinh_dang_tien_do, chiSoHienTai + 1, danhSachCauHoi.size()));
+        }
         capNhatDiemHienThi();
         tvChuDe.setText(cauHoi.layChuDe());
         if (laLeoThang) {
@@ -263,10 +268,15 @@ public class ManHinhChoiGame extends AppCompatActivity {
         tvDiem.setText(getString(R.string.dinh_dang_diem_cuoi, ThangDiem.dinhDangDiem(diemSo)));
     }
 
-    /** Tạo 15 ô bậc thang (chỉ chạy một lần khi vào chế độ Leo thang). */
+    /** Tạo các ô bậc thang khởi đầu (chỉ chạy một lần khi vào chế độ Leo thang). */
     private void taoThangDiem() {
         khungThangDiem.removeAllViews();
-        for (int bac = 1; bac <= danhSachCauHoi.size(); bac++) {
+        themCacBacThangDiem(1, danhSachCauHoi.size());
+    }
+
+    /** Nối thêm ô bậc thang khi nạp thêm câu vô tận. */
+    private void themCacBacThangDiem(int bacBatDau, int bacKetThuc) {
+        for (int bac = bacBatDau; bac <= bacKetThuc; bac++) {
             TextView oBac = new TextView(this);
             oBac.setText(getString(R.string.dinh_dang_bac_thang, bac,
                     ThangDiem.dinhDangDiem(ThangDiem.layDiemCuaBac(bac))));
@@ -429,10 +439,10 @@ public class ManHinhChoiGame extends AppCompatActivity {
     }
 
     private void congDiemKhiDung() {
+        int giayConLai = (int) ((thoiGianConLaiMs + 999L) / 1000L);
         if (laLeoThang) {
-            diemCauVuaRoi = ThangDiem.diemThuong(chiSoHienTai + 1);
+            diemCauVuaRoi = ThangDiem.diemThuong(chiSoHienTai + 1) + giayConLai;
         } else {
-            int giayConLai = (int) ((thoiGianConLaiMs + 999L) / 1000L);
             int thuong = chuoiDungLienTiep >= CHUOI_BAT_DAU_THUONG ? DIEM_THUONG_CHUOI : 0;
             diemCauVuaRoi = DIEM_CO_BAN_DUOI_HINH + giayConLai + thuong;
         }
@@ -452,9 +462,14 @@ public class ManHinhChoiGame extends AppCompatActivity {
         chiSoHienTai++;
         if (chiSoHienTai < danhSachCauHoi.size()) {
             hienThiCauHoi();
+        } else if (laLeoThang) {
+            // Chế độ Leo thang vô tận: nạp thêm đợt câu khó mới và nối thêm bậc thang
+            int bacBatDau = danhSachCauHoi.size() + 1;
+            danhSachCauHoi.addAll(KhoCauHoi.layThemCauLeoThang(lichSuCauHoi));
+            themCacBacThangDiem(bacBatDau, danhSachCauHoi.size());
+            hienThiCauHoi();
         } else {
-            String lyDo = laLeoThang ? ManHinhKetQua.LY_DO_CHIEN_THANG : ManHinhKetQua.LY_DO_HET_CAU_HOI;
-            ketThucLuot(lyDo);
+            ketThucLuot(ManHinhKetQua.LY_DO_HET_CAU_HOI);
         }
     }
 
@@ -523,7 +538,7 @@ public class ManHinhChoiGame extends AppCompatActivity {
         }
     }
 
-    /** Lưu điểm trên luồng nền rồi chuyển sang màn hình kết quả. */
+    /** Chuyển sang màn hình kết quả (nơi đồng bộ kỷ lục trực tuyến lên Firestore). */
     private void ketThucLuot(String lyDo) {
         if (daKetThuc) {
             return;
@@ -533,21 +548,16 @@ public class ManHinhChoiGame extends AppCompatActivity {
         tamDungTatCa();
         khoaTatCaNutDapAn();
 
-        CoSoDuLieu.layThucThe(this).luuDiemBatDongBo(maNguoiDung, tenNguoiChoi, cheDo, diemCuoi, () -> {
-            if (isFinishing() || isDestroyed()) {
-                return;
-            }
-            Intent yDinh = new Intent(this, ManHinhKetQua.class);
-            yDinh.putExtra(KhoaTruyenDuLieu.TEN_NGUOI_CHOI, tenNguoiChoi);
-            yDinh.putExtra(KhoaTruyenDuLieu.MA_NGUOI_DUNG, maNguoiDung);
-            yDinh.putExtra(KhoaTruyenDuLieu.CHE_DO, cheDo);
-            yDinh.putExtra(KhoaTruyenDuLieu.DIEM_SO, diemCuoi);
-            yDinh.putExtra(KhoaTruyenDuLieu.SO_CAU_DUNG, soCauDung);
-            yDinh.putExtra(KhoaTruyenDuLieu.TONG_SO_CAU, danhSachCauHoi.size());
-            yDinh.putExtra(KhoaTruyenDuLieu.LY_DO_KET_THUC, lyDo);
-            startActivity(yDinh);
-            finish();
-        });
+        Intent yDinh = new Intent(this, ManHinhKetQua.class);
+        yDinh.putExtra(KhoaTruyenDuLieu.TEN_NGUOI_CHOI, tenNguoiChoi);
+        yDinh.putExtra(KhoaTruyenDuLieu.MA_NGUOI_DUNG, maNguoiDung);
+        yDinh.putExtra(KhoaTruyenDuLieu.CHE_DO, cheDo);
+        yDinh.putExtra(KhoaTruyenDuLieu.DIEM_SO, diemCuoi);
+        yDinh.putExtra(KhoaTruyenDuLieu.SO_CAU_DUNG, soCauDung);
+        yDinh.putExtra(KhoaTruyenDuLieu.TONG_SO_CAU, laLeoThang ? 0 : danhSachCauHoi.size());
+        yDinh.putExtra(KhoaTruyenDuLieu.LY_DO_KET_THUC, lyDo);
+        startActivity(yDinh);
+        finish();
     }
 
     // =====================================================================

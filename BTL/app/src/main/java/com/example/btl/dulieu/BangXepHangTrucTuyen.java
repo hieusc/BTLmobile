@@ -63,6 +63,11 @@ public final class BangXepHangTrucTuyen {
         void khiCoDiem(int diem);
     }
 
+    public interface KhiCoKyLuc {
+        /** -1 nghĩa là chưa có điểm trên mạng ở chế độ đó. */
+        void khiCoKyLuc(int kyLucLeoThang, int kyLucDuoiHinh);
+    }
+
     public interface KhiCoDuLieu {
         void khiCoDuLieu(List<BanGhiDiem> danhSach, boolean dangNgoaiTuyen);
     }
@@ -177,6 +182,22 @@ public final class BangXepHangTrucTuyen {
                     khiCoDiem.khiCoDiem(diem != null ? diem.intValue() : -1);
                 })
                 .addOnFailureListener(loi -> khiCoDiem.khiCoDiem(-1));
+    }
+
+    /** Đọc kỷ lục cả hai chế độ của người chơi trên Firestore (dùng cho trang chủ). */
+    public static void layKyLucCuaToi(String maNguoiDung, KhiCoKyLuc khiCoKyLuc) {
+        FirebaseFirestore.getInstance()
+                .collection(BO_SUU_TAP)
+                .document(maNguoiDung)
+                .get()
+                .addOnSuccessListener(taiLieu -> {
+                    Long leoThang = taiLieu.exists() ? taiLieu.getLong(TRUONG_DIEM_LEO_THANG) : null;
+                    Long duoiHinh = taiLieu.exists() ? taiLieu.getLong(TRUONG_DIEM_DUOI_HINH) : null;
+                    khiCoKyLuc.khiCoKyLuc(
+                            leoThang != null ? leoThang.intValue() : -1,
+                            duoiHinh != null ? duoiHinh.intValue() : -1);
+                })
+                .addOnFailureListener(loi -> khiCoKyLuc.khiCoKyLuc(-1, -1));
     }
 
     private static BanGhiDiem chuyenThanhBanGhi(DocumentSnapshot taiLieu, String cheDoLoc) {

@@ -10,7 +10,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.example.btl.R;
 import com.example.btl.bangxephang.ManHinhBangXepHang;
 import com.example.btl.caidat.ManHinhCaiDat;
-import com.example.btl.dulieu.CoSoDuLieu;
+import com.example.btl.dulieu.BangXepHangTrucTuyen;
 import com.example.btl.tienich.KhoaTruyenDuLieu;
 import com.example.btl.trochoi.CheDoChoi;
 import com.example.btl.trochoi.ManHinhChoiGame;
@@ -93,7 +93,7 @@ public class ManHinhTrangChu extends AppCompatActivity {
     }
 
     private void taiKyLuc() {
-        CoSoDuLieu.layThucThe(this).layKyLucBatDongBo(nguoiDung.getUid(), (leoThang, duoiHinh) -> {
+        BangXepHangTrucTuyen.layKyLucCuaToi(nguoiDung.getUid(), (leoThang, duoiHinh) -> {
             if (isFinishing() || isDestroyed()) {
                 return;
             }
