@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Vương miện cho người đứng hạng 1 -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="32dp" android:height="24dp" android:viewportWidth="32" android:viewportHeight="24">
     <path android:fillColor="@color/mau_vang"

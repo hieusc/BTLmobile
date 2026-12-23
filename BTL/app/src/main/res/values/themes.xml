@@ -1,6 +1,5 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- ===== Giao diện chung: tối kiểu sân khấu game show, không có thanh tiêu đề ===== -->
     <style name="Base.Theme.BTL" parent="Theme.Material3.Dark.NoActionBar">
         <item name="colorPrimary">@color/mau_vang</item>
         <item name="colorOnPrimary">@color/mau_nen_dam</item>
@@ -21,7 +20,6 @@
 
     <style name="Theme.BTL" parent="Base.Theme.BTL" />
 
-    <!-- ===== Nút đáp án A/B/C/D: bo tròn, viền vàng ===== -->
     <style name="NutDapAn" parent="Widget.Material3.Button">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
@@ -41,7 +39,6 @@
         <item name="cornerRadius">29dp</item>
     </style>
 
-    <!-- ===== Nút hành động chính: nền vàng ===== -->
     <style name="NutChinh" parent="Widget.Material3.Button">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">56dp</item>
@@ -52,7 +49,6 @@
         <item name="cornerRadius">28dp</item>
     </style>
 
-    <!-- ===== Nút phụ: viền vàng, nền trong suốt ===== -->
     <style name="NutPhu" parent="Widget.Material3.Button.OutlinedButton">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">56dp</item>
@@ -62,7 +58,6 @@
         <item name="cornerRadius">28dp</item>
     </style>
 
-    <!-- ===== Bảng xếp hạng: chip lọc chế độ (Material 3 Filter Chip) ===== -->
     <style name="ChipLoc" parent="Widget.Material3.Chip.Filter">
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
@@ -77,13 +72,11 @@
         <item name="rippleColor">@color/mau_vang_trong</item>
     </style>
 
-    <!-- Dòng phụ dưới tiêu đề: trạng thái kết nối của bảng xếp hạng -->
     <style name="ChuPhuDeManHinh" parent="TextAppearance.Material3.BodySmall">
         <item name="android:textColor">@color/mau_chu_phu</item>
         <item name="android:textSize">13sp</item>
     </style>
 
-    <!-- ===== Nút biểu tượng tròn (quay lại, cài đặt) ===== -->
     <style name="NutBieuTuong">
         <item name="android:layout_width">48dp</item>
         <item name="android:layout_height">48dp</item>
@@ -92,7 +85,6 @@
         <item name="tint">@color/mau_vang</item>
     </style>
 
-    <!-- ===== Thanh tiêu đề trên cùng (Material 3 Top App Bar): nút quay lại + tên màn hình ===== -->
     <style name="ThanhTieuDe" parent="Widget.Material3.Toolbar">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">64dp</item>
@@ -104,13 +96,10 @@
         <item name="titleTextColor">@color/mau_vang</item>
     </style>
 
-    <!-- Title Large (22sp) của Material 3, in đậm cho hợp phong cách game show -->
     <style name="ChuTieuDeManHinh" parent="TextAppearance.Material3.TitleLarge">
         <item name="android:textStyle">bold</item>
     </style>
 
-    <!-- ===== Màn hình Cài đặt: nhãn nhóm, thẻ nhóm, từng dòng ===== -->
-    <!-- Nhãn nhóm theo kiểu Title Small màu chủ đạo, giống mục Cài đặt của Android -->
     <style name="NhanNhom">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
@@ -185,7 +174,6 @@
         <item name="android:background">@color/mau_vien_mo</item>
     </style>
 
-    <!-- ===== Ô nhập liệu có viền bo tròn ===== -->
     <style name="ONhapLieu" parent="Widget.Material3.TextInputLayout.OutlinedBox">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>

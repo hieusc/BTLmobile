@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Trang chủ: thanh trên (ảnh đại diện, tên người chơi, nút cài đặt), logo, 2 thẻ chế độ kèm kỷ lục, bảng xếp hạng -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -23,7 +22,6 @@
             android:paddingEnd="16dp"
             android:paddingBottom="20dp">
 
-            <!-- ===== 1. Thanh trên: ảnh đại diện + tên người chơi + nút cài đặt ===== -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -68,13 +66,11 @@
                     android:src="@drawable/ic_cai_dat" />
             </LinearLayout>
 
-            <!-- Chừa ít khoảng trống phía trên để logo gần thanh tài khoản hơn. -->
             <Space
                 android:layout_width="match_parent"
                 android:layout_height="0dp"
                 android:layout_weight="2" />
 
-            <!-- ===== 2. Logo và tiêu đề ===== -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -100,9 +96,6 @@
                     android:textStyle="bold" />
             </LinearLayout>
 
-            <!-- ===== 3. Chọn chế độ chơi ===== -->
-
-            <!-- Thẻ chế độ: Leo thang trí tuệ -->
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/theLeoThang"
                 android:layout_width="match_parent"
@@ -168,7 +161,6 @@
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- Thẻ chế độ: Đuổi hình bắt chữ -->
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/theDuoiHinh"
                 android:layout_width="match_parent"
@@ -235,7 +227,6 @@
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- ===== 4. Bảng xếp hạng ===== -->
             <Button
                 android:id="@+id/btnBangXepHang"
                 style="@style/NutPhu"

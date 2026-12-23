@@ -33,32 +33,20 @@ import com.google.firebase.firestore.ListenerRegistration;
 
 import java.util.List;
 
-/**
- * Màn hình bảng xếp hạng Top 5 trực tuyến (Cloud Firestore, cập nhật tức thì):
- * - Chip lọc chế độ: Tất cả / Leo thang / Đuổi hình.
- * - Bục vinh danh Top 3, các hạng sau dạng danh sách.
- * - Thẻ "Bạn" ghim cuối màn hình: hạng và kỷ lục của chính người chơi, kể cả khi chưa vào Top 5.
- * - Dòng phụ dưới tiêu đề cho biết đang xem dữ liệu trực tiếp hay bản lưu tạm ngoại tuyến.
- */
 public class ManHinhBangXepHang extends AppCompatActivity {
 
-    // =====================================================================
-    // 1. THÀNH PHẦN GIAO DIỆN
-    // =====================================================================
     private MaterialToolbar thanhTieuDe;
     private ChipGroup nhomLocCheDo;
     private RecyclerView rvBangXepHang;
     private CircularProgressIndicator pbDangTai;
     private BoDieuHopBangXepHang boDieuHop;
 
-    // Trạng thái trống / lỗi
     private View khungTrangThai;
     private ImageView ivTrangThai;
     private TextView tvTieuDeTrangThai;
     private TextView tvMoTaTrangThai;
     private MaterialButton btnThuLai;
 
-    // Thẻ "Bạn"
     private View theCuaBan;
     private TextView tvHangCuaBan;
     private TextView tvAnhCuaBan;
@@ -66,21 +54,15 @@ public class ManHinhBangXepHang extends AppCompatActivity {
     private TextView tvMoTaCuaBan;
     private TextView tvDiemCuaBan;
 
-    // =====================================================================
-    // 2. TRẠNG THÁI
-    // =====================================================================
     private static final int CHUA_TAI_DIEM = Integer.MIN_VALUE;
 
     private FirebaseUser nguoiDung;
     private String cheDoDangLoc = CheDoChoi.TAT_CA;
     private ListenerRegistration langNgheTrucTuyen;
-    private int maLanTai = 0;          // Bỏ qua kết quả của lần tải cũ khi đổi bộ lọc liên tục
-    private boolean daChayHieuUng;     // Hiệu ứng trượt lên chỉ chạy một lần mỗi lần tải
-    private int diemNgoaiTopDaTai = CHUA_TAI_DIEM; // Kỷ lục của bạn khi chưa vào Top 5 (đọc 1 lần)
+    private int maLanTai = 0;
+    private boolean daChayHieuUng;
+    private int diemNgoaiTopDaTai = CHUA_TAI_DIEM;
 
-    // =====================================================================
-    // 3. VÒNG ĐỜI ACTIVITY
-    // =====================================================================
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -102,13 +84,10 @@ public class ManHinhBangXepHang extends AppCompatActivity {
     @Override
     protected void onStop() {
         super.onStop();
-        // Ngừng lắng nghe Firestore khi rời màn hình để tiết kiệm pin và lượt đọc
+
         huyLangNgheTrucTuyen();
     }
 
-    // =====================================================================
-    // 4. KHỞI TẠO
-    // =====================================================================
     private void anhXaGiaoDien() {
         thanhTieuDe = findViewById(R.id.thanhTieuDe);
         nhomLocCheDo = findViewById(R.id.nhomLocCheDo);
@@ -135,7 +114,6 @@ public class ManHinhBangXepHang extends AppCompatActivity {
         rvBangXepHang.setAdapter(boDieuHop);
     }
 
-    /** Nếu mở từ màn hình kết quả thì chọn sẵn bộ lọc theo chế độ vừa chơi. */
     private void chonBoLocBanDau() {
         String cheDoBanDau = getIntent().getStringExtra(KhoaTruyenDuLieu.CHE_DO);
         if (CheDoChoi.DO_CHU.equals(cheDoBanDau)) {
@@ -171,9 +149,6 @@ public class ManHinhBangXepHang extends AppCompatActivity {
         btnThuLai.setOnClickListener(nut -> taiBangXepHang());
     }
 
-    // =====================================================================
-    // 5. TẢI DỮ LIỆU TRỰC TUYẾN (FIRESTORE)
-    // =====================================================================
     private void taiBangXepHang() {
         huyLangNgheTrucTuyen();
         final int lanTai = ++maLanTai;
@@ -207,9 +182,6 @@ public class ManHinhBangXepHang extends AppCompatActivity {
         }
     }
 
-    // =====================================================================
-    // 6. HIỂN THỊ CÁC TRẠNG THÁI: ĐANG TẢI / CÓ DỮ LIỆU / TRỐNG / LỖI
-    // =====================================================================
     private void hienDangTai() {
         pbDangTai.setVisibility(View.VISIBLE);
         rvBangXepHang.setVisibility(View.GONE);
@@ -253,7 +225,6 @@ public class ManHinhBangXepHang extends AppCompatActivity {
         khungTrangThai.setVisibility(View.VISIBLE);
     }
 
-    /** Dòng phụ dưới tiêu đề, có chấm màu phía trước (0 = không có chấm). */
     private void datDongPhu(@StringRes int idNoiDung, @ColorRes int idMauCham) {
         SpannableStringBuilder dongPhu = new SpannableStringBuilder();
         if (idMauCham != 0) {
@@ -265,9 +236,6 @@ public class ManHinhBangXepHang extends AppCompatActivity {
         thanhTieuDe.setSubtitle(dongPhu);
     }
 
-    // =====================================================================
-    // 7. THẺ "BẠN": HẠNG VÀ KỶ LỤC CỦA CHÍNH NGƯỜI CHƠI
-    // =====================================================================
     private void capNhatTheCuaBan(List<BanGhiDiem> danhSach, int lanTai) {
         if (nguoiDung == null || danhSach.isEmpty()) {
             theCuaBan.setVisibility(View.GONE);
@@ -279,7 +247,6 @@ public class ManHinhBangXepHang extends AppCompatActivity {
         tvTenCuaBan.setText(getString(R.string.dinh_dang_ten_cua_ban, tenCuaBan));
         theCuaBan.setVisibility(View.VISIBLE);
 
-        // Đã có trong Top 5: lấy luôn hạng và điểm từ danh sách
         for (int i = 0; i < danhSach.size(); i++) {
             BanGhiDiem banGhi = danhSach.get(i);
             if (maCuaBan.equals(banGhi.layMaNguoiDung())) {
@@ -292,7 +259,6 @@ public class ManHinhBangXepHang extends AppCompatActivity {
             }
         }
 
-        // Chưa vào Top 5: đọc kỷ lục riêng của bạn (chỉ một lần cho mỗi lần tải)
         tvHangCuaBan.setText("–");
         if (diemNgoaiTopDaTai != CHUA_TAI_DIEM) {
             ganDiemNgoaiTop(diemNgoaiTopDaTai);
@@ -307,7 +273,6 @@ public class ManHinhBangXepHang extends AppCompatActivity {
         });
     }
 
-    /** @param diem kỷ lục của bạn ở bộ lọc đang xem; -1 nếu chưa chơi. */
     private void ganDiemNgoaiTop(int diem) {
         diemNgoaiTopDaTai = diem;
         if (diem < 0) {

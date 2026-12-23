@@ -18,28 +18,19 @@ import com.example.btl.trochoi.CheDoChoi;
 import com.example.btl.trochoi.ManHinhChoiGame;
 import com.example.btl.trochoi.ThangDiem;
 
-/**
- * Màn hình kết quả sau một lượt chơi: lời nhắn theo cách kết thúc, điểm, số câu đúng,
- * và trạng thái đồng bộ điểm lên bảng xếp hạng trực tuyến (Firestore).
- */
 public class ManHinhKetQua extends AppCompatActivity {
 
-    // ===== 1. CÁC CÁCH KẾT THÚC LƯỢT CHƠI =====
     public static final String LY_DO_DUNG_CUOC_CHOI = "dung_cuoc_choi";
     public static final String LY_DO_TRA_LOI_SAI = "tra_loi_sai";
     public static final String LY_DO_HET_GIO = "het_gio";
-    public static final String LY_DO_HET_CAU_HOI = "het_cau_hoi";
 
-    // ===== 2. DỮ LIỆU NHẬN TỪ MÀN HÌNH CHƠI =====
     private String tenNguoiChoi;
     private String maNguoiDung;
     private String cheDo;
     private String lyDoKetThuc;
     private int diemSo;
     private int soCauDung;
-    private int tongSoCau;
 
-    // ===== 3. VÒNG ĐỜI ACTIVITY =====
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -48,13 +39,11 @@ public class ManHinhKetQua extends AppCompatActivity {
         hienThiKetQua();
         ganSuKien();
 
-        // Chỉ đồng bộ ở lần tạo đầu tiên (không lặp lại khi màn hình được tạo lại)
         if (savedInstanceState == null) {
             dongBoDiemTrucTuyen();
         }
     }
 
-    // ===== 4. ĐỌC DỮ LIỆU =====
     private void docDuLieuTruyenVao() {
         Intent yDinh = getIntent();
         tenNguoiChoi = yDinh.getStringExtra(KhoaTruyenDuLieu.TEN_NGUOI_CHOI);
@@ -63,7 +52,6 @@ public class ManHinhKetQua extends AppCompatActivity {
         lyDoKetThuc = yDinh.getStringExtra(KhoaTruyenDuLieu.LY_DO_KET_THUC);
         diemSo = yDinh.getIntExtra(KhoaTruyenDuLieu.DIEM_SO, 0);
         soCauDung = yDinh.getIntExtra(KhoaTruyenDuLieu.SO_CAU_DUNG, 0);
-        tongSoCau = yDinh.getIntExtra(KhoaTruyenDuLieu.TONG_SO_CAU, 0);
 
         if (tenNguoiChoi == null) {
             tenNguoiChoi = getString(R.string.nguoi_choi_mac_dinh);
@@ -72,11 +60,10 @@ public class ManHinhKetQua extends AppCompatActivity {
             cheDo = CheDoChoi.DO_CHU;
         }
         if (lyDoKetThuc == null) {
-            lyDoKetThuc = LY_DO_HET_CAU_HOI;
+            lyDoKetThuc = LY_DO_DUNG_CUOC_CHOI;
         }
     }
 
-    // ===== 5. HIỂN THỊ =====
     private void hienThiKetQua() {
         ImageView anhKetQua = findViewById(R.id.anhKetQua);
         TextView tvLoiNhan = findViewById(R.id.tvLoiNhan);
@@ -86,17 +73,9 @@ public class ManHinhKetQua extends AppCompatActivity {
 
         tvCheDo.setText(CheDoChoi.layTenHienThi(cheDo));
         tvDiemCuoi.setText(getString(R.string.dinh_dang_diem_cuoi, ThangDiem.dinhDangDiem(diemSo)));
-        if (tongSoCau > 0) {
-            tvSoCauDung.setText(getString(R.string.dinh_dang_so_cau_dung, soCauDung, tongSoCau));
-        } else {
-            tvSoCauDung.setText(getString(R.string.dinh_dang_so_cau_dung_vo_tan, soCauDung));
-        }
+        tvSoCauDung.setText(getString(R.string.dinh_dang_so_cau_dung_vo_tan, soCauDung));
 
         switch (lyDoKetThuc) {
-            case LY_DO_DUNG_CUOC_CHOI:
-                anhKetQua.setImageResource(R.drawable.ic_chot_diem);
-                tvLoiNhan.setText(R.string.loi_nhan_dung_cuoc_choi);
-                break;
             case LY_DO_TRA_LOI_SAI:
             case LY_DO_HET_GIO:
                 anhKetQua.setImageResource(R.drawable.ic_co_gang);
@@ -105,30 +84,12 @@ public class ManHinhKetQua extends AppCompatActivity {
                 tvLoiNhan.setText(getString(mauLoiNhan, soCauDung + 1));
                 break;
             default:
-                hienThiDanhGiaTheoTyLe(anhKetQua, tvLoiNhan);
+                anhKetQua.setImageResource(R.drawable.ic_chot_diem);
+                tvLoiNhan.setText(R.string.loi_nhan_dung_cuoc_choi);
                 break;
         }
     }
 
-    /** Đuổi hình bắt chữ khi đoán hết cả bộ hình: nhận xét theo tỷ lệ số câu đúng. */
-    private void hienThiDanhGiaTheoTyLe(ImageView anhKetQua, TextView tvLoiNhan) {
-        int tyLePhanTram = tongSoCau > 0 ? (soCauDung * 100) / tongSoCau : 0;
-        if (tyLePhanTram >= 90) {
-            anhKetQua.setImageResource(R.drawable.ic_cup);
-            tvLoiNhan.setText(R.string.danh_gia_xuat_sac);
-        } else if (tyLePhanTram >= 70) {
-            anhKetQua.setImageResource(R.drawable.ic_ngoi_sao);
-            tvLoiNhan.setText(R.string.danh_gia_gioi);
-        } else if (tyLePhanTram >= 50) {
-            anhKetQua.setImageResource(R.drawable.ic_ngoi_sao);
-            tvLoiNhan.setText(R.string.danh_gia_kha);
-        } else {
-            anhKetQua.setImageResource(R.drawable.ic_co_gang);
-            tvLoiNhan.setText(R.string.danh_gia_can_co_gang);
-        }
-    }
-
-    // ===== 6. SỰ KIỆN NÚT BẤM =====
     private void ganSuKien() {
         Button btnChoiLai = findViewById(R.id.btnChoiLai);
         Button btnXemBangXepHang = findViewById(R.id.btnXemBangXepHang);
@@ -149,11 +110,9 @@ public class ManHinhKetQua extends AppCompatActivity {
             startActivity(yDinh);
         });
 
-        // Màn hình chính vẫn nằm bên dưới nên chỉ cần đóng màn hình này
         btnVeTrangChu.setOnClickListener(khung -> finish());
     }
 
-    // ===== 7. ĐỒNG BỘ ĐIỂM LÊN BẢNG XẾP HẠNG TRỰC TUYẾN =====
     private void dongBoDiemTrucTuyen() {
         if (maNguoiDung == null) {
             return;

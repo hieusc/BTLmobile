@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Màn hình chơi kiểu game show: thanh trên, thang điểm, đồng hồ, khung câu hỏi, 4 nút đáp án A/B/C/D -->
 <ScrollView
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -17,7 +16,6 @@
         android:orientation="vertical"
         android:padding="16dp">
 
-        <!-- ===== 1. Thanh trên: Câu x/y | Điểm | Dừng ===== -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -62,7 +60,6 @@
                 app:strokeColor="@color/mau_vang" />
         </LinearLayout>
 
-        <!-- ===== 2. Thang điểm 15 bậc (chỉ hiện ở Leo thang trí tuệ, tạo bằng code) ===== -->
         <HorizontalScrollView
             android:id="@+id/cuonThangDiem"
             android:layout_width="match_parent"
@@ -77,7 +74,6 @@
                 android:orientation="horizontal" />
         </HorizontalScrollView>
 
-        <!-- ===== 3. Đồng hồ đếm ngược ===== -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -109,7 +105,6 @@
                 android:textStyle="bold" />
         </LinearLayout>
 
-        <!-- ===== 4. Khung câu hỏi (chiếm phần trống còn lại) ===== -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -121,7 +116,6 @@
             android:orientation="vertical"
             android:padding="14dp">
 
-            <!-- Chủ đề của câu hỏi, ví dụ "Địa lý" -->
             <TextView
                 android:id="@+id/tvChuDe"
                 android:layout_width="wrap_content"
@@ -148,7 +142,6 @@
                 android:textSize="13sp"
                 android:textStyle="bold" />
 
-            <!-- Hình ảnh thực tế của chế độ Đuổi hình bắt chữ (tỷ lệ 4:3) -->
             <ImageView
                 android:id="@+id/ivHinhAnh"
                 android:layout_width="256dp"
@@ -173,7 +166,6 @@
                 android:textStyle="bold" />
         </LinearLayout>
 
-        <!-- ===== 5. Bốn nút đáp án A/B/C/D ===== -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnDapAnA"
             style="@style/NutDapAn"

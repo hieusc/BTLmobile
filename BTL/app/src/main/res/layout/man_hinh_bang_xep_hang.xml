@@ -1,9 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!--
-    Màn hình bảng xếp hạng trực tuyến (Cloud Firestore):
-    thanh tiêu đề (dòng phụ = trạng thái kết nối) → chip lọc chế độ
-    → bục vinh danh Top 3 + các hạng tiếp theo → thẻ "Bạn" ghim ở cuối màn hình.
--->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -14,7 +9,6 @@
     android:orientation="vertical"
     tools:context=".bangxephang.ManHinhBangXepHang">
 
-    <!-- ===== 1. Thanh tiêu đề: tên màn hình + trạng thái kết nối ở dòng phụ ===== -->
     <com.google.android.material.appbar.MaterialToolbar
         android:id="@+id/thanhTieuDe"
         style="@style/ThanhTieuDe"
@@ -22,7 +16,6 @@
         app:title="@string/tieu_de_bang_xep_hang"
         tools:subtitle="● Đang cập nhật trực tiếp" />
 
-    <!-- ===== 2. Chip lọc theo chế độ chơi ===== -->
     <com.google.android.material.chip.ChipGroup
         android:id="@+id/nhomLocCheDo"
         android:layout_width="match_parent"
@@ -51,13 +44,11 @@
             android:text="@string/loc_duoi_hinh" />
     </com.google.android.material.chip.ChipGroup>
 
-    <!-- ===== 3. Nội dung: danh sách / đang tải / trống / lỗi ===== -->
     <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1">
 
-        <!-- Dòng đầu là bục vinh danh Top 3, các dòng sau là hạng 4, 5 -->
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/rvBangXepHang"
             android:layout_width="match_parent"
@@ -66,7 +57,6 @@
             android:layoutAnimation="@anim/hieu_ung_danh_sach"
             android:paddingBottom="8dp" />
 
-        <!-- Trạng thái trống hoặc lỗi: biểu tượng + tiêu đề + mô tả (+ nút thử lại) -->
         <LinearLayout
             android:id="@+id/khungTrangThai"
             android:layout_width="match_parent"
@@ -129,7 +119,6 @@
             app:trackColor="@android:color/transparent" />
     </FrameLayout>
 
-    <!-- ===== 4. Thẻ "Bạn" ghim cuối màn hình: hạng và kỷ lục của chính người chơi ===== -->
     <LinearLayout
         android:id="@+id/theCuaBan"
         android:layout_width="match_parent"

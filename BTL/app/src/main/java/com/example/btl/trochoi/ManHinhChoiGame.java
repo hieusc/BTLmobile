@@ -37,12 +37,8 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import java.util.List;
 
-/** Hai chế độ dùng chung quy trình chọn đáp án, công bố và lưu điểm. */
 public class ManHinhChoiGame extends AppCompatActivity {
 
-    // =====================================================================
-    // 1. HẰNG SỐ
-    // =====================================================================
     private static final long THOI_GIAN_CAU_LEO_THANG_MS = 30_000L;
     private static final long THOI_GIAN_CAU_DUOI_HINH_MS = 20_000L;
     private static final long CHU_KY_CAP_NHAT_MS = 100L;
@@ -51,8 +47,6 @@ public class ManHinhChoiGame extends AppCompatActivity {
     private static final long TRE_CHUYEN_CAU_MS = 1_800L;
 
     private static final int DIEM_CO_BAN_DUOI_HINH = 10;
-    private static final int DIEM_THUONG_CHUOI = 5;
-    private static final int CHUOI_BAT_DAU_THUONG = 3;
 
     private static final int GIAI_DOAN_CHO_TRA_LOI = 0;
     private static final int GIAI_DOAN_DA_KHOA = 1;
@@ -65,9 +59,6 @@ public class ManHinhChoiGame extends AppCompatActivity {
 
     private static final String[] NHAN_DAP_AN = {"A", "B", "C", "D"};
 
-    // =====================================================================
-    // 2. THÀNH PHẦN GIAO DIỆN
-    // =====================================================================
     private TextView tvTienDo;
     private TextView tvDiem;
     private Button btnDungCuocChoi;
@@ -81,9 +72,6 @@ public class ManHinhChoiGame extends AppCompatActivity {
     private TextView tvCauHoi;
     private final MaterialButton[] nutDapAn = new MaterialButton[CauHoi.SO_LUA_CHON];
 
-    // =====================================================================
-    // 3. TRẠNG THÁI LƯỢT CHƠI
-    // =====================================================================
     private String tenNguoiChoi;
     private String maNguoiDung;
     private String cheDo;
@@ -95,11 +83,10 @@ public class ManHinhChoiGame extends AppCompatActivity {
     private int chiSoHienTai = 0;
     private int diemSo = 0;
     private int soCauDung = 0;
-    private int chuoiDungLienTiep = 0;
     private int diemCauVuaRoi = 0;
 
     private int giaiDoan = GIAI_DOAN_CHO_TRA_LOI;
-    private int viTriDaChon = -1; // -1: hết giờ mà chưa chọn
+    private int viTriDaChon = -1;
     private boolean traLoiDung = false;
     private long thoiGianConLaiMs;
 
@@ -110,9 +97,6 @@ public class ManHinhChoiGame extends AppCompatActivity {
     private final Handler boXuLyTre = new Handler(Looper.getMainLooper());
     private QuanLyAmThanh quanLyAmThanh;
 
-    // =====================================================================
-    // 4. VÒNG ĐỜI ACTIVITY
-    // =====================================================================
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -121,7 +105,6 @@ public class ManHinhChoiGame extends AppCompatActivity {
         docDuLieuTruyenVao();
         anhXaGiaoDien();
         quanLyAmThanh = new QuanLyAmThanh(this);
-        // Mỗi lượt bốc đề ngẫu nhiên, ưu tiên câu chưa gặp ở các lượt trước
         lichSuCauHoi = new LichSuCauHoiTrenMay(this);
         danhSachCauHoi = KhoCauHoi.taoDeThi(cheDo, lichSuCauHoi);
 
@@ -134,7 +117,6 @@ public class ManHinhChoiGame extends AppCompatActivity {
     @Override
     protected void onPause() {
         super.onPause();
-        // Tạm dừng đồng hồ khi rời màn hình hoặc có cuộc gọi đến
         tamDungTatCa();
     }
 
@@ -153,9 +135,6 @@ public class ManHinhChoiGame extends AppCompatActivity {
         }
     }
 
-    // =====================================================================
-    // 5. KHỞI TẠO
-    // =====================================================================
     private void docDuLieuTruyenVao() {
         Intent yDinh = getIntent();
         tenNguoiChoi = yDinh.getStringExtra(KhoaTruyenDuLieu.TEN_NGUOI_CHOI);
@@ -189,7 +168,6 @@ public class ManHinhChoiGame extends AppCompatActivity {
         nutDapAn[3] = findViewById(R.id.btnDapAnD);
     }
 
-    /** Leo thang: hiện thang điểm và câu hỏi chữ. Đuổi hình: chỉ hiện khung hình ảnh. */
     private void caiDatTheoCheDo() {
         pbThoiGian.setMax((int) thoiGianMoiCauMs);
         if (laLeoThang) {
@@ -223,9 +201,6 @@ public class ManHinhChoiGame extends AppCompatActivity {
         });
     }
 
-    // =====================================================================
-    // 6. HIỂN THỊ CÂU HỎI VÀ THANG ĐIỂM
-    // =====================================================================
     private void hienThiCauHoi() {
         giaiDoan = GIAI_DOAN_CHO_TRA_LOI;
         viTriDaChon = -1;
@@ -233,11 +208,7 @@ public class ManHinhChoiGame extends AppCompatActivity {
         thoiGianConLaiMs = thoiGianMoiCauMs;
 
         CauHoi cauHoi = layCauHienTai();
-        if (laLeoThang) {
-            tvTienDo.setText(getString(R.string.dinh_dang_cau_hien_tai, chiSoHienTai + 1));
-        } else {
-            tvTienDo.setText(getString(R.string.dinh_dang_tien_do, chiSoHienTai + 1, danhSachCauHoi.size()));
-        }
+        tvTienDo.setText(getString(R.string.dinh_dang_cau_hien_tai, chiSoHienTai + 1));
         capNhatDiemHienThi();
         tvChuDe.setText(cauHoi.layChuDe());
         if (laLeoThang) {
@@ -268,13 +239,11 @@ public class ManHinhChoiGame extends AppCompatActivity {
         tvDiem.setText(getString(R.string.dinh_dang_diem_cuoi, ThangDiem.dinhDangDiem(diemSo)));
     }
 
-    /** Tạo các ô bậc thang khởi đầu (chỉ chạy một lần khi vào chế độ Leo thang). */
     private void taoThangDiem() {
         khungThangDiem.removeAllViews();
         themCacBacThangDiem(1, danhSachCauHoi.size());
     }
 
-    /** Nối thêm ô bậc thang khi nạp thêm câu vô tận. */
     private void themCacBacThangDiem(int bacBatDau, int bacKetThuc) {
         for (int bac = bacBatDau; bac <= bacKetThuc; bac++) {
             TextView oBac = new TextView(this);
@@ -295,7 +264,6 @@ public class ManHinhChoiGame extends AppCompatActivity {
         }
     }
 
-    /** Tô màu thang điểm: đã vượt qua (xanh), đang chơi (vàng), chưa tới (tối). */
     private void capNhatThangDiem() {
         int mauVang = ContextCompat.getColor(this, R.color.mau_vang);
         for (int chiSo = 0; chiSo < khungThangDiem.getChildCount(); chiSo++) {
@@ -320,7 +288,6 @@ public class ManHinhChoiGame extends AppCompatActivity {
             oBac.setTypeface(null, chiSo == chiSoHienTai ? Typeface.BOLD : Typeface.NORMAL);
         }
 
-        // Cuộn để bậc hiện tại nằm giữa màn hình
         cuonThangDiem.post(() -> {
             View oHienTai = khungThangDiem.getChildAt(chiSoHienTai);
             if (oHienTai != null) {
@@ -330,9 +297,6 @@ public class ManHinhChoiGame extends AppCompatActivity {
         });
     }
 
-    // =====================================================================
-    // 7. ĐỒNG HỒ ĐẾM NGƯỢC
-    // =====================================================================
     private void batDauDemNguoc(long thoiLuongMs) {
         dungDemNguoc();
         boDemThoiGian = new CountDownTimer(thoiLuongMs, CHU_KY_CAP_NHAT_MS) {
@@ -372,9 +336,6 @@ public class ManHinhChoiGame extends AppCompatActivity {
         pbThoiGian.setProgressTintList(ColorStateList.valueOf(mau));
     }
 
-    // =====================================================================
-    // 8. XỬ LÝ TRẢ LỜI: CHỌN → KHÓA → CÔNG BỐ → CÂU TIẾP
-    // =====================================================================
     private void chonDapAn(int viTri) {
         if (giaiDoan != GIAI_DOAN_CHO_TRA_LOI || daKetThuc || dangMoHopThoai) {
             return;
@@ -415,14 +376,12 @@ public class ManHinhChoiGame extends AppCompatActivity {
         tvNhanCauHoi.setVisibility(View.VISIBLE);
         if (traLoiDung) {
             soCauDung++;
-            chuoiDungLienTiep++;
             congDiemKhiDung();
             quanLyAmThanh.khiTraLoiDung();
             tvNhanCauHoi.setText(getString(R.string.dinh_dang_chinh_xac,
                     ThangDiem.dinhDangDiem(diemCauVuaRoi)));
             tvNhanCauHoi.setTextColor(ContextCompat.getColor(this, R.color.mau_truc_tiep));
         } else {
-            chuoiDungLienTiep = 0;
             if (viTriDaChon >= 0) {
                 datTrangThaiNut(viTriDaChon, NUT_SAI);
                 quanLyAmThanh.khiTraLoiSai();
@@ -443,8 +402,7 @@ public class ManHinhChoiGame extends AppCompatActivity {
         if (laLeoThang) {
             diemCauVuaRoi = ThangDiem.diemThuong(chiSoHienTai + 1) + giayConLai;
         } else {
-            int thuong = chuoiDungLienTiep >= CHUOI_BAT_DAU_THUONG ? DIEM_THUONG_CHUOI : 0;
-            diemCauVuaRoi = DIEM_CO_BAN_DUOI_HINH + giayConLai + thuong;
+            diemCauVuaRoi = DIEM_CO_BAN_DUOI_HINH + giayConLai;
         }
         diemSo += diemCauVuaRoi;
     }
@@ -454,7 +412,6 @@ public class ManHinhChoiGame extends AppCompatActivity {
             return;
         }
         if (!traLoiDung) {
-            // Sai hoặc hết giờ là dừng cuộc chơi ở cả hai chế độ.
             String lyDo = viTriDaChon < 0 ? ManHinhKetQua.LY_DO_HET_GIO : ManHinhKetQua.LY_DO_TRA_LOI_SAI;
             ketThucLuot(lyDo);
             return;
@@ -463,19 +420,16 @@ public class ManHinhChoiGame extends AppCompatActivity {
         if (chiSoHienTai < danhSachCauHoi.size()) {
             hienThiCauHoi();
         } else if (laLeoThang) {
-            // Chế độ Leo thang vô tận: nạp thêm đợt câu khó mới và nối thêm bậc thang
             int bacBatDau = danhSachCauHoi.size() + 1;
             danhSachCauHoi.addAll(KhoCauHoi.layThemCauLeoThang(lichSuCauHoi));
             themCacBacThangDiem(bacBatDau, danhSachCauHoi.size());
             hienThiCauHoi();
         } else {
-            ketThucLuot(ManHinhKetQua.LY_DO_HET_CAU_HOI);
+            danhSachCauHoi.addAll(KhoCauHoi.layThemCauDuoiHinh(lichSuCauHoi));
+            hienThiCauHoi();
         }
     }
 
-    // =====================================================================
-    // 9. HỘP THOẠI: DỪNG CUỘC CHƠI, THOÁT
-    // =====================================================================
     private void hienHopThoaiDungCuocChoi() {
         if (giaiDoan != GIAI_DOAN_CHO_TRA_LOI || daKetThuc || dangMoHopThoai) {
             return;
@@ -502,7 +456,6 @@ public class ManHinhChoiGame extends AppCompatActivity {
                 .setNegativeButton(R.string.nut_tiep_tuc, null));
     }
 
-    /** Mọi hộp thoại đều tạm dừng đồng hồ khi mở và chơi tiếp khi đóng. */
     private void moHopThoai(MaterialAlertDialogBuilder boTaoHopThoai) {
         dangMoHopThoai = true;
         tamDungTatCa();
@@ -514,15 +467,11 @@ public class ManHinhChoiGame extends AppCompatActivity {
         hopThoai.show();
     }
 
-    // =====================================================================
-    // 10. TẠM DỪNG / TIẾP TỤC / KẾT THÚC LƯỢT
-    // =====================================================================
     private void tamDungTatCa() {
         dungDemNguoc();
         boXuLyTre.removeCallbacksAndMessages(null);
     }
 
-    /** Chơi tiếp đúng giai đoạn đang dở sau khi quay lại app hoặc đóng hộp thoại. */
     private void tiepTucSauTamDung() {
         if (daKetThuc || dangMoHopThoai) {
             return;
@@ -538,7 +487,6 @@ public class ManHinhChoiGame extends AppCompatActivity {
         }
     }
 
-    /** Chuyển sang màn hình kết quả (nơi đồng bộ kỷ lục trực tuyến lên Firestore). */
     private void ketThucLuot(String lyDo) {
         if (daKetThuc) {
             return;
@@ -554,27 +502,21 @@ public class ManHinhChoiGame extends AppCompatActivity {
         yDinh.putExtra(KhoaTruyenDuLieu.CHE_DO, cheDo);
         yDinh.putExtra(KhoaTruyenDuLieu.DIEM_SO, diemCuoi);
         yDinh.putExtra(KhoaTruyenDuLieu.SO_CAU_DUNG, soCauDung);
-        yDinh.putExtra(KhoaTruyenDuLieu.TONG_SO_CAU, laLeoThang ? 0 : danhSachCauHoi.size());
         yDinh.putExtra(KhoaTruyenDuLieu.LY_DO_KET_THUC, lyDo);
         startActivity(yDinh);
         finish();
     }
 
-    // =====================================================================
-    // 11. TIỆN ÍCH GIAO DIỆN
-    // =====================================================================
     private CauHoi layCauHienTai() {
         return danhSachCauHoi.get(chiSoHienTai);
     }
 
-    // Dùng setClickable(false) thay vì setEnabled(false) để giữ nguyên độ sắc nét của màu nút
     private void khoaTatCaNutDapAn() {
         for (MaterialButton nut : nutDapAn) {
             nut.setClickable(false);
         }
     }
 
-    /** Đổi màu nút đáp án: mặc định (xanh đậm), đang khóa (cam), đúng (xanh lá), sai (đỏ). */
     private void datTrangThaiNut(int viTri, int trangThai) {
         int maMauNen;
         switch (trangThai) {
@@ -596,7 +538,6 @@ public class ManHinhChoiGame extends AppCompatActivity {
         nut.setText(taoNoiDungNut(viTri, layCauHienTai().layLuaChon(viTri), trangThai == NUT_MAC_DINH));
     }
 
-    /** "A:  Hà Nội" — chữ cái đầu được tô vàng khi nút ở trạng thái mặc định. */
     private CharSequence taoNoiDungNut(int viTri, String luaChon, boolean toVangNhan) {
         String nhan = NHAN_DAP_AN[viTri] + ":  ";
         SpannableStringBuilder noiDung = new SpannableStringBuilder(nhan + luaChon);

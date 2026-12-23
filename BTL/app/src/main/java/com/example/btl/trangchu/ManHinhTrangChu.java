@@ -19,27 +19,19 @@ import com.example.btl.xacthuc.TienIchXacThuc;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 
-/**
- * Trang chủ sau khi đăng nhập: chào người chơi, chọn chế độ (kèm kỷ lục của bạn),
- * xem bảng xếp hạng và mở Cài đặt (âm thanh, tài khoản, đăng xuất).
- */
 public class ManHinhTrangChu extends AppCompatActivity {
 
-    // ===== 1. THÀNH PHẦN GIAO DIỆN =====
     private TextView tvAnhDaiDien;
     private TextView tvTenNguoiChoi;
     private TextView tvKyLucLeoThang;
     private TextView tvKyLucDuoiHinh;
 
-    // ===== 2. TÀI KHOẢN ĐANG ĐĂNG NHẬP =====
     private FirebaseUser nguoiDung;
 
-    // ===== 3. VÒNG ĐỜI ACTIVITY =====
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        // Chưa đăng nhập (hoặc phiên đã hết hạn) thì quay về màn hình đăng nhập
         nguoiDung = FirebaseAuth.getInstance().getCurrentUser();
         if (nguoiDung == null) {
             TienIchXacThuc.moManHinhDangNhap(this);
@@ -51,7 +43,6 @@ public class ManHinhTrangChu extends AppCompatActivity {
         ganSuKien();
     }
 
-    /** Làm mới mỗi lần quay lại: tên có thể vừa đổi ở Cài đặt, kỷ lục có thể vừa tăng. */
     @Override
     protected void onResume() {
         super.onResume();
@@ -63,7 +54,6 @@ public class ManHinhTrangChu extends AppCompatActivity {
         taiKyLuc();
     }
 
-    // ===== 4. KHỞI TẠO =====
     private void anhXaGiaoDien() {
         tvAnhDaiDien = findViewById(R.id.tvAnhDaiDien);
         tvTenNguoiChoi = findViewById(R.id.tvTenNguoiChoi);
@@ -85,7 +75,6 @@ public class ManHinhTrangChu extends AppCompatActivity {
         tvAnhDaiDien.setOnClickListener(khung -> moCaiDat());
     }
 
-    // ===== 5. HIỂN THỊ =====
     private void hienThiThongTinTaiKhoan() {
         String ten = TienIchXacThuc.layTenNguoiChoi(this, nguoiDung);
         tvTenNguoiChoi.setText(ten);
@@ -112,7 +101,6 @@ public class ManHinhTrangChu extends AppCompatActivity {
         }
     }
 
-    // ===== 6. CHUYỂN MÀN HÌNH =====
     private void batDauChoi(String cheDo) {
         Intent yDinh = new Intent(this, ManHinhChoiGame.class);
         yDinh.putExtra(KhoaTruyenDuLieu.TEN_NGUOI_CHOI, TienIchXacThuc.layTenNguoiChoi(this, nguoiDung));

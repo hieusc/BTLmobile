@@ -30,8 +30,8 @@
   - **210 câu, 21 chủ đề**, mỗi mức có 70 câu. Trong mỗi lượt, ưu tiên chủ đề ít xuất hiện nhất. Khi kho còn đầy, 15 câu đầu thuộc 15 chủ đề khác nhau.
   - **Mọi câu đều có điểm cơ bản bằng nhau**: mỗi câu đúng cộng **100 điểm + số giây còn lại** (giúp phân định thứ hạng giữa người trả lời nhanh và chậm). Sai hoặc hết giờ thì chốt điểm đang có.
   - Nút **Dừng** để ra về với số điểm đang có.
-- **Đuổi hình bắt chữ** có **30 câu hình ảnh thực tế** lưu ngoại tuyến tại `app/src/main/assets/hinh_duoi_hinh/` (`dh_01.jpg`–`dh_30.jpg`). Mỗi lượt chọn 10 câu, mỗi câu có 20 giây để nhìn hình và chọn 1 trong 4 đáp án.
-  - Điểm mỗi câu đúng = 10 + số giây còn lại; đúng liên tiếp từ câu thứ 3 được +5.
+- **Đuổi hình bắt chữ (chế độ vô tận)** có **30 câu hình ảnh thực tế** lưu ngoại tuyến tại `app/src/main/assets/hinh_duoi_hinh/` (`dh_01.jpg`–`dh_30.jpg`). Chơi không giới hạn số câu (tự nạp thêm đợt 10 câu mới, quay vòng không lặp câu liền trước), mỗi câu có 20 giây để nhìn hình và chọn 1 trong 4 đáp án.
+  - Điểm mỗi câu đúng = **10 + số giây còn lại** (không cộng thưởng chuỗi).
   - Trả lời sai hoặc hết giờ là **dừng ngay**, giữ số điểm đã tích lũy.
 - **Chống lặp câu** qua SharedPreferences `lich_su_cau_hoi`. Từ kho trống lịch sử, Leo thang có 14 lượt và Đuổi hình có 3 lượt không lặp. Khi hết kho sẽ ưu tiên các câu cũ nhất.
 - Hiệu ứng game show: chọn đáp án → nút **cam** (khóa đáp án, hồi hộp) → công bố **xanh** (đúng) / **đỏ** (sai).
@@ -120,6 +120,7 @@ Bộ sưu tập `bang_xep_hang`, **mỗi tài khoản một tài liệu** (id = 
 - Ghi bằng **transaction**: đọc kỷ lục cũ, chỉ ghi khi điểm mới cao hơn.
 - Đọc bằng `orderBy(<trường điểm>, DESCENDING).limit(5)` + `addSnapshotListener` (thời gian thực). Mỗi người một tài liệu nên chỉ cần chỉ mục đơn do Firestore tự tạo, **không phải tạo chỉ mục phức hợp**.
 - Luật bảo mật ([`firestore.rules`](firestore.rules)): ai đã đăng nhập cũng được đọc; chỉ chủ tài khoản được ghi tài liệu của mình; điểm phải là số nguyên trong giới hạn của chế độ; không cho xóa.
+- Bộ sưu tập `ten_nguoi_choi/{maTen}`: khóa tên người chơi duy nhất (phân biệt chữ hoa/thường, gộp khoảng trắng thừa) để không cho phép đặt trùng tên khi **Đăng ký** hoặc **Đổi tên**. Chỉ chủ sở hữu được cập nhật/giải phóng tên cũ của mình; cấm liệt kê toàn bộ danh sách tên.
 
 ## Kiểm thử
 - `app/src/test/.../KiemThuLuatChoi.java`: kiểm tra thang điểm, điểm cộng từng bậc, định dạng điểm, kho câu hỏi (không trùng câu, câu nào cũng có chủ đề), và việc bốc đề không lặp câu giữa các lượt kể cả khi quay vòng.

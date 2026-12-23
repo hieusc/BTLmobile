@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Icon tròn cho Android 7.x -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:drawable="@drawable/nen_icon_tron" />
     <item android:drawable="@drawable/ic_launcher_foreground" />

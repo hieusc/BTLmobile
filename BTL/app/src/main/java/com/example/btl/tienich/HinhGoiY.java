@@ -7,17 +7,11 @@ import android.widget.ImageView;
 import java.io.IOException;
 import java.io.InputStream;
 
-/** Nạp hình ảnh ngoại tuyến từ thư mục assets cho chế độ Đuổi hình bắt chữ. */
 public final class HinhGoiY {
 
     private HinhGoiY() {
     }
 
-    /**
-     * Hiển thị ảnh từ đường dẫn trong thư mục assets vào ImageView.
-     *
-     * @return true nếu nạp ảnh thành công, false nếu thiếu đường dẫn hoặc lỗi đọc tệp.
-     */
     public static boolean ganHinh(ImageView khung, String duongDanAnh) {
         String duongDan = duongDanAnh == null ? "" : duongDanAnh.trim();
         if (duongDan.isEmpty()) {

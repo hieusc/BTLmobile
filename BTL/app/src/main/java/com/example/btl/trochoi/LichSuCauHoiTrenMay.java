@@ -9,11 +9,6 @@ import org.json.JSONException;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Lịch sử câu đã hỏi lưu bằng SharedPreferences: tắt ứng dụng mở lại
- * vẫn nhớ, nên lượt chơi mới không lặp lại câu của các lượt gần đây.
- * Danh sách mã câu được lưu dưới dạng mảng JSON để giữ đúng thứ tự đã hỏi.
- */
 public class LichSuCauHoiTrenMay implements LichSuCauHoi {
 
     private static final String TEN_BO_NHO = "lich_su_cau_hoi";
@@ -38,7 +33,7 @@ public class LichSuCauHoiTrenMay implements LichSuCauHoi {
                 daHoi.add(mang.getString(i));
             }
         } catch (JSONException loi) {
-            daHoi.clear(); // dữ liệu hỏng hoặc định dạng cũ: coi như chưa hỏi câu nào
+            daHoi.clear();
         }
         return daHoi;
     }

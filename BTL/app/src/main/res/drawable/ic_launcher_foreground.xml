@@ -1,8 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!--
-    Lớp trước của icon thích ứng: bong bóng hội thoại vàng kim có dấu "?" —
-    biểu tượng của câu hỏi đố vui. Mọi nét nằm trong vùng an toàn 66dp ở giữa.
--->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:aapt="http://schemas.android.com/aapt"
     android:width="108dp"
@@ -10,12 +6,10 @@
     android:viewportWidth="108"
     android:viewportHeight="108">
 
-    <!-- Bóng đổ nhẹ dưới bong bóng -->
     <path
         android:fillColor="#40000000"
         android:pathData="M44,31H64A14,14 0,0 1,78 45V59A14,14 0,0 1,64 73H50L37,83L40,73H44A14,14 0,0 1,30 59V45A14,14 0,0 1,44 31Z" />
 
-    <!-- Bong bóng hội thoại vàng kim -->
     <path android:pathData="M44,28H64A14,14 0,0 1,78 42V56A14,14 0,0 1,64 70H50L37,80L40,70H44A14,14 0,0 1,30 56V42A14,14 0,0 1,44 28Z">
         <aapt:attr name="android:fillColor">
             <gradient
@@ -29,7 +23,6 @@
         </aapt:attr>
     </path>
 
-    <!-- Viền sáng mép trên cho bóng bẩy -->
     <path
         android:fillColor="#00000000"
         android:pathData="M36,38.5A10.5,10.5 0,0 1,44 31.5H63"
@@ -38,7 +31,6 @@
         android:strokeColor="#FFFFFFFF"
         android:strokeLineCap="round" />
 
-    <!-- Dấu hỏi màu xanh đêm -->
     <path
         android:fillColor="#00000000"
         android:pathData="M46.5,43C46.5,38 50,35 54.5,35C59,35 62.5,38.2 62.5,42.5C62.5,46.5 59.8,48.2 57.5,49.8C55.4,51.3 54.5,52.6 54.5,55.5"

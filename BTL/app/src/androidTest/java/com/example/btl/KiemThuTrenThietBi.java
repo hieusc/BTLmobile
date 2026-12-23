@@ -10,10 +10,6 @@ import androidx.test.platform.app.InstrumentationRegistry;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 
-/**
- * Kiểm thử chạy trên máy ảo/điện thoại.
- * Tên gói phải khớp với package name đã đăng ký trên Firebase Console.
- */
 @RunWith(AndroidJUnit4.class)
 public class KiemThuTrenThietBi {
 

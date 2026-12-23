@@ -3,18 +3,8 @@ package com.example.btl.trochoi;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Ngân hàng câu hỏi của hai chế độ chơi, chia theo chủ đề để đề thi đa dạng.
- * - Leo thang trí tuệ có ba mức độ khó.
- * - Đuổi hình bắt chữ gồm 30 câu hỏi có hình ảnh thực tế trong thư mục assets/hinh_duoi_hinh/.
- * Muốn thêm câu: gọi them(...) / themHinh(...) trong đúng phần chủ đề.
- * Quy ước: đáp án đúng luôn đứng trước ba đáp án sai (khi hiển thị sẽ được xáo trộn).
- */
 final class NganHangCauHoi {
 
-    // =====================================================================
-    // 1. NHÃN CHỦ ĐỀ VÀ MỨC ĐỘ
-    // =====================================================================
     static final String DIA_LY = "Địa lý";
     static final String LICH_SU = "Lịch sử";
     static final String KHOA_HOC = "Khoa học";
@@ -45,9 +35,6 @@ final class NganHangCauHoi {
     private NganHangCauHoi() {
     }
 
-    // =====================================================================
-    // 2. LEO THANG TRÍ TUỆ
-    // =====================================================================
     static List<CauHoi> layCauHoiLeoThang() {
         List<CauHoi> kho = new ArrayList<>();
         themDiaLy(kho);
@@ -367,9 +354,6 @@ final class NganHangCauHoi {
         them(kho, KHO, DO_LUONG, "Trong hệ SI, đơn vị nào dùng để đo cường độ sáng?", "Candela", "Lumen", "Lux", "Watt");
     }
 
-    // =====================================================================
-    // 3. ĐUỔI HÌNH BẮT CHỮ (30 câu có hình ảnh thực tế)
-    // =====================================================================
     static List<CauHoi> layCauHoiDuoiHinh() {
         List<CauHoi> kho = new ArrayList<>();
         themHinh(kho, "dh_01", DE, VAN_HOC, "hinh_duoi_hinh/dh_01.jpg", "Tô Hoài", "Tố Hữu", "Nam Cao", "Xuân Diệu");
@@ -405,9 +389,6 @@ final class NganHangCauHoi {
         return kho;
     }
 
-    // =====================================================================
-    // 4. HÀM THÊM CÂU
-    // =====================================================================
     private static void them(List<CauHoi> kho, int doKho, String chuDe, String noiDung,
                              String dapAnDung, String sai1, String sai2, String sai3) {
         kho.add(new CauHoi(doKho, chuDe, "", noiDung, dapAnDung, sai1, sai2, sai3));

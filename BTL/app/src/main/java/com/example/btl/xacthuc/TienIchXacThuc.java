@@ -14,19 +14,14 @@ import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseAuthException;
 import com.google.firebase.auth.FirebaseUser;
 
-/**
- * Các hàm dùng chung cho luồng đăng nhập Firebase.
- */
 public final class TienIchXacThuc {
 
-    // ===== 1. HẰNG SỐ =====
     public static final int DO_DAI_MAT_KHAU_TOI_THIEU = 6;
     public static final int DO_DAI_TEN_TOI_DA = 20;
 
     private TienIchXacThuc() {
     }
 
-    // ===== 2. KIỂM TRA DỮ LIỆU NHẬP =====
     public static boolean laEmailHopLe(String email) {
         return email != null && Patterns.EMAIL_ADDRESS.matcher(email).matches();
     }
@@ -35,8 +30,6 @@ public final class TienIchXacThuc {
         return oNhap.getText() != null ? oNhap.getText().toString().trim() : "";
     }
 
-    // ===== 3. THÔNG TIN NGƯỜI DÙNG =====
-    /** Tên người chơi = tên hiển thị của tài khoản; chưa có thì lấy phần trước @ của email. */
     public static String layTenNguoiChoi(Context nguCanh, FirebaseUser nguoiDung) {
         if (nguoiDung != null) {
             String tenHienThi = nguoiDung.getDisplayName();
@@ -51,7 +44,6 @@ public final class TienIchXacThuc {
         return nguCanh.getString(R.string.nguoi_choi_mac_dinh);
     }
 
-    // ===== 4. ĐỔI LỖI FIREBASE SANG TIẾNG VIỆT =====
     public static String chuyenLoiSangTiengViet(Context nguCanh, Exception loi) {
         if (loi instanceof FirebaseNetworkException) {
             return nguCanh.getString(R.string.loi_mang);
@@ -83,25 +75,21 @@ public final class TienIchXacThuc {
             }
         }
         String chiTiet = loi != null ? loi.getLocalizedMessage() : null;
-        // Project Firebase chưa bấm "Get started" ở Authentication: SDK chỉ báo lỗi nội bộ kèm mã này
         if (chiTiet != null && chiTiet.contains("CONFIGURATION_NOT_FOUND")) {
             return nguCanh.getString(R.string.loi_chua_bat_email_mat_khau);
         }
         return chiTiet != null ? chiTiet : nguCanh.getString(R.string.loi_khong_xac_dinh);
     }
 
-    /** Chữ cái đầu của tên (viết hoa) để hiện trong ảnh đại diện tròn; tên rỗng thì dùng "?". */
     public static String layChuCaiDaiDien(String ten) {
         String daCat = ten == null ? "" : ten.trim();
         if (daCat.isEmpty()) {
             return "?";
         }
-        int kyTuDau = daCat.codePointAt(0); // Dùng code point để không cắt đôi emoji
+        int kyTuDau = daCat.codePointAt(0);
         return new String(Character.toChars(kyTuDau)).toUpperCase(java.util.Locale.ROOT);
     }
 
-    // ===== 5. CHUYỂN MÀN HÌNH =====
-    /** Mở trang chủ và xóa các màn hình đăng nhập/đăng ký khỏi ngăn xếp (bấm Back không quay lại được). */
     public static void moTrangChu(Activity manHinh) {
         moManHinhMoi(manHinh, ManHinhTrangChu.class);
     }
@@ -117,7 +105,6 @@ public final class TienIchXacThuc {
         manHinh.finish();
     }
 
-    /** Đăng xuất Firebase rồi quay về màn hình đăng nhập. */
     public static void dangXuat(Activity manHinh) {
         FirebaseAuth.getInstance().signOut();
         moManHinhDangNhap(manHinh);

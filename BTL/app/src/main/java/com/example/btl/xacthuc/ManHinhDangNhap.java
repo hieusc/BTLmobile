@@ -20,14 +20,8 @@ import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
 import com.google.firebase.auth.FirebaseAuth;
 
-/**
- * Màn hình đăng nhập (mở đầu tiên khi bấm icon app).
- * - Đã đăng nhập từ trước (Firebase tự lưu phiên) thì vào thẳng trang chủ.
- * - Đăng nhập bằng Email/Mật khẩu, chuyển sang Đăng ký, gửi email Quên mật khẩu.
- */
 public class ManHinhDangNhap extends AppCompatActivity {
 
-    // ===== 1. THÀNH PHẦN GIAO DIỆN =====
     private TextInputLayout tilEmail;
     private TextInputLayout tilMatKhau;
     private TextInputEditText edtEmail;
@@ -37,16 +31,13 @@ public class ManHinhDangNhap extends AppCompatActivity {
     private TextView tvChuyenDangKy;
     private ProgressBar pbDangTai;
 
-    // ===== 2. FIREBASE =====
     private FirebaseAuth xacThuc;
 
-    // ===== 3. VÒNG ĐỜI ACTIVITY =====
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         xacThuc = FirebaseAuth.getInstance();
 
-        // Tự động đăng nhập: Firebase giữ phiên kể cả khi tắt app
         if (xacThuc.getCurrentUser() != null) {
             TienIchXacThuc.moTrangChu(this);
             return;
@@ -62,7 +53,6 @@ public class ManHinhDangNhap extends AppCompatActivity {
         }
     }
 
-    // ===== 4. KHỞI TẠO =====
     private void anhXaGiaoDien() {
         tilEmail = findViewById(R.id.tilEmail);
         tilMatKhau = findViewById(R.id.tilMatKhau);
@@ -91,7 +81,6 @@ public class ManHinhDangNhap extends AppCompatActivity {
         });
     }
 
-    // ===== 5. ĐĂNG NHẬP =====
     private void dangNhap() {
         String email = TienIchXacThuc.layChuoi(edtEmail);
         String matKhau = edtMatKhau.getText() != null ? edtMatKhau.getText().toString() : "";
@@ -127,8 +116,6 @@ public class ManHinhDangNhap extends AppCompatActivity {
                 });
     }
 
-    // ===== 6. QUÊN MẬT KHẨU =====
-    /** Hộp thoại nhập email để Firebase gửi đường link đặt lại mật khẩu. */
     private void hienHopThoaiQuenMatKhau() {
         View khungHopThoai = LayoutInflater.from(this).inflate(R.layout.hop_thoai_quen_mat_khau, null, false);
         TextInputLayout tilEmailKhoiPhuc = khungHopThoai.findViewById(R.id.tilEmailKhoiPhuc);
@@ -143,7 +130,6 @@ public class ManHinhDangNhap extends AppCompatActivity {
                 .setNegativeButton(R.string.nut_huy, null)
                 .create();
 
-        // Gắn sự kiện sau khi hiện để hộp thoại không tự đóng khi email sai định dạng
         hopThoai.setOnShowListener(d -> hopThoai.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(nut -> {
             String email = TienIchXacThuc.layChuoi(edtEmailKhoiPhuc);
             if (!TienIchXacThuc.laEmailHopLe(email)) {
@@ -171,8 +157,6 @@ public class ManHinhDangNhap extends AppCompatActivity {
                 });
     }
 
-    // ===== 7. TIỆN ÍCH GIAO DIỆN =====
-    /** Hiện vòng xoay và khóa các ô/nút trong lúc chờ Firebase phản hồi để tránh bấm nhiều lần. */
     private void datTrangThaiDangTai(boolean dangTai) {
         pbDangTai.setVisibility(dangTai ? View.VISIBLE : View.GONE);
         btnDangNhap.setEnabled(!dangTai);

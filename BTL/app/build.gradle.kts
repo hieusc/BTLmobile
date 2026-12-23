@@ -1,6 +1,5 @@
 plugins {
     alias(libs.plugins.android.application)
-    // Đọc file app/google-services.json (tải từ Firebase Console) để cấu hình Firebase
     alias(libs.plugins.google.services)
 }
 
@@ -40,10 +39,9 @@ dependencies {
     implementation(libs.material)
     implementation(libs.recyclerview)
 
-    // Firebase: BoM quản lý phiên bản chung
     implementation(platform(libs.firebase.bom))
-    implementation(libs.firebase.auth)      // Đăng nhập Email/Mật khẩu
-    implementation(libs.firebase.firestore) // Bảng xếp hạng trực tuyến
+    implementation(libs.firebase.auth)
+    implementation(libs.firebase.firestore)
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.espresso.core)

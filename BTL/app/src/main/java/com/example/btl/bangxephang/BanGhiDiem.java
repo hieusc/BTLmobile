@@ -1,11 +1,9 @@
 package com.example.btl.bangxephang;
 
-/**
- * Một dòng dữ liệu trong bảng xếp hạng Top 5.
- */
+
 public class BanGhiDiem {
 
-    private final String maNguoiDung; // UID Firebase, có thể null với dữ liệu cũ
+    private final String maNguoiDung;
     private final String tenNguoiChoi;
     private final String cheDo;
     private final int diemCaoNhat;

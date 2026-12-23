@@ -13,13 +13,8 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-/**
- * Kiểm thử phần luật chơi thuần Java (chạy trên máy tính, không cần điện thoại):
- * thang điểm, điểm thưởng, định dạng điểm, kho câu hỏi và cách tạo đề.
- */
 public class KiemThuLuatChoi {
 
-    // ===== 1. THANG ĐIỂM =====
     @Test
     public void moiCauDeuCoDiemBangNhau() {
         for (int bac = 1; bac <= 30; bac++) {
@@ -52,14 +47,12 @@ public class KiemThuLuatChoi {
         assertEquals("10.000", ThangDiem.dinhDangDiem(10_000));
     }
 
-    // ===== 2. CHẾ ĐỘ CHƠI =====
     @Test
     public void phanBietCheDoLeoThangVaDuoiHinh() {
         assertTrue(CheDoChoi.laLeoThang(CheDoChoi.DO_CHU));
         assertFalse(CheDoChoi.laLeoThang(CheDoChoi.DUOI_HINH));
     }
 
-    // ===== 3. KHO CÂU HỎI =====
     @Test
     public void moiCauHoiCo4LuaChonKhongTrungVaChuaDapAnDung() {
         kiemTraKho(KhoCauHoi.layKhoDoChu());
@@ -77,7 +70,6 @@ public class KiemThuLuatChoi {
         assertTrue(demTheoMucDo[CauHoi.KHO] >= KhoCauHoi.SO_CAU_MOI_MUC_DO);
     }
 
-    // ===== 4. TẠO ĐỀ CHO MỘT LƯỢT =====
     @Test
     public void deLeoThangCo15CauXepTuDeDenKho() {
         List<CauHoi> deThi = KhoCauHoi.taoDeThi(CheDoChoi.DO_CHU);
@@ -142,7 +134,6 @@ public class KiemThuLuatChoi {
         }
     }
 
-    // ===== 5. NGÂN HÀNG CÂU HỎI KHÔNG TRÙNG, CÓ CHỦ ĐỀ =====
     @Test
     public void nganHangKhongCoCauTrungVaCauNaoCungCoChuDe() {
         kiemTraKhongTrungVaCoChuDe(KhoCauHoi.layKhoDoChu());
@@ -154,7 +145,6 @@ public class KiemThuLuatChoi {
         }
     }
 
-    // ===== 6. MỖI LƯỢT MỘT BỘ CÂU KHÁC =====
     @Test
     public void cacLuotDauTienKhongLapCauNaoChoDenKhiHetKho() {
         int[] demTheoMucDo = new int[4];
@@ -173,7 +163,6 @@ public class KiemThuLuatChoi {
         kiemTraHaiLuotLienNhauKhongTrung(CheDoChoi.DO_CHU);
         kiemTraHaiLuotLienNhauKhongTrung(CheDoChoi.DUOI_HINH);
 
-        // Kho nhỏ (12 câu, mỗi lượt 5): buộc phải quay vòng nhiều lần
         List<CauHoi> khoNho = new ArrayList<>();
         for (int i = 0; i < 12; i++) {
             khoNho.add(new CauHoi(CauHoi.DE, "Thử", "", "Câu " + i, "Đúng " + i, "Sai 1", "Sai 2", "Sai 3"));
@@ -216,7 +205,22 @@ public class KiemThuLuatChoi {
         }
     }
 
-    // ===== 7. HÀM HỖ TRỢ =====
+    @Test
+    public void layThemCauDuoiHinhVoTanKhongLapLienTiep() {
+        LichSuCauHoi lichSu = LichSuCauHoi.trongBoNho();
+        Set<String> dotTruoc = new HashSet<>();
+        for (int dot = 0; dot < 15; dot++) {
+            List<CauHoi> cauThem = KhoCauHoi.layThemCauDuoiHinh(lichSu);
+            assertEquals(KhoCauHoi.SO_CAU_DUOI_HINH, cauThem.size());
+            for (CauHoi cau : cauThem) {
+                assertTrue(cau.coHinhAnh());
+            }
+            Set<String> dotNay = layTapMa(cauThem);
+            assertTrue("Đợt " + dot + " lặp câu của đợt ngay trước", Collections.disjoint(dotTruoc, dotNay));
+            dotTruoc = dotNay;
+        }
+    }
+
     private static void kiemTraKhongTrungVaCoChuDe(List<CauHoi> kho) {
         Set<String> daCo = new HashSet<>();
         for (CauHoi cauHoi : kho) {

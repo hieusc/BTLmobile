@@ -11,16 +11,8 @@ import androidx.core.content.ContextCompat;
 import com.example.btl.R;
 import com.example.btl.xacthuc.TienIchXacThuc;
 
-/**
- * Ảnh đại diện dạng chữ cái đầu trong vòng tròn màu (kiểu Gmail, Google Meet).
- * Người đang đăng nhập luôn có nền vàng giống trang chủ; người khác lấy một màu
- * cố định theo mã người dùng, nên mỗi người giữ đúng một màu ở mọi lần mở.
- */
 public final class TienIchAnhDaiDien {
 
-    // =====================================================================
-    // 1. BẢNG MÀU CHO NGƯỜI CHƠI KHÁC
-    // =====================================================================
     private static final int[] BANG_MAU = {
             R.color.mau_anh_tim,
             R.color.mau_anh_ngoc,
@@ -30,21 +22,11 @@ public final class TienIchAnhDaiDien {
             R.color.mau_anh_la,
     };
 
-    /** Giá trị cho tham số mauVien khi không cần viền. */
     public static final int KHONG_VIEN = 0;
 
     private TienIchAnhDaiDien() {
     }
 
-    // =====================================================================
-    // 2. GẮN ẢNH ĐẠI DIỆN VÀO TEXTVIEW
-    // =====================================================================
-    /**
-     * @param ten       tên hiển thị, lấy chữ cái đầu
-     * @param khoaMau   chuỗi quyết định màu nền (nên là UID; null thì dùng tên)
-     * @param laBan     true nếu là người đang đăng nhập
-     * @param mauVien   màu viền (ví dụ màu huy chương), hoặc KHONG_VIEN
-     */
     public static void ganAnhDaiDien(TextView tvAnh, String ten, String khoaMau, boolean laBan,
                                      @ColorInt int mauVien) {
         Context nguCanh = tvAnh.getContext();
@@ -64,7 +46,6 @@ public final class TienIchAnhDaiDien {
         tvAnh.setTextColor(ContextCompat.getColor(nguCanh, laBan ? R.color.mau_nen_dam : R.color.mau_trang));
     }
 
-    /** Ô còn trống trên bục vinh danh: vòng tròn mờ có dấu "?". */
     public static void ganAnhTrong(TextView tvAnh, @ColorInt int mauVien) {
         Context nguCanh = tvAnh.getContext();
         GradientDrawable nen = new GradientDrawable();
@@ -76,9 +57,6 @@ public final class TienIchAnhDaiDien {
         tvAnh.setTextColor(ContextCompat.getColor(nguCanh, R.color.mau_chu_phu));
     }
 
-    // =====================================================================
-    // 3. HÀM PHỤ
-    // =====================================================================
     static int layMauTheoKhoa(String khoa) {
         int bam = khoa == null ? 0 : khoa.hashCode();
         return BANG_MAU[Math.floorMod(bam, BANG_MAU.length)];

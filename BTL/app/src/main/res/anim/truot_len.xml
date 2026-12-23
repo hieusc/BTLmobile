@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Mỗi dòng trượt nhẹ lên và hiện dần -->
 <set xmlns:android="http://schemas.android.com/apk/res/android"
     android:duration="320"
     android:interpolator="@android:anim/decelerate_interpolator">

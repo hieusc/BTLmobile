@@ -20,25 +20,12 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-/**
- * Bảng xếp hạng trực tuyến trên Cloud Firestore (dùng chung cho mọi máy).
- *
- * Mỗi tài khoản có đúng 1 tài liệu bang_xep_hang/{UID} lưu kỷ lục từng chế độ:
- *   tenNguoiChoi,
- *   diemLeoThang, thoiGianLeoThang,
- *   diemDuoiHinh, thoiGianDuoiHinh,
- *   diemCaoNhat, cheDoCaoNhat, thoiGianCaoNhat   (kỷ lục cao nhất của mọi chế độ)
- *
- * Vì mỗi người chỉ có 1 tài liệu nên lấy Top 5 chỉ cần orderBy một trường
- * (Firestore tự tạo chỉ mục đơn), không phải tạo chỉ mục phức hợp trên Console.
- * Luật bảo mật tương ứng nằm trong tệp firestore.rules ở thư mục gốc dự án.
- */
 public final class BangXepHangTrucTuyen {
 
-    // =====================================================================
-    // 1. TÊN BỘ SƯU TẬP VÀ CÁC TRƯỜNG
-    // =====================================================================
     private static final String BO_SUU_TAP = "bang_xep_hang";
+    private static final String BO_SUU_TAP_TEN = "ten_nguoi_choi";
+    private static final String TRUONG_MA_NGUOI_DUNG = "maNguoiDung";
+    private static final String TRUONG_TEN_HIEN_THI = "tenHienThi";
     private static final String TRUONG_TEN = "tenNguoiChoi";
     private static final String TRUONG_DIEM_LEO_THANG = "diemLeoThang";
     private static final String TRUONG_THOI_GIAN_LEO_THANG = "thoiGianLeoThang";
@@ -49,27 +36,37 @@ public final class BangXepHangTrucTuyen {
     private static final String TRUONG_THOI_GIAN_CAO_NHAT = "thoiGianCaoNhat";
 
     private static final int SO_NGUOI_TOP = 5;
-    private static final int DO_DAI_TEN_TOI_DA = 20; // Khớp với giới hạn trong firestore.rules
+    private static final int DO_DAI_TEN_TOI_DA = 20;
 
-    // =====================================================================
-    // 2. GIAO DIỆN GỌI LẠI (CALLBACK)
-    // =====================================================================
+    private static final class TenDaTonTaiException extends RuntimeException {
+    }
+
     public interface KhiDongBoXong {
         void khiXong(boolean laKyLucMoi);
     }
 
     public interface KhiCoDiemCuaToi {
-        /** -1 nghĩa là chưa có điểm trên mạng ở bộ lọc này. */
         void khiCoDiem(int diem);
     }
 
     public interface KhiCoKyLuc {
-        /** -1 nghĩa là chưa có điểm trên mạng ở chế độ đó. */
         void khiCoKyLuc(int kyLucLeoThang, int kyLucDuoiHinh);
     }
 
     public interface KhiCoDuLieu {
         void khiCoDuLieu(List<BanGhiDiem> danhSach, boolean dangNgoaiTuyen);
+    }
+
+    public interface KhiKiemTraTen {
+        void khiKetQua(boolean daTonTai);
+    }
+
+    public interface KhiThanhCong {
+        void khiXong();
+    }
+
+    public interface KhiTrungTen {
+        void khiTrung();
     }
 
     public interface KhiLoi {
@@ -79,30 +76,130 @@ public final class BangXepHangTrucTuyen {
     private BangXepHangTrucTuyen() {
     }
 
-    // =====================================================================
-    // 3. GHI KỶ LỤC SAU MỖI LƯỢT CHƠI
-    // =====================================================================
-    /**
-     * Dùng giao dịch (transaction) để đọc kỷ lục cũ rồi chỉ ghi khi điểm mới cao hơn,
-     * tránh trường hợp hai máy cùng tài khoản ghi đè lên nhau.
-     * Callback gắn với Activity nên tự hủy khi màn hình đã đóng.
-     */
+    public static void kiemTraTenTonTai(Activity manHinh, String ten,
+                                        KhiKiemTraTen khiKetQua, KhiLoi khiLoi) {
+        String maTen = chuanHoaMaTen(ten);
+        FirebaseFirestore.getInstance()
+                .collection(BO_SUU_TAP_TEN)
+                .document(maTen)
+                .get()
+                .addOnSuccessListener(manHinh, taiLieu -> khiKetQua.khiKetQua(taiLieu.exists()))
+                .addOnFailureListener(manHinh, khiLoi::khiLoi);
+    }
+
+    public static void giuTenKhiDangKy(Activity manHinh, String maNguoiDung, String ten,
+                                       KhiThanhCong khiXong, KhiTrungTen khiTrung, KhiLoi khiLoi) {
+        FirebaseFirestore csdl = FirebaseFirestore.getInstance();
+        String tenSach = catNganTen(ten);
+        String maTen = chuanHoaMaTen(tenSach);
+
+        csdl.collection(BO_SUU_TAP)
+                .get()
+                .addOnSuccessListener(manHinh, ketQua -> {
+                    for (DocumentSnapshot taiLieu : ketQua.getDocuments()) {
+                        if (!maNguoiDung.equals(taiLieu.getId())) {
+                            String tenKhac = taiLieu.getString(TRUONG_TEN);
+                            if (tenKhac != null && maTen.equals(chuanHoaMaTen(tenKhac))) {
+                                khiTrung.khiTrung();
+                                return;
+                            }
+                        }
+                    }
+                    DocumentReference docTen = csdl.collection(BO_SUU_TAP_TEN).document(maTen);
+                    csdl.runTransaction(giaoDich -> {
+                                DocumentSnapshot hienCo = giaoDich.get(docTen);
+                                if (hienCo.exists() && !maNguoiDung.equals(hienCo.getString(TRUONG_MA_NGUOI_DUNG))) {
+                                    throw new TenDaTonTaiException();
+                                }
+                                Map<String, Object> duLieuTen = new HashMap<>();
+                                duLieuTen.put(TRUONG_MA_NGUOI_DUNG, maNguoiDung);
+                                duLieuTen.put(TRUONG_TEN_HIEN_THI, tenSach);
+                                giaoDich.set(docTen, duLieuTen);
+                                return null;
+                            })
+                            .addOnSuccessListener(manHinh, v -> khiXong.khiXong())
+                            .addOnFailureListener(manHinh, loi -> xuLyLoiTen(loi, khiTrung, khiLoi));
+                })
+                .addOnFailureListener(manHinh, khiLoi::khiLoi);
+    }
+
+    public static void doiTenNguoiChoi(Activity manHinh, String maNguoiDung, String tenCu, String tenMoi,
+                                       KhiThanhCong khiXong, KhiTrungTen khiTrung, KhiLoi khiLoi) {
+        FirebaseFirestore csdl = FirebaseFirestore.getInstance();
+        String tenSach = catNganTen(tenMoi);
+        String maTenMoi = chuanHoaMaTen(tenSach);
+        String maTenCu = chuanHoaMaTen(tenCu);
+
+        csdl.collection(BO_SUU_TAP)
+                .get()
+                .addOnSuccessListener(manHinh, ketQua -> {
+                    for (DocumentSnapshot taiLieu : ketQua.getDocuments()) {
+                        if (!maNguoiDung.equals(taiLieu.getId())) {
+                            String tenKhac = taiLieu.getString(TRUONG_TEN);
+                            if (tenKhac != null && maTenMoi.equals(chuanHoaMaTen(tenKhac))) {
+                                khiTrung.khiTrung();
+                                return;
+                            }
+                        }
+                    }
+                    DocumentReference docTenMoi = csdl.collection(BO_SUU_TAP_TEN).document(maTenMoi);
+                    DocumentReference docTenCu = csdl.collection(BO_SUU_TAP_TEN).document(maTenCu);
+                    DocumentReference docBangXepHang = csdl.collection(BO_SUU_TAP).document(maNguoiDung);
+
+                    csdl.runTransaction(giaoDich -> {
+                                DocumentSnapshot snapTenMoi = giaoDich.get(docTenMoi);
+                                DocumentSnapshot snapTenCu = maTenCu.equals(maTenMoi) ? null : giaoDich.get(docTenCu);
+                                DocumentSnapshot snapBangXepHang = giaoDich.get(docBangXepHang);
+
+                                if (snapTenMoi.exists()
+                                        && !maNguoiDung.equals(snapTenMoi.getString(TRUONG_MA_NGUOI_DUNG))) {
+                                    throw new TenDaTonTaiException();
+                                }
+                                if (snapTenCu != null && snapTenCu.exists()
+                                        && maNguoiDung.equals(snapTenCu.getString(TRUONG_MA_NGUOI_DUNG))) {
+                                    giaoDich.delete(docTenCu);
+                                }
+                                Map<String, Object> duLieuTen = new HashMap<>();
+                                duLieuTen.put(TRUONG_MA_NGUOI_DUNG, maNguoiDung);
+                                duLieuTen.put(TRUONG_TEN_HIEN_THI, tenSach);
+                                giaoDich.set(docTenMoi, duLieuTen);
+
+                                if (snapBangXepHang.exists()) {
+                                    giaoDich.update(docBangXepHang, TRUONG_TEN, tenSach);
+                                }
+                                return null;
+                            })
+                            .addOnSuccessListener(manHinh, v -> khiXong.khiXong())
+                            .addOnFailureListener(manHinh, loi -> xuLyLoiTen(loi, khiTrung, khiLoi));
+                })
+                .addOnFailureListener(manHinh, khiLoi::khiLoi);
+    }
+
+    private static void xuLyLoiTen(Exception loi, KhiTrungTen khiTrung, KhiLoi khiLoi) {
+        if (loi instanceof TenDaTonTaiException || (loi.getCause() instanceof TenDaTonTaiException)) {
+            khiTrung.khiTrung();
+            return;
+        }
+        khiLoi.khiLoi(loi);
+    }
+
     public static void capNhatKyLuc(Activity manHinh, String maNguoiDung, String tenNguoiChoi,
                                     String cheDo, int diemSo,
                                     KhiDongBoXong khiXong, KhiLoi khiLoi) {
         FirebaseFirestore csdl = FirebaseFirestore.getInstance();
         DocumentReference taiLieu = csdl.collection(BO_SUU_TAP).document(maNguoiDung);
         String ten = catNganTen(tenNguoiChoi);
+        DocumentReference docTen = csdl.collection(BO_SUU_TAP_TEN).document(chuanHoaMaTen(ten));
         String truongDiem = layTruongDiem(cheDo);
         String truongThoiGian = layTruongThoiGian(cheDo);
 
         csdl.runTransaction(giaoDich -> {
                     DocumentSnapshot banCu = giaoDich.get(taiLieu);
+                    DocumentSnapshot snapTen = giaoDich.get(docTen);
                     long thoiGian = System.currentTimeMillis();
                     Map<String, Object> capNhat = new HashMap<>();
                     capNhat.put(TRUONG_TEN, ten);
 
-                    // Kỷ lục của chế độ vừa chơi
                     Long kyLucCu = banCu.getLong(truongDiem);
                     boolean phaKyLuc = kyLucCu == null || diemSo > kyLucCu;
                     if (phaKyLuc) {
@@ -110,7 +207,6 @@ public final class BangXepHangTrucTuyen {
                         capNhat.put(truongThoiGian, thoiGian);
                     }
 
-                    // Kỷ lục cao nhất của mọi chế độ (dùng cho bộ lọc "Tất cả")
                     Long caoNhatCu = banCu.getLong(TRUONG_DIEM_CAO_NHAT);
                     if (caoNhatCu == null || diemSo > caoNhatCu) {
                         capNhat.put(TRUONG_DIEM_CAO_NHAT, diemSo);
@@ -119,39 +215,24 @@ public final class BangXepHangTrucTuyen {
                     }
 
                     giaoDich.set(taiLieu, capNhat, SetOptions.merge());
+                    if (!snapTen.exists()) {
+                        Map<String, Object> duLieuTen = new HashMap<>();
+                        duLieuTen.put(TRUONG_MA_NGUOI_DUNG, maNguoiDung);
+                        duLieuTen.put(TRUONG_TEN_HIEN_THI, ten);
+                        giaoDich.set(docTen, duLieuTen);
+                    }
                     return phaKyLuc && diemSo > 0;
                 })
                 .addOnSuccessListener(manHinh, laKyLucMoi -> khiXong.khiXong(Boolean.TRUE.equals(laKyLucMoi)))
                 .addOnFailureListener(manHinh, khiLoi::khiLoi);
     }
 
-    /**
-     * Đổi tên hiển thị trên bảng xếp hạng ngay khi người chơi đổi tên ở Cài đặt.
-     * Dùng update() nên chỉ đổi khi đã có tài liệu; chưa chơi lượt nào thì bỏ qua,
-     * tên mới sẽ được ghi ở lượt chơi đầu tiên.
-     */
-    public static void capNhatTen(String maNguoiDung, String tenMoi) {
-        FirebaseFirestore.getInstance()
-                .collection(BO_SUU_TAP)
-                .document(maNguoiDung)
-                .update(TRUONG_TEN, catNganTen(tenMoi));
-    }
-
-    // =====================================================================
-    // 4. LẮNG NGHE TOP 5 THEO THỜI GIAN THỰC
-    // =====================================================================
-    /**
-     * Đăng ký lắng nghe Top 5: mỗi khi có người phá kỷ lục, danh sách tự cập nhật.
-     * Nhớ gọi remove() trên kết quả trả về khi rời màn hình.
-     */
     public static ListenerRegistration langNgheTop5(String cheDoLoc, KhiCoDuLieu khiCoDuLieu, KhiLoi khiLoi) {
         Query truyVan = FirebaseFirestore.getInstance()
                 .collection(BO_SUU_TAP)
                 .orderBy(layTruongSapXep(cheDoLoc), Query.Direction.DESCENDING)
                 .limit(SO_NGUOI_TOP);
 
-        // INCLUDE: vẫn báo lại khi chỉ đổi từ "bản lưu tạm" sang "đã xác nhận với máy chủ",
-        // nếu không nhãn "ngoại tuyến" sẽ kẹt khi dữ liệu trên mạng giống hệt bản lưu tạm.
         return truyVan.addSnapshotListener(MetadataChanges.INCLUDE, (ketQua, loi) -> {
             if (loi != null) {
                 khiLoi.khiLoi(loi);
@@ -168,10 +249,6 @@ public final class BangXepHangTrucTuyen {
         });
     }
 
-    /**
-     * Đọc kỷ lục của chính người chơi theo bộ lọc (1 lượt đọc), dùng cho thẻ "Bạn"
-     * khi người chơi chưa lọt Top 5. Lỗi hoặc chưa có tài liệu đều trả về -1.
-     */
     public static void layDiemCuaToi(String maNguoiDung, String cheDoLoc, KhiCoDiemCuaToi khiCoDiem) {
         FirebaseFirestore.getInstance()
                 .collection(BO_SUU_TAP)
@@ -184,7 +261,6 @@ public final class BangXepHangTrucTuyen {
                 .addOnFailureListener(loi -> khiCoDiem.khiCoDiem(-1));
     }
 
-    /** Đọc kỷ lục cả hai chế độ của người chơi trên Firestore (dùng cho trang chủ). */
     public static void layKyLucCuaToi(String maNguoiDung, KhiCoKyLuc khiCoKyLuc) {
         FirebaseFirestore.getInstance()
                 .collection(BO_SUU_TAP)
@@ -213,9 +289,6 @@ public final class BangXepHangTrucTuyen {
                 diem != null ? diem.intValue() : 0);
     }
 
-    // =====================================================================
-    // 5. ĐỔI LỖI FIRESTORE SANG TIẾNG VIỆT
-    // =====================================================================
     public static String moTaLoi(Context nguCanh, Exception loi) {
         if (loi instanceof FirebaseFirestoreException) {
             switch (((FirebaseFirestoreException) loi).getCode()) {
@@ -236,9 +309,6 @@ public final class BangXepHangTrucTuyen {
         return chiTiet != null ? chiTiet : nguCanh.getString(R.string.loi_khong_xac_dinh);
     }
 
-    // =====================================================================
-    // 6. ÁNH XẠ CHẾ ĐỘ CHƠI → TÊN TRƯỜNG
-    // =====================================================================
     static String layTruongDiem(String cheDo) {
         return CheDoChoi.DUOI_HINH.equals(cheDo) ? TRUONG_DIEM_DUOI_HINH : TRUONG_DIEM_LEO_THANG;
     }
@@ -247,7 +317,6 @@ public final class BangXepHangTrucTuyen {
         return CheDoChoi.DUOI_HINH.equals(cheDo) ? TRUONG_THOI_GIAN_DUOI_HINH : TRUONG_THOI_GIAN_LEO_THANG;
     }
 
-    /** Bộ lọc "Tất cả" sắp theo kỷ lục cao nhất, còn lại sắp theo kỷ lục của chế độ đó. */
     static String layTruongSapXep(String cheDoLoc) {
         return laCheDoCuThe(cheDoLoc) ? layTruongDiem(cheDoLoc) : TRUONG_DIEM_CAO_NHAT;
     }
@@ -256,12 +325,24 @@ public final class BangXepHangTrucTuyen {
         return CheDoChoi.DO_CHU.equals(cheDoLoc) || CheDoChoi.DUOI_HINH.equals(cheDoLoc);
     }
 
-    /** Tên lưu lên mạng tối đa 20 ký tự (luật bảo mật từ chối tên dài hơn). */
     static String catNganTen(String ten) {
         String daCat = ten == null ? "" : ten.trim();
         if (daCat.isEmpty()) {
             return "Người chơi";
         }
         return daCat.length() > DO_DAI_TEN_TOI_DA ? daCat.substring(0, DO_DAI_TEN_TOI_DA) : daCat;
+    }
+
+    static String chuanHoaMaTen(String ten) {
+        String chuan = catNganTen(ten).replaceAll("\\s+", " ")
+                .replace("%", "%25")
+                .replace("/", "%2F");
+        if (".".equals(chuan)) {
+            return "%2E";
+        }
+        if ("..".equals(chuan)) {
+            return "%2E%2E";
+        }
+        return chuan;
     }
 }

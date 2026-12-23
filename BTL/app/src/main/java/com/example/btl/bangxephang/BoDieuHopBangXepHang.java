@@ -20,17 +20,8 @@ import com.example.btl.trochoi.ThangDiem;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Bộ điều hợp (Adapter) cho RecyclerView của bảng xếp hạng, có hai loại dòng:
- * - Dòng đầu: bục vinh danh Top 3 (hạng 2 | hạng 1 | hạng 3), giống các app game thật.
- * - Các dòng sau: hạng 4 trở đi, dạng danh sách.
- * Người đang đăng nhập được tô vàng để dễ tìm thấy mình.
- */
 public class BoDieuHopBangXepHang extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
 
-    // =====================================================================
-    // 1. HẰNG SỐ VÀ DỮ LIỆU
-    // =====================================================================
     private static final int LOAI_BUC_VINH_DANH = 0;
     private static final int LOAI_DONG = 1;
     private static final int SO_HANG_TREN_BUC = 3;
@@ -55,9 +46,6 @@ public class BoDieuHopBangXepHang extends RecyclerView.Adapter<RecyclerView.View
                 && maNguoiDungHienTai.equals(banGhi.layMaNguoiDung());
     }
 
-    // =====================================================================
-    // 2. CÁC HÀM BẮT BUỘC CỦA ADAPTER
-    // =====================================================================
     @Override
     public int getItemCount() {
         if (danhSachDiem.isEmpty()) {
@@ -90,7 +78,7 @@ public class BoDieuHopBangXepHang extends RecyclerView.Adapter<RecyclerView.View
                     layBanGhi(2), laCuaBan(layBanGhi(2)));
             return;
         }
-        // Dòng thứ viTri (từ 1) ứng với hạng viTri + 3
+
         BanGhiDiem banGhi = danhSachDiem.get(viTri + SO_HANG_TREN_BUC - 1);
         ((KhungDong) khung).ganDuLieu(banGhi, viTri + SO_HANG_TREN_BUC, laCuaBan(banGhi));
     }
@@ -99,9 +87,6 @@ public class BoDieuHopBangXepHang extends RecyclerView.Adapter<RecyclerView.View
         return chiSo < danhSachDiem.size() ? danhSachDiem.get(chiSo) : null;
     }
 
-    // =====================================================================
-    // 3. BỤC VINH DANH TOP 3
-    // =====================================================================
     static class KhungBucVinhDanh extends RecyclerView.ViewHolder {
 
         private final CotBuc cotHang1;
@@ -110,7 +95,7 @@ public class BoDieuHopBangXepHang extends RecyclerView.Adapter<RecyclerView.View
 
         KhungBucVinhDanh(@NonNull View khung) {
             super(khung);
-            // Hạng 1 ở giữa, cao nhất; hạng 2 bên trái; hạng 3 bên phải
+
             cotHang1 = new CotBuc(khung.findViewById(R.id.cotHang1), 1, 80, 112, R.color.mau_vang);
             cotHang2 = new CotBuc(khung.findViewById(R.id.cotHang2), 2, 64, 84, R.color.mau_bac);
             cotHang3 = new CotBuc(khung.findViewById(R.id.cotHang3), 3, 64, 64, R.color.mau_dong);
@@ -125,7 +110,6 @@ public class BoDieuHopBangXepHang extends RecyclerView.Adapter<RecyclerView.View
         }
     }
 
-    /** Một cột trên bục: kích thước ảnh, chiều cao khối bục và màu huy chương tùy theo hạng. */
     static class CotBuc {
 
         private final View cot;
@@ -170,7 +154,7 @@ public class BoDieuHopBangXepHang extends RecyclerView.Adapter<RecyclerView.View
                 TienIchAnhDaiDien.ganAnhTrong(tvAnhDaiDien, mauHuyChuong);
                 tvTenNguoiChoi.setText(R.string.cho_trong);
                 tvTenNguoiChoi.setTextColor(ContextCompat.getColor(nguCanh, R.color.mau_chu_phu));
-                tvDiemSo.setVisibility(View.INVISIBLE); // giữ chỗ để ba cột thẳng hàng
+                tvDiemSo.setVisibility(View.INVISIBLE);
                 cot.setContentDescription(null);
                 return;
             }
@@ -187,9 +171,6 @@ public class BoDieuHopBangXepHang extends RecyclerView.Adapter<RecyclerView.View
         }
     }
 
-    // =====================================================================
-    // 4. DÒNG XẾP HẠNG TỪ HẠNG 4 TRỞ ĐI
-    // =====================================================================
     static class KhungDong extends RecyclerView.ViewHolder {
 
         private final TextView tvHang;

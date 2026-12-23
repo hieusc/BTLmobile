@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Màn hình Cài đặt: hồ sơ, âm thanh, tài khoản, thông tin ứng dụng (bố cục nhóm thẻ như các app phổ biến) -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -10,7 +9,6 @@
     android:orientation="vertical"
     tools:context=".caidat.ManHinhCaiDat">
 
-    <!-- ===== 1. Thanh tiêu đề (Material 3 Top App Bar) ===== -->
     <com.google.android.material.appbar.MaterialToolbar
         android:id="@+id/thanhTieuDe"
         style="@style/ThanhTieuDe"
@@ -29,7 +27,6 @@
             android:paddingEnd="16dp"
             android:paddingBottom="28dp">
 
-            <!-- ===== 2. Hồ sơ người chơi ===== -->
             <com.google.android.material.card.MaterialCardView style="@style/TheNhom">
 
                 <LinearLayout
@@ -82,7 +79,6 @@
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- ===== 3. Âm thanh ===== -->
             <TextView
                 style="@style/NhanNhom"
                 android:text="@string/nhom_am_thanh" />
@@ -116,7 +112,6 @@
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- ===== 4. Tài khoản ===== -->
             <TextView
                 style="@style/NhanNhom"
                 android:text="@string/nhom_tai_khoan" />
@@ -197,7 +192,6 @@
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- ===== 5. Thông tin ===== -->
             <TextView
                 style="@style/NhanNhom"
                 android:text="@string/nhom_thong_tin" />
@@ -232,7 +226,6 @@
 
                     <View style="@style/DuongKe" />
 
-                    <!-- Dòng chỉ hiển thị, không bấm được -->
                     <LinearLayout
                         style="@style/DongCaiDat"
                         android:background="@null"

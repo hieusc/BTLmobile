@@ -11,6 +11,7 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.btl.R;
+import com.example.btl.dulieu.BangXepHangTrucTuyen;
 import com.example.btl.tienich.KhoaTruyenDuLieu;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
@@ -18,13 +19,8 @@ import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.auth.UserProfileChangeRequest;
 
-/**
- * Màn hình đăng ký tài khoản bằng Email/Mật khẩu.
- * Tên người chơi được lưu vào displayName của tài khoản Firebase và dùng trên bảng xếp hạng.
- */
 public class ManHinhDangKy extends AppCompatActivity {
 
-    // ===== 1. THÀNH PHẦN GIAO DIỆN =====
     private TextInputLayout tilTenNguoiChoi;
     private TextInputLayout tilEmail;
     private TextInputLayout tilMatKhau;
@@ -37,10 +33,8 @@ public class ManHinhDangKy extends AppCompatActivity {
     private TextView tvChuyenDangNhap;
     private ProgressBar pbDangTai;
 
-    // ===== 2. FIREBASE =====
     private FirebaseAuth xacThuc;
 
-    // ===== 3. VÒNG ĐỜI ACTIVITY =====
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -55,7 +49,6 @@ public class ManHinhDangKy extends AppCompatActivity {
         }
     }
 
-    // ===== 4. KHỞI TẠO =====
     private void anhXaGiaoDien() {
         tilTenNguoiChoi = findViewById(R.id.tilTenNguoiChoi);
         tilEmail = findViewById(R.id.tilEmail);
@@ -79,12 +72,9 @@ public class ManHinhDangKy extends AppCompatActivity {
             }
             return false;
         });
-        // Màn hình đăng nhập vẫn nằm bên dưới nên chỉ cần đóng màn hình này
         tvChuyenDangNhap.setOnClickListener(khung -> finish());
     }
 
-    // ===== 5. KIỂM TRA DỮ LIỆU NHẬP =====
-    /** Trả về true nếu hợp lệ; lỗi hiển thị ngay dưới từng ô nhập. */
     private boolean kiemTraDuLieu(String ten, String email, String matKhau, String nhapLai) {
         tilTenNguoiChoi.setError(null);
         tilEmail.setError(null);
@@ -119,7 +109,6 @@ public class ManHinhDangKy extends AppCompatActivity {
         return true;
     }
 
-    // ===== 6. ĐĂNG KÝ =====
     private void dangKy() {
         String ten = TienIchXacThuc.layChuoi(edtTenNguoiChoi);
         String email = TienIchXacThuc.layChuoi(edtEmail);
@@ -131,45 +120,81 @@ public class ManHinhDangKy extends AppCompatActivity {
         }
 
         datTrangThaiDangTai(true);
-        xacThuc.createUserWithEmailAndPassword(email, matKhau)
-                .addOnCompleteListener(this, tacVu -> {
+        BangXepHangTrucTuyen.kiemTraTenTonTai(this, ten,
+                daTonTai -> {
                     if (isFinishing() || isDestroyed()) {
                         return;
                     }
-                    if (tacVu.isSuccessful()) {
-                        luuTenNguoiChoi(ten);
-                    } else {
+                    if (daTonTai) {
                         datTrangThaiDangTai(false);
-                        Toast.makeText(this,
-                                TienIchXacThuc.chuyenLoiSangTiengViet(this, tacVu.getException()),
-                                Toast.LENGTH_LONG).show();
+                        tilTenNguoiChoi.setError(getString(R.string.loi_ten_da_ton_tai));
+                        edtTenNguoiChoi.requestFocus();
+                        return;
                     }
+                    xacThuc.createUserWithEmailAndPassword(email, matKhau)
+                            .addOnCompleteListener(this, tacVu -> {
+                                if (isFinishing() || isDestroyed()) {
+                                    return;
+                                }
+                                if (tacVu.isSuccessful()) {
+                                    luuTenNguoiChoi(ten);
+                                } else {
+                                    datTrangThaiDangTai(false);
+                                    Toast.makeText(this,
+                                            TienIchXacThuc.chuyenLoiSangTiengViet(this, tacVu.getException()),
+                                            Toast.LENGTH_LONG).show();
+                                }
+                            });
+                },
+                loi -> {
+                    if (isFinishing() || isDestroyed()) {
+                        return;
+                    }
+                    datTrangThaiDangTai(false);
+                    Toast.makeText(this, BangXepHangTrucTuyen.moTaLoi(this, loi), Toast.LENGTH_LONG).show();
                 });
     }
 
-    /** Sau khi tạo tài khoản: lưu tên người chơi vào hồ sơ Firebase rồi vào trang chủ. */
     private void luuTenNguoiChoi(String ten) {
         FirebaseUser nguoiDung = xacThuc.getCurrentUser();
         if (nguoiDung == null) {
             datTrangThaiDangTai(false);
             return;
         }
-        UserProfileChangeRequest hoSoMoi = new UserProfileChangeRequest.Builder()
-                .setDisplayName(ten)
-                .build();
-        nguoiDung.updateProfile(hoSoMoi)
-                .addOnCompleteListener(this, tacVu -> {
+        BangXepHangTrucTuyen.giuTenKhiDangKy(this, nguoiDung.getUid(), ten,
+                () -> {
+                    UserProfileChangeRequest hoSoMoi = new UserProfileChangeRequest.Builder()
+                            .setDisplayName(ten)
+                            .build();
+                    nguoiDung.updateProfile(hoSoMoi)
+                            .addOnCompleteListener(this, tacVu -> {
+                                if (isFinishing() || isDestroyed()) {
+                                    return;
+                                }
+                                datTrangThaiDangTai(false);
+                                Toast.makeText(this, getString(R.string.dang_ky_thanh_cong, ten), Toast.LENGTH_SHORT).show();
+                                TienIchXacThuc.moTrangChu(this);
+                            });
+                },
+                () -> nguoiDung.delete().addOnCompleteListener(this, t -> {
+                    xacThuc.signOut();
                     if (isFinishing() || isDestroyed()) {
                         return;
                     }
                     datTrangThaiDangTai(false);
-                    // Tài khoản đã tạo xong; nếu lưu tên lỗi thì app tự lấy tên từ email
-                    Toast.makeText(this, getString(R.string.dang_ky_thanh_cong, ten), Toast.LENGTH_SHORT).show();
-                    TienIchXacThuc.moTrangChu(this);
-                });
+                    tilTenNguoiChoi.setError(getString(R.string.loi_ten_da_ton_tai));
+                    edtTenNguoiChoi.requestFocus();
+                }),
+                loi -> nguoiDung.delete().addOnCompleteListener(this, t -> {
+                    xacThuc.signOut();
+                    if (isFinishing() || isDestroyed()) {
+                        return;
+                    }
+                    datTrangThaiDangTai(false);
+                    Toast.makeText(this, BangXepHangTrucTuyen.moTaLoi(this, loi), Toast.LENGTH_LONG).show();
+                }));
     }
 
-    // ===== 7. TIỆN ÍCH GIAO DIỆN =====
     private void datTrangThaiDangTai(boolean dangTai) {
         pbDangTai.setVisibility(dangTai ? View.VISIBLE : View.GONE);
         btnDangKy.setEnabled(!dangTai);

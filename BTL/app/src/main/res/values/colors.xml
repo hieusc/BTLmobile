@@ -1,36 +1,31 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Bảng màu sân khấu game show: nền xanh tím đậm, điểm nhấn vàng kim -->
 <resources>
-    <!-- Màu cơ bản -->
     <color name="mau_trang">#FFFFFFFF</color>
 
-    <!-- Nền và khung -->
-    <color name="mau_nen_dam">#FF0B1033</color>      <!-- nền dưới cùng -->
-    <color name="mau_nen_nhat">#FF2B1B6E</color>     <!-- nền phía trên (đèn sân khấu) -->
-    <color name="mau_the">#FF1A2356</color>          <!-- thẻ, khung danh sách -->
-    <color name="mau_the_noi">#FF26306E</color>      <!-- thẻ được chọn -->
-    <color name="mau_cau_hoi_tren">#FF1F2B78</color> <!-- khung câu hỏi: phía trên -->
-    <color name="mau_cau_hoi_duoi">#FF121848</color> <!-- khung câu hỏi: phía dưới -->
-    <color name="mau_man_hinh">#FFDCD9FF</color>     <!-- khung hình đuổi hình bắt chữ -->
-    <color name="mau_vien_mo">#FF3A4485</color>      <!-- viền mờ -->
+    <color name="mau_nen_dam">#FF0B1033</color>
+    <color name="mau_nen_nhat">#FF2B1B6E</color>
+    <color name="mau_the">#FF1A2356</color>
+    <color name="mau_the_noi">#FF26306E</color>
+    <color name="mau_cau_hoi_tren">#FF1F2B78</color>
+    <color name="mau_cau_hoi_duoi">#FF121848</color>
+    <color name="mau_man_hinh">#FFDCD9FF</color>
+    <color name="mau_vien_mo">#FF3A4485</color>
 
-    <!-- Điểm nhấn -->
-    <color name="mau_vang">#FFFFC93C</color>         <!-- vàng kim: tiêu đề, viền, nút chính -->
-    <color name="mau_vang_trong">#33FFC93C</color>   <!-- vàng trong suốt: nền nhãn điểm -->
-    <color name="mau_tim">#FFB388FF</color>          <!-- tím: thẻ đuổi hình bắt chữ -->
-    <color name="mau_tim_trong">#33B388FF</color>    <!-- tím trong suốt: nền nhãn kỷ lục đuổi hình -->
-    <color name="mau_nut_dap_an">#FF1B2A6B</color>   <!-- nút đáp án mặc định -->
-    <color name="mau_cam">#FFFB8C00</color>          <!-- đáp án đang khóa -->
-    <color name="mau_dung">#FF2E9E4F</color>         <!-- đáp án đúng -->
-    <color name="mau_dung_nhat">#FF1F6B3A</color>    <!-- bậc thang đã vượt qua -->
-    <color name="mau_sai">#FFE53935</color>          <!-- đáp án sai, sắp hết giờ -->
+    <color name="mau_vang">#FFFFC93C</color>
+    <color name="mau_vang_trong">#33FFC93C</color>
+    <color name="mau_tim">#FFB388FF</color>
+    <color name="mau_tim_trong">#33B388FF</color>
+    <color name="mau_nut_dap_an">#FF1B2A6B</color>
+    <color name="mau_cam">#FFFB8C00</color>
+    <color name="mau_dung">#FF2E9E4F</color>
+    <color name="mau_dung_nhat">#FF1F6B3A</color>
+    <color name="mau_sai">#FFE53935</color>
 
-    <!-- Bảng xếp hạng: huy chương, bục vinh danh, ảnh đại diện -->
-    <color name="mau_bac">#FFD5DDF0</color>         <!-- huy chương bạc -->
-    <color name="mau_dong">#FFE7A36B</color>        <!-- huy chương đồng -->
-    <color name="mau_truc_tiep">#FF4ADE80</color>   <!-- chấm xanh "đang trực tiếp" -->
-    <color name="mau_buc_tren">#FF2D3A86</color>    <!-- bục vinh danh: phía trên -->
-    <color name="mau_buc_duoi">#001A2356</color>    <!-- bục vinh danh: mờ dần xuống dưới -->
+    <color name="mau_bac">#FFD5DDF0</color>
+    <color name="mau_dong">#FFE7A36B</color>
+    <color name="mau_truc_tiep">#FF4ADE80</color>
+    <color name="mau_buc_tren">#FF2D3A86</color>
+    <color name="mau_buc_duoi">#001A2356</color>
     <color name="mau_anh_tim">#FF7C4DFF</color>
     <color name="mau_anh_ngoc">#FF26A69A</color>
     <color name="mau_anh_hong">#FFEC407A</color>
@@ -38,7 +33,6 @@
     <color name="mau_anh_cam">#FFFF8A50</color>
     <color name="mau_anh_la">#FF66BB6A</color>
 
-    <!-- Chữ -->
     <color name="mau_chu_chinh">#FFFFFFFF</color>
     <color name="mau_chu_phu">#FFB8C1EC</color>
 </resources>

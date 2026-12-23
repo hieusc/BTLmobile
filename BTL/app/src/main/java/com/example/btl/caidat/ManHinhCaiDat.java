@@ -24,25 +24,15 @@ import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.auth.UserProfileChangeRequest;
 
-/**
- * Màn hình Cài đặt, chia nhóm giống các ứng dụng phổ biến:
- * - Hồ sơ: ảnh đại diện (chữ cái đầu), tên, email.
- * - Âm thanh: bật/tắt âm thanh hiệu ứng khi chơi.
- * - Tài khoản: đổi tên người chơi, đổi mật khẩu (gửi email), đăng xuất.
- * - Thông tin: luật chơi, phiên bản ứng dụng.
- */
 public class ManHinhCaiDat extends AppCompatActivity {
 
-    // ===== 1. THÀNH PHẦN GIAO DIỆN =====
     private TextView tvAnhDaiDien;
     private TextView tvTenNguoiChoi;
     private TextView tvEmail;
     private MaterialSwitch swAmThanh;
 
-    // ===== 2. TÀI KHOẢN ĐANG ĐĂNG NHẬP =====
     private FirebaseUser nguoiDung;
 
-    // ===== 3. VÒNG ĐỜI ACTIVITY =====
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -60,7 +50,6 @@ public class ManHinhCaiDat extends AppCompatActivity {
         ganSuKien();
     }
 
-    // ===== 4. KHỞI TẠO =====
     private void anhXaGiaoDien() {
         tvAnhDaiDien = findViewById(R.id.tvAnhDaiDien);
         tvTenNguoiChoi = findViewById(R.id.tvTenNguoiChoi);
@@ -88,7 +77,6 @@ public class ManHinhCaiDat extends AppCompatActivity {
         MaterialToolbar thanhTieuDe = findViewById(R.id.thanhTieuDe);
         thanhTieuDe.setNavigationOnClickListener(khung -> finish());
 
-        // Âm thanh: đặt trạng thái trước rồi mới gắn sự kiện để không ghi đè cấu hình
         swAmThanh.setChecked(QuanLyAmThanh.dangBatAmThanh(this));
         ImageView anhAmThanh = findViewById(R.id.anhAmThanh);
         anhAmThanh.setImageResource(swAmThanh.isChecked() ? R.drawable.ic_am_thanh : R.drawable.ic_tat_am_thanh);
@@ -104,7 +92,6 @@ public class ManHinhCaiDat extends AppCompatActivity {
         findViewById(R.id.dongLuatChoi).setOnClickListener(khung -> hienLuatChoi());
     }
 
-    // ===== 5. TÀI KHOẢN: ĐỔI TÊN =====
     private void hienHopThoaiDoiTen() {
         View noiDung = getLayoutInflater().inflate(R.layout.hop_thoai_doi_ten, null);
         TextInputLayout tilTenMoi = noiDung.findViewById(R.id.tilTenMoi);
@@ -116,7 +103,7 @@ public class ManHinhCaiDat extends AppCompatActivity {
         AlertDialog hopThoai = new MaterialAlertDialogBuilder(this)
                 .setTitle(R.string.cai_dat_doi_ten)
                 .setView(noiDung)
-                .setPositiveButton(R.string.nut_luu, null) // Gán lại bên dưới để hộp thoại không tự đóng khi tên sai
+                .setPositiveButton(R.string.nut_luu, null)
                 .setNegativeButton(R.string.nut_huy, null)
                 .create();
 
@@ -137,30 +124,40 @@ public class ManHinhCaiDat extends AppCompatActivity {
                     return;
                 }
                 nutLuu.setEnabled(false);
-                luuTenMoi(tenMoi, hopThoai, tilTenMoi, nutLuu);
+                luuTenMoi(tenHienTai, tenMoi, hopThoai, tilTenMoi, nutLuu);
             });
         });
         hopThoai.show();
     }
 
-    private void luuTenMoi(String tenMoi, AlertDialog hopThoai, TextInputLayout tilTenMoi, Button nutLuu) {
-        UserProfileChangeRequest yeuCau = new UserProfileChangeRequest.Builder()
-                .setDisplayName(tenMoi)
-                .build();
-        nguoiDung.updateProfile(yeuCau).addOnCompleteListener(this, ketQua -> {
-            if (ketQua.isSuccessful()) {
-                BangXepHangTrucTuyen.capNhatTen(nguoiDung.getUid(), tenMoi);
-                hienThiHoSo();
-                hopThoai.dismiss();
-                hienThongBao(getString(R.string.da_doi_ten));
-            } else {
-                nutLuu.setEnabled(true);
-                tilTenMoi.setError(TienIchXacThuc.chuyenLoiSangTiengViet(this, ketQua.getException()));
-            }
-        });
+    private void luuTenMoi(String tenHienTai, String tenMoi, AlertDialog hopThoai, TextInputLayout tilTenMoi, Button nutLuu) {
+        tilTenMoi.setError(null);
+        BangXepHangTrucTuyen.doiTenNguoiChoi(this, nguoiDung.getUid(), tenHienTai, tenMoi,
+                () -> {
+                    UserProfileChangeRequest yeuCau = new UserProfileChangeRequest.Builder()
+                            .setDisplayName(tenMoi)
+                            .build();
+                    nguoiDung.updateProfile(yeuCau).addOnCompleteListener(this, ketQua -> {
+                        if (ketQua.isSuccessful()) {
+                            hienThiHoSo();
+                            hopThoai.dismiss();
+                            hienThongBao(getString(R.string.da_doi_ten));
+                        } else {
+                            nutLuu.setEnabled(true);
+                            tilTenMoi.setError(TienIchXacThuc.chuyenLoiSangTiengViet(this, ketQua.getException()));
+                        }
+                    });
+                },
+                () -> {
+                    nutLuu.setEnabled(true);
+                    tilTenMoi.setError(getString(R.string.loi_ten_da_ton_tai));
+                },
+                loi -> {
+                    nutLuu.setEnabled(true);
+                    tilTenMoi.setError(BangXepHangTrucTuyen.moTaLoi(this, loi));
+                });
     }
 
-    // ===== 6. TÀI KHOẢN: ĐỔI MẬT KHẨU VÀ ĐĂNG XUẤT =====
     private void hienHopThoaiDoiMatKhau() {
         String email = nguoiDung.getEmail();
         new MaterialAlertDialogBuilder(this)
@@ -185,7 +182,6 @@ public class ManHinhCaiDat extends AppCompatActivity {
                 .show();
     }
 
-    // ===== 7. THÔNG TIN: LUẬT CHƠI =====
     private void hienLuatChoi() {
         new MaterialAlertDialogBuilder(this)
                 .setTitle(R.string.cai_dat_luat_choi)
@@ -194,7 +190,6 @@ public class ManHinhCaiDat extends AppCompatActivity {
                 .show();
     }
 
-    // ===== 8. THÔNG BÁO NGẮN (SNACKBAR THEO MATERIAL 3) =====
     private void hienThongBao(String noiDung) {
         Snackbar.make(findViewById(android.R.id.content), noiDung, Snackbar.LENGTH_LONG).show();
     }

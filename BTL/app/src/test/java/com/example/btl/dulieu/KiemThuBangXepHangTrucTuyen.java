@@ -1,19 +1,14 @@
 package com.example.btl.dulieu;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNotEquals;
 
 import com.example.btl.trochoi.CheDoChoi;
 
 import org.junit.Test;
 
-/**
- * Kiểm thử phần thuần Java của bảng xếp hạng trực tuyến:
- * ánh xạ chế độ chơi sang tên trường Firestore và cắt ngắn tên người chơi.
- * Tên trường phải khớp với tệp firestore.rules.
- */
 public class KiemThuBangXepHangTrucTuyen {
 
-    // ===== 1. TÊN TRƯỜNG THEO CHẾ ĐỘ =====
     @Test
     public void moiCheDoGhiVaoTruongDiemRieng() {
         assertEquals("diemLeoThang", BangXepHangTrucTuyen.layTruongDiem(CheDoChoi.DO_CHU));
@@ -29,12 +24,25 @@ public class KiemThuBangXepHangTrucTuyen {
         assertEquals("diemDuoiHinh", BangXepHangTrucTuyen.layTruongSapXep(CheDoChoi.DUOI_HINH));
     }
 
-    // ===== 2. TÊN NGƯỜI CHƠI TỐI ĐA 20 KÝ TỰ (THEO LUẬT BẢO MẬT) =====
     @Test
     public void tenDaiBiCatCon20KyTu() {
         assertEquals("Nguyễn Văn An", BangXepHangTrucTuyen.catNganTen("  Nguyễn Văn An  "));
         assertEquals(20, BangXepHangTrucTuyen.catNganTen("abcdefghijklmnopqrstuvwxyz").length());
         assertEquals("Người chơi", BangXepHangTrucTuyen.catNganTen("   "));
         assertEquals("Người chơi", BangXepHangTrucTuyen.catNganTen(null));
+    }
+
+    @Test
+    public void chuanHoaMaTenPhanBietHoaThuongVaKyTuDacBiet() {
+        assertEquals("Nguyễn Văn A", BangXepHangTrucTuyen.chuanHoaMaTen("  Nguyễn   Văn   A  "));
+        assertEquals("Minh Huy", BangXepHangTrucTuyen.chuanHoaMaTen("Minh Huy"));
+        assertEquals("MINH HUY", BangXepHangTrucTuyen.chuanHoaMaTen("MINH HUY"));
+        assertNotEquals(
+                BangXepHangTrucTuyen.chuanHoaMaTen("Minh Huy"),
+                BangXepHangTrucTuyen.chuanHoaMaTen("MINH HUY"));
+        assertEquals("A%2FB", BangXepHangTrucTuyen.chuanHoaMaTen("A/B"));
+        assertEquals("100%25", BangXepHangTrucTuyen.chuanHoaMaTen("100%"));
+        assertEquals("%2E", BangXepHangTrucTuyen.chuanHoaMaTen("."));
+        assertEquals("%2E%2E", BangXepHangTrucTuyen.chuanHoaMaTen(".."));
     }
 }

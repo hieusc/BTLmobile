@@ -1,41 +1,48 @@
-// Luật bảo mật Cloud Firestore cho bảng xếp hạng trực tuyến.
-// Cách dùng: Firebase Console → Firestore Database → Rules → dán toàn bộ tệp này → Publish.
 rules_version = '2';
 
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // ===== Kiểm tra dữ liệu =====
-    // Trường điểm không bắt buộc; nếu có thì phải là số nguyên trong khoảng [0, toiDa]
     function diemHopLe(duLieu, truong, toiDa) {
       return !(truong in duLieu)
         || (duLieu[truong] is int && duLieu[truong] >= 0 && duLieu[truong] <= toiDa);
     }
 
-    // Giới hạn điểm:
-    // - Leo thang trí tuệ: vô tận (mỗi câu đúng 100 điểm + số giây còn lại)
-    // - Đuổi hình bắt chữ: 10 câu x (10 điểm + 20 giây + 5 thưởng chuỗi) = 350 điểm
     function taiLieuHopLe(duLieu) {
       return duLieu.tenNguoiChoi is string
         && duLieu.tenNguoiChoi.size() > 0
         && duLieu.tenNguoiChoi.size() <= 20
         && diemHopLe(duLieu, 'diemLeoThang', 1000000)
-        && diemHopLe(duLieu, 'diemDuoiHinh', 350)
+        && diemHopLe(duLieu, 'diemDuoiHinh', 1000000)
         && diemHopLe(duLieu, 'diemCaoNhat', 1000000);
     }
 
-    // ===== Bảng xếp hạng: mỗi tài khoản 1 tài liệu, id = UID =====
+    function tenHopLe(duLieu, uid) {
+      return duLieu.maNguoiDung == uid
+        && duLieu.tenHienThi is string
+        && duLieu.tenHienThi.size() > 0
+        && duLieu.tenHienThi.size() <= 20;
+    }
+
     match /bang_xep_hang/{maNguoiDung} {
-      // Ai đã đăng nhập cũng được xem bảng xếp hạng
       allow read: if request.auth != null;
 
-      // Chỉ chủ tài khoản được ghi tài liệu của mình, với dữ liệu hợp lệ
       allow create, update: if request.auth != null
         && request.auth.uid == maNguoiDung
         && taiLieuHopLe(request.resource.data);
 
-      // Không ai được xóa điểm từ ứng dụng
       allow delete: if false;
+    }
+
+    match /ten_nguoi_choi/{maTen} {
+      allow get: if true;
+      allow list: if false;
+      allow create: if request.auth != null && tenHopLe(request.resource.data, request.auth.uid);
+      allow update: if request.auth != null
+        && resource.data.maNguoiDung == request.auth.uid
+        && tenHopLe(request.resource.data, request.auth.uid);
+      allow delete: if request.auth != null
+        && resource.data.maNguoiDung == request.auth.uid;
     }
   }
 }
