@@ -26,8 +26,8 @@
   - Kiểm tra dữ liệu nhập, báo lỗi tiếng Việt ngay dưới từng ô; vòng xoay chờ khi gọi Firebase.
   - Tên người chơi lưu vào `displayName` của tài khoản, dùng trên bảng xếp hạng.
 - **Leo thang trí tuệ (chế độ vô tận)**
-  - Mở đầu với 15 câu chia 3 mức: 5 dễ → 5 trung bình → 5 khó, mỗi câu 30 giây. Vượt qua câu 15 sẽ tự động nạp thêm các đợt 5 câu khó mới (không giới hạn số câu).
-  - **210 câu, 21 chủ đề**, mỗi mức có 70 câu. Trong mỗi lượt, ưu tiên chủ đề ít xuất hiện nhất. Khi kho còn đầy, 15 câu đầu thuộc 15 chủ đề khác nhau.
+  - Bốc ngẫu nhiên từng đợt 15 câu từ toàn bộ kho (không chia mức độ dễ/khó), mỗi câu 30 giây. Vượt qua đợt 15 câu sẽ tự động nạp thêm đợt 15 câu ngẫu nhiên mới (không giới hạn số câu).
+  - **210 câu, 21 chủ đề**. Trong mỗi lượt, ưu tiên chủ đề ít xuất hiện nhất. Khi kho còn đầy, 15 câu đầu thuộc 15 chủ đề khác nhau.
   - **Mọi câu đều có điểm cơ bản bằng nhau**: mỗi câu đúng cộng **100 điểm + số giây còn lại** (giúp phân định thứ hạng giữa người trả lời nhanh và chậm). Sai hoặc hết giờ thì chốt điểm đang có.
   - Nút **Dừng** để ra về với số điểm đang có.
 - **Đuổi hình bắt chữ (chế độ vô tận)** có **30 câu hình ảnh thực tế** lưu ngoại tuyến tại `app/src/main/assets/hinh_duoi_hinh/` (`dh_01.jpg`–`dh_30.jpg`). Chơi không giới hạn số câu (tự nạp thêm đợt 10 câu mới, quay vòng không lặp câu liền trước), mỗi câu có 20 giây để nhìn hình và chọn 1 trong 4 đáp án.
@@ -77,7 +77,7 @@
 | `trangchu` | `ManHinhTrangChu` | Chào người chơi, chọn chế độ (kèm kỷ lục), mở bảng xếp hạng và Cài đặt |
 | `caidat` | `ManHinhCaiDat` | Âm thanh, đổi tên, đổi mật khẩu, đăng xuất, luật chơi, phiên bản |
 | `trochoi` | `ManHinhChoiGame` | Màn hình chơi: thang điểm, đồng hồ, khóa/công bố đáp án, dừng cuộc chơi |
-| | `CauHoi` | Mô hình câu hỏi: mã câu hỏi, độ khó, chủ đề, đường dẫn ảnh, nội dung, đáp án đúng, 4 lựa chọn tự xáo trộn |
+| | `CauHoi` | Mô hình câu hỏi: mã câu hỏi, chủ đề, đường dẫn ảnh, nội dung, đáp án đúng, 4 lựa chọn tự xáo trộn |
 | | `NganHangCauHoi` | Ngân hàng câu hỏi chia theo chủ đề: 210 câu Leo thang (21 chủ đề) + 30 câu Đuổi hình bắt chữ có hình ảnh thực tế |
 | | `KhoCauHoi` | Tạo đề cho mỗi lượt, chọn câu ngẫu nhiên không lặp giữa các lượt |
 | | `LichSuCauHoi`, `LichSuCauHoiTrenMay` | Ghi nhớ câu đã hỏi (bản trong bộ nhớ cho kiểm thử, bản SharedPreferences cho app) |

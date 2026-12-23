@@ -10,11 +10,10 @@ import java.util.Set;
 
 public final class KhoCauHoi {
 
-    public static final int SO_CAU_MOI_MUC_DO = 5;
-    public static final int SO_CAU_LEO_THANG = SO_CAU_MOI_MUC_DO * 3;
+    public static final int SO_CAU_LEO_THANG = 15;
     public static final int SO_CAU_DUOI_HINH = 10;
 
-    private static final String NGAN_LEO_THANG = "leo_thang_";
+    private static final String NGAN_LEO_THANG = "leo_thang";
     private static final String NGAN_DUOI_HINH = "duoi_hinh";
 
     private KhoCauHoi() {
@@ -29,16 +28,7 @@ public final class KhoCauHoi {
     }
 
     private static List<CauHoi> taoDeLeoThang(LichSuCauHoi lichSu) {
-        List<CauHoi> tatCa = layKhoDoChu();
-        List<CauHoi> deThi = new ArrayList<>();
-
-        Map<String, Integer> demChuDe = new HashMap<>();
-        int[] thuTuMucDo = {CauHoi.DE, CauHoi.TRUNG_BINH, CauHoi.KHO};
-        for (int mucDo : thuTuMucDo) {
-            deThi.addAll(chonTheoNgan(locTheoDoKho(tatCa, mucDo), SO_CAU_MOI_MUC_DO,
-                    lichSu, NGAN_LEO_THANG + mucDo, demChuDe));
-        }
-        return deThi;
+        return chonTheoNgan(layKhoDoChu(), SO_CAU_LEO_THANG, lichSu, NGAN_LEO_THANG, new HashMap<>());
     }
 
     private static List<CauHoi> taoDeDuoiHinh(LichSuCauHoi lichSu) {
@@ -50,8 +40,7 @@ public final class KhoCauHoi {
     }
 
     public static List<CauHoi> layThemCauLeoThang(LichSuCauHoi lichSu) {
-        List<CauHoi> cauKho = locTheoDoKho(layKhoDoChu(), CauHoi.KHO);
-        return chonTheoNgan(cauKho, SO_CAU_MOI_MUC_DO, lichSu, NGAN_LEO_THANG + CauHoi.KHO, new HashMap<>());
+        return taoDeLeoThang(lichSu);
     }
 
     private static List<CauHoi> chonTheoNgan(List<CauHoi> kho, int soLuong,
@@ -121,16 +110,6 @@ public final class KhoCauHoi {
             demChuDe.put(cau.layChuDe(), itNhat + 1);
             de.add(cau);
         }
-    }
-
-    private static List<CauHoi> locTheoDoKho(List<CauHoi> danhSach, int doKho) {
-        List<CauHoi> ketQua = new ArrayList<>();
-        for (CauHoi cauHoi : danhSach) {
-            if (cauHoi.layDoKho() == doKho) {
-                ketQua.add(cauHoi);
-            }
-        }
-        return ketQua;
     }
 
     static List<CauHoi> layKhoDoChu() {

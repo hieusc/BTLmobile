@@ -6,28 +6,23 @@ import java.util.List;
 
 public class CauHoi {
 
-    public static final int DE = 1;
-    public static final int TRUNG_BINH = 2;
-    public static final int KHO = 3;
     public static final int SO_LUA_CHON = 4;
 
     private final String maCauHoi;
-    private final int doKho;
     private final String chuDe;
     private final String hinhAnh;
     private final String noiDung;
     private final String dapAnDung;
     private final List<String> danhSachLuaChon = new ArrayList<>();
 
-    public CauHoi(int doKho, String chuDe, String hinhAnh, String noiDung, String dapAnDung,
+    public CauHoi(String chuDe, String hinhAnh, String noiDung, String dapAnDung,
                   String dapAnSai1, String dapAnSai2, String dapAnSai3) {
-        this("", doKho, chuDe, hinhAnh, noiDung, dapAnDung, dapAnSai1, dapAnSai2, dapAnSai3);
+        this("", chuDe, hinhAnh, noiDung, dapAnDung, dapAnSai1, dapAnSai2, dapAnSai3);
     }
 
-    public CauHoi(String maCauHoi, int doKho, String chuDe, String hinhAnh, String noiDung,
+    public CauHoi(String maCauHoi, String chuDe, String hinhAnh, String noiDung,
                   String dapAnDung, String dapAnSai1, String dapAnSai2, String dapAnSai3) {
         this.maCauHoi = maCauHoi == null ? "" : maCauHoi;
-        this.doKho = doKho;
         this.chuDe = chuDe;
         this.hinhAnh = hinhAnh;
         this.noiDung = noiDung;
@@ -42,10 +37,6 @@ public class CauHoi {
 
     public String layMaCauHoi() {
         return maCauHoi;
-    }
-
-    public int layDoKho() {
-        return doKho;
     }
 
     public String layChuDe() {
