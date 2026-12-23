@@ -37,16 +37,6 @@
                 android:textSize="26sp"
                 android:textStyle="bold" />
 
-            <TextView
-                android:id="@+id/tvLoiNhan"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:gravity="center"
-
-                android:textColor="@color/mau_chu_chinh"
-                android:textSize="17sp" />
-
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -74,20 +64,6 @@
                     android:textColor="@color/mau_chu_chinh"
                     android:textSize="16sp" />
             </LinearLayout>
-
-            <TextView
-                android:id="@+id/tvDongBo"
-                android:drawablePadding="8dp"
-                android:drawableTint="@color/mau_chu_phu"
-                android:accessibilityLiveRegion="polite"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:gravity="center"
-                android:text="@string/dong_bo_dang_gui"
-                android:textColor="@color/mau_chu_phu"
-                android:textSize="14sp"
-                android:visibility="gone" />
 
             <Button
                 android:id="@+id/btnChoiLai"

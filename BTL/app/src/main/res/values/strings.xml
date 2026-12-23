@@ -79,17 +79,10 @@
     <string name="nut_tiep_tuc">Tiếp tục</string>
     <string name="nut_thoat">Thoát</string>
 
-    <string name="sai_o_cau">Sai ở câu %1$d</string>
-    <string name="het_gio_o_cau">Hết giờ ở câu %1$d</string>
     <string name="dinh_dang_diem_cuoi">%1$s điểm</string>
     <string name="dinh_dang_so_cau_dung_vo_tan">Đúng %1$d câu</string>
-    <string name="loi_nhan_dung_cuoc_choi">Đã chốt điểm</string>
     <string name="nut_choi_lai">Chơi lại</string>
     <string name="nut_ve_trang_chu">Trang chủ</string>
-    <string name="dong_bo_dang_gui">Đang lưu…</string>
-    <string name="dong_bo_ky_luc_moi">Kỷ lục mới!</string>
-    <string name="dong_bo_chua_pha_ky_luc">Đã đồng bộ</string>
-    <string name="dong_bo_that_bai">Chưa đồng bộ · %1$s</string>
 
     <string name="tieu_de_bang_xep_hang">Bảng xếp hạng</string>
     <string name="loi_firestore_quyen">Không có quyền truy cập</string>

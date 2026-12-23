@@ -36,7 +36,7 @@
 - **Chống lặp câu** qua SharedPreferences `lich_su_cau_hoi`. Từ kho trống lịch sử, Leo thang có 14 lượt và Đuổi hình có 3 lượt không lặp. Khi hết kho sẽ ưu tiên các câu cũ nhất.
 - Hiệu ứng game show: chọn đáp án → nút **cam** (khóa đáp án, hồi hộp) → công bố **xanh** (đúng) / **đỏ** (sai).
 - Tạm dừng đồng hồ khi ẩn app (`onPause`/`onResume`) hoặc khi mở hộp thoại; xác nhận trước khi thoát giữa chừng.
-- **Bảng xếp hạng trực tuyến (Cloud Firestore)**: sau mỗi lượt, kỷ lục được đẩy lên Firestore; màn hình kết quả báo "Kỷ lục mới!" khi bạn phá kỷ lục. Kỷ lục cá nhân trên Trang chủ cũng đọc trực tiếp từ Firestore.
+- **Bảng xếp hạng trực tuyến (Cloud Firestore)**: sau mỗi lượt, kỷ lục được đẩy lên Firestore. Kỷ lục cá nhân trên Trang chủ cũng đọc trực tiếp từ Firestore.
   - Mất mạng vẫn xem được dữ liệu trực tuyến đã lưu tạm trong cache của Firestore.
 - **Màn hình bảng xếp hạng** bố cục như app thật:
   - Dòng phụ dưới tiêu đề báo trạng thái: "● Trực tiếp" (chấm xanh) hoặc "● Ngoại tuyến" (chấm cam). Listener dùng `MetadataChanges.INCLUDE` để chữ chuyển từ ngoại tuyến sang trực tiếp ngay khi máy chủ xác nhận.
@@ -83,7 +83,7 @@
 | | `LichSuCauHoi`, `LichSuCauHoiTrenMay` | Ghi nhớ câu đã hỏi (bản trong bộ nhớ cho kiểm thử, bản SharedPreferences cho app) |
 | | `ThangDiem` | Điểm cơ bản bằng nhau cho mọi câu (100 điểm/câu), định dạng số `10.000` |
 | | `CheDoChoi` | Hằng số chế độ chơi và tên hiển thị |
-| `ketqua` | `ManHinhKetQua` | Lời nhắn theo cách kết thúc, điểm, số câu đúng |
+| `ketqua` | `ManHinhKetQua` | Hiển thị điểm, số câu đúng và đồng bộ kỷ lục lên Firestore |
 | `bangxephang` | `ManHinhBangXepHang` | Chip lọc chế độ, trạng thái trống/lỗi, thẻ "Bạn" ghim cuối màn hình (chỉ trực tuyến) |
 | | `BoDieuHopBangXepHang` | Adapter hai kiểu dòng: bục vinh danh Top 3 và các dòng hạng 4–5 |
 | | `BanGhiDiem` | Một dòng dữ liệu của bảng xếp hạng |

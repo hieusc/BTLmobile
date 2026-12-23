@@ -2,13 +2,11 @@ package com.example.btl.ketqua;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.view.View;
 import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.content.ContextCompat;
 
 import com.example.btl.R;
 import com.example.btl.bangxephang.ManHinhBangXepHang;
@@ -66,7 +64,6 @@ public class ManHinhKetQua extends AppCompatActivity {
 
     private void hienThiKetQua() {
         ImageView anhKetQua = findViewById(R.id.anhKetQua);
-        TextView tvLoiNhan = findViewById(R.id.tvLoiNhan);
         TextView tvCheDo = findViewById(R.id.tvCheDo);
         TextView tvDiemCuoi = findViewById(R.id.tvDiemCuoi);
         TextView tvSoCauDung = findViewById(R.id.tvSoCauDung);
@@ -79,13 +76,9 @@ public class ManHinhKetQua extends AppCompatActivity {
             case LY_DO_TRA_LOI_SAI:
             case LY_DO_HET_GIO:
                 anhKetQua.setImageResource(R.drawable.ic_co_gang);
-                int mauLoiNhan = LY_DO_HET_GIO.equals(lyDoKetThuc)
-                        ? R.string.het_gio_o_cau : R.string.sai_o_cau;
-                tvLoiNhan.setText(getString(mauLoiNhan, soCauDung + 1));
                 break;
             default:
                 anhKetQua.setImageResource(R.drawable.ic_chot_diem);
-                tvLoiNhan.setText(R.string.loi_nhan_dung_cuoc_choi);
                 break;
         }
     }
@@ -117,24 +110,8 @@ public class ManHinhKetQua extends AppCompatActivity {
         if (maNguoiDung == null) {
             return;
         }
-        TextView tvDongBo = findViewById(R.id.tvDongBo);
-        tvDongBo.setVisibility(View.VISIBLE);
-        tvDongBo.setText(R.string.dong_bo_dang_gui);
-        tvDongBo.setCompoundDrawablesRelativeWithIntrinsicBounds(R.drawable.ic_dang_gui, 0, 0, 0);
-
         BangXepHangTrucTuyen.capNhatKyLuc(this, maNguoiDung, tenNguoiChoi, cheDo, diemSo,
-                laKyLucMoi -> {
-                    tvDongBo.setCompoundDrawablesRelativeWithIntrinsicBounds(
-                            laKyLucMoi ? R.drawable.ic_ky_luc : R.drawable.ic_da_luu, 0, 0, 0);
-                    tvDongBo.setText(laKyLucMoi ? R.string.dong_bo_ky_luc_moi : R.string.dong_bo_chua_pha_ky_luc);
-                    tvDongBo.setTextColor(ContextCompat.getColor(this,
-                            laKyLucMoi ? R.color.mau_vang : R.color.mau_chu_phu));
-                },
-                loi -> {
-                    tvDongBo.setCompoundDrawablesRelativeWithIntrinsicBounds(R.drawable.ic_canh_bao, 0, 0, 0);
-                    tvDongBo.setText(getString(R.string.dong_bo_that_bai,
-                            BangXepHangTrucTuyen.moTaLoi(this, loi)));
-                    tvDongBo.setTextColor(ContextCompat.getColor(this, R.color.mau_sai));
-                });
+                laKyLucMoi -> { },
+                loi -> { });
     }
 }
