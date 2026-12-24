@@ -141,7 +141,9 @@
                                 android:text="@string/cai_dat_doi_ten" />
                         </LinearLayout>
 
-                        <ImageView style="@style/MuiTenCaiDat" />
+                        <ImageView
+                            style="@style/MuiTenCaiDat"
+                            android:importantForAccessibility="no" />
                     </LinearLayout>
 
                     <View style="@style/DuongKe" />
@@ -164,7 +166,9 @@
                                 android:text="@string/cai_dat_doi_mat_khau" />
                         </LinearLayout>
 
-                        <ImageView style="@style/MuiTenCaiDat" />
+                        <ImageView
+                            style="@style/MuiTenCaiDat"
+                            android:importantForAccessibility="no" />
                     </LinearLayout>
 
                     <View style="@style/DuongKe" />
@@ -221,7 +225,9 @@
                                 android:text="@string/cai_dat_luat_choi" />
                         </LinearLayout>
 
-                        <ImageView style="@style/MuiTenCaiDat" />
+                        <ImageView
+                            style="@style/MuiTenCaiDat"
+                            android:importantForAccessibility="no" />
                     </LinearLayout>
 
                     <View style="@style/DuongKe" />

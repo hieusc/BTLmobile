@@ -50,7 +50,6 @@
                     android:id="@+id/tvDiemCuoi"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-
                     android:textColor="@color/mau_vang"
                     android:textSize="42sp"
                     android:textStyle="bold" />
@@ -60,7 +59,6 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
-
                     android:textColor="@color/mau_chu_chinh"
                     android:textSize="16sp" />
             </LinearLayout>

@@ -87,12 +87,9 @@ public final class BangXepHangTrucTuyen {
                 .addOnFailureListener(manHinh, khiLoi::khiLoi);
     }
 
-    public static void giuTenKhiDangKy(Activity manHinh, String maNguoiDung, String ten,
-                                       KhiThanhCong khiXong, KhiTrungTen khiTrung, KhiLoi khiLoi) {
-        FirebaseFirestore csdl = FirebaseFirestore.getInstance();
-        String tenSach = catNganTen(ten);
-        String maTen = chuanHoaMaTen(tenSach);
-
+    private static void kiemTraTenTrongBangXepHang(Activity manHinh, FirebaseFirestore csdl,
+                                                   String maNguoiDung, String maTen,
+                                                   Runnable khiHopLe, KhiTrungTen khiTrung, KhiLoi khiLoi) {
         csdl.collection(BO_SUU_TAP)
                 .get()
                 .addOnSuccessListener(manHinh, ketQua -> {
@@ -105,22 +102,37 @@ public final class BangXepHangTrucTuyen {
                             }
                         }
                     }
-                    DocumentReference docTen = csdl.collection(BO_SUU_TAP_TEN).document(maTen);
-                    csdl.runTransaction(giaoDich -> {
-                                DocumentSnapshot hienCo = giaoDich.get(docTen);
-                                if (hienCo.exists() && !maNguoiDung.equals(hienCo.getString(TRUONG_MA_NGUOI_DUNG))) {
-                                    throw new TenDaTonTaiException();
-                                }
-                                Map<String, Object> duLieuTen = new HashMap<>();
-                                duLieuTen.put(TRUONG_MA_NGUOI_DUNG, maNguoiDung);
-                                duLieuTen.put(TRUONG_TEN_HIEN_THI, tenSach);
-                                giaoDich.set(docTen, duLieuTen);
-                                return null;
-                            })
-                            .addOnSuccessListener(manHinh, v -> khiXong.khiXong())
-                            .addOnFailureListener(manHinh, loi -> xuLyLoiTen(loi, khiTrung, khiLoi));
+                    khiHopLe.run();
                 })
                 .addOnFailureListener(manHinh, khiLoi::khiLoi);
+    }
+
+    private static Map<String, Object> taoDuLieuTen(String maNguoiDung, String tenHienThi) {
+        Map<String, Object> duLieuTen = new HashMap<>();
+        duLieuTen.put(TRUONG_MA_NGUOI_DUNG, maNguoiDung);
+        duLieuTen.put(TRUONG_TEN_HIEN_THI, tenHienThi);
+        return duLieuTen;
+    }
+
+    public static void giuTenKhiDangKy(Activity manHinh, String maNguoiDung, String ten,
+                                       KhiThanhCong khiXong, KhiTrungTen khiTrung, KhiLoi khiLoi) {
+        FirebaseFirestore csdl = FirebaseFirestore.getInstance();
+        String tenSach = catNganTen(ten);
+        String maTen = chuanHoaMaTen(tenSach);
+
+        kiemTraTenTrongBangXepHang(manHinh, csdl, maNguoiDung, maTen, () -> {
+            DocumentReference docTen = csdl.collection(BO_SUU_TAP_TEN).document(maTen);
+            csdl.runTransaction(giaoDich -> {
+                        DocumentSnapshot hienCo = giaoDich.get(docTen);
+                        if (hienCo.exists() && !maNguoiDung.equals(hienCo.getString(TRUONG_MA_NGUOI_DUNG))) {
+                            throw new TenDaTonTaiException();
+                        }
+                        giaoDich.set(docTen, taoDuLieuTen(maNguoiDung, tenSach));
+                        return null;
+                    })
+                    .addOnSuccessListener(manHinh, v -> khiXong.khiXong())
+                    .addOnFailureListener(manHinh, loi -> xuLyLoiTen(loi, khiTrung, khiLoi));
+        }, khiTrung, khiLoi);
     }
 
     public static void doiTenNguoiChoi(Activity manHinh, String maNguoiDung, String tenCu, String tenMoi,
@@ -130,49 +142,34 @@ public final class BangXepHangTrucTuyen {
         String maTenMoi = chuanHoaMaTen(tenSach);
         String maTenCu = chuanHoaMaTen(tenCu);
 
-        csdl.collection(BO_SUU_TAP)
-                .get()
-                .addOnSuccessListener(manHinh, ketQua -> {
-                    for (DocumentSnapshot taiLieu : ketQua.getDocuments()) {
-                        if (!maNguoiDung.equals(taiLieu.getId())) {
-                            String tenKhac = taiLieu.getString(TRUONG_TEN);
-                            if (tenKhac != null && maTenMoi.equals(chuanHoaMaTen(tenKhac))) {
-                                khiTrung.khiTrung();
-                                return;
-                            }
+        kiemTraTenTrongBangXepHang(manHinh, csdl, maNguoiDung, maTenMoi, () -> {
+            DocumentReference docTenMoi = csdl.collection(BO_SUU_TAP_TEN).document(maTenMoi);
+            DocumentReference docTenCu = csdl.collection(BO_SUU_TAP_TEN).document(maTenCu);
+            DocumentReference docBangXepHang = csdl.collection(BO_SUU_TAP).document(maNguoiDung);
+
+            csdl.runTransaction(giaoDich -> {
+                        DocumentSnapshot snapTenMoi = giaoDich.get(docTenMoi);
+                        DocumentSnapshot snapTenCu = maTenCu.equals(maTenMoi) ? null : giaoDich.get(docTenCu);
+                        DocumentSnapshot snapBangXepHang = giaoDich.get(docBangXepHang);
+
+                        if (snapTenMoi.exists()
+                                && !maNguoiDung.equals(snapTenMoi.getString(TRUONG_MA_NGUOI_DUNG))) {
+                            throw new TenDaTonTaiException();
                         }
-                    }
-                    DocumentReference docTenMoi = csdl.collection(BO_SUU_TAP_TEN).document(maTenMoi);
-                    DocumentReference docTenCu = csdl.collection(BO_SUU_TAP_TEN).document(maTenCu);
-                    DocumentReference docBangXepHang = csdl.collection(BO_SUU_TAP).document(maNguoiDung);
+                        if (snapTenCu != null && snapTenCu.exists()
+                                && maNguoiDung.equals(snapTenCu.getString(TRUONG_MA_NGUOI_DUNG))) {
+                            giaoDich.delete(docTenCu);
+                        }
+                        giaoDich.set(docTenMoi, taoDuLieuTen(maNguoiDung, tenSach));
 
-                    csdl.runTransaction(giaoDich -> {
-                                DocumentSnapshot snapTenMoi = giaoDich.get(docTenMoi);
-                                DocumentSnapshot snapTenCu = maTenCu.equals(maTenMoi) ? null : giaoDich.get(docTenCu);
-                                DocumentSnapshot snapBangXepHang = giaoDich.get(docBangXepHang);
-
-                                if (snapTenMoi.exists()
-                                        && !maNguoiDung.equals(snapTenMoi.getString(TRUONG_MA_NGUOI_DUNG))) {
-                                    throw new TenDaTonTaiException();
-                                }
-                                if (snapTenCu != null && snapTenCu.exists()
-                                        && maNguoiDung.equals(snapTenCu.getString(TRUONG_MA_NGUOI_DUNG))) {
-                                    giaoDich.delete(docTenCu);
-                                }
-                                Map<String, Object> duLieuTen = new HashMap<>();
-                                duLieuTen.put(TRUONG_MA_NGUOI_DUNG, maNguoiDung);
-                                duLieuTen.put(TRUONG_TEN_HIEN_THI, tenSach);
-                                giaoDich.set(docTenMoi, duLieuTen);
-
-                                if (snapBangXepHang.exists()) {
-                                    giaoDich.update(docBangXepHang, TRUONG_TEN, tenSach);
-                                }
-                                return null;
-                            })
-                            .addOnSuccessListener(manHinh, v -> khiXong.khiXong())
-                            .addOnFailureListener(manHinh, loi -> xuLyLoiTen(loi, khiTrung, khiLoi));
-                })
-                .addOnFailureListener(manHinh, khiLoi::khiLoi);
+                        if (snapBangXepHang.exists()) {
+                            giaoDich.update(docBangXepHang, TRUONG_TEN, tenSach);
+                        }
+                        return null;
+                    })
+                    .addOnSuccessListener(manHinh, v -> khiXong.khiXong())
+                    .addOnFailureListener(manHinh, loi -> xuLyLoiTen(loi, khiTrung, khiLoi));
+        }, khiTrung, khiLoi);
     }
 
     private static void xuLyLoiTen(Exception loi, KhiTrungTen khiTrung, KhiLoi khiLoi) {
@@ -216,10 +213,7 @@ public final class BangXepHangTrucTuyen {
 
                     giaoDich.set(taiLieu, capNhat, SetOptions.merge());
                     if (!snapTen.exists()) {
-                        Map<String, Object> duLieuTen = new HashMap<>();
-                        duLieuTen.put(TRUONG_MA_NGUOI_DUNG, maNguoiDung);
-                        duLieuTen.put(TRUONG_TEN_HIEN_THI, ten);
-                        giaoDich.set(docTen, duLieuTen);
+                        giaoDich.set(docTen, taoDuLieuTen(maNguoiDung, ten));
                     }
                     return phaKyLuc && diemSo > 0;
                 })

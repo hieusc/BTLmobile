@@ -1,6 +1,5 @@
 package com.example.btl.bangxephang;
 
-
 public class BanGhiDiem {
 
     private final String maNguoiDung;

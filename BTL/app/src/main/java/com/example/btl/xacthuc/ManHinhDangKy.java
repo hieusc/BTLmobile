@@ -176,23 +176,23 @@ public class ManHinhDangKy extends AppCompatActivity {
                                 TienIchXacThuc.moTrangChu(this);
                             });
                 },
-                () -> nguoiDung.delete().addOnCompleteListener(this, t -> {
-                    xacThuc.signOut();
-                    if (isFinishing() || isDestroyed()) {
-                        return;
-                    }
-                    datTrangThaiDangTai(false);
+                () -> huyTaiKhoanTam(nguoiDung, () -> {
                     tilTenNguoiChoi.setError(getString(R.string.loi_ten_da_ton_tai));
                     edtTenNguoiChoi.requestFocus();
                 }),
-                loi -> nguoiDung.delete().addOnCompleteListener(this, t -> {
-                    xacThuc.signOut();
-                    if (isFinishing() || isDestroyed()) {
-                        return;
-                    }
-                    datTrangThaiDangTai(false);
-                    Toast.makeText(this, BangXepHangTrucTuyen.moTaLoi(this, loi), Toast.LENGTH_LONG).show();
-                }));
+                loi -> huyTaiKhoanTam(nguoiDung, () ->
+                        Toast.makeText(this, BangXepHangTrucTuyen.moTaLoi(this, loi), Toast.LENGTH_LONG).show()));
+    }
+
+    private void huyTaiKhoanTam(FirebaseUser nguoiDung, Runnable sauKhiHuy) {
+        nguoiDung.delete().addOnCompleteListener(this, t -> {
+            xacThuc.signOut();
+            if (isFinishing() || isDestroyed()) {
+                return;
+            }
+            datTrangThaiDangTai(false);
+            sauKhiHuy.run();
+        });
     }
 
     private void datTrangThaiDangTai(boolean dangTai) {

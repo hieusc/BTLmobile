@@ -28,7 +28,7 @@
 - **Leo thang trí tuệ (chế độ vô tận)**
   - Bốc ngẫu nhiên từng đợt 15 câu từ toàn bộ kho (không chia mức độ dễ/khó), mỗi câu 30 giây. Vượt qua đợt 15 câu sẽ tự động nạp thêm đợt 15 câu ngẫu nhiên mới (không giới hạn số câu).
   - **210 câu, 21 chủ đề**. Trong mỗi lượt, ưu tiên chủ đề ít xuất hiện nhất. Khi kho còn đầy, 15 câu đầu thuộc 15 chủ đề khác nhau.
-  - **Mọi câu đều có điểm cơ bản bằng nhau**: mỗi câu đúng cộng **100 điểm + số giây còn lại** (giúp phân định thứ hạng giữa người trả lời nhanh và chậm). Sai hoặc hết giờ thì chốt điểm đang có.
+  - **Mọi câu đều có điểm cơ bản bằng nhau**: mỗi câu đúng cộng **10 điểm + số giây còn lại** (giúp phân định thứ hạng giữa người trả lời nhanh và chậm). Sai hoặc hết giờ thì chốt điểm đang có.
   - Nút **Dừng** để ra về với số điểm đang có.
 - **Đuổi hình bắt chữ (chế độ vô tận)** có **30 câu hình ảnh thực tế** lưu ngoại tuyến tại `app/src/main/assets/hinh_duoi_hinh/` (`dh_01.jpg`–`dh_30.jpg`). Chơi không giới hạn số câu (tự nạp thêm đợt 10 câu mới, quay vòng không lặp câu liền trước), mỗi câu có 20 giây để nhìn hình và chọn 1 trong 4 đáp án.
   - Điểm mỗi câu đúng = **10 + số giây còn lại** (không cộng thưởng chuỗi).
@@ -81,7 +81,7 @@
 | | `NganHangCauHoi` | Ngân hàng câu hỏi chia theo chủ đề: 210 câu Leo thang (21 chủ đề) + 30 câu Đuổi hình bắt chữ có hình ảnh thực tế |
 | | `KhoCauHoi` | Tạo đề cho mỗi lượt, chọn câu ngẫu nhiên không lặp giữa các lượt |
 | | `LichSuCauHoi`, `LichSuCauHoiTrenMay` | Ghi nhớ câu đã hỏi (bản trong bộ nhớ cho kiểm thử, bản SharedPreferences cho app) |
-| | `ThangDiem` | Điểm cơ bản bằng nhau cho mọi câu (100 điểm/câu), định dạng số `10.000` |
+| | `ThangDiem` | Điểm cơ bản bằng nhau cho mọi câu (10 điểm/câu), định dạng số `10.000` |
 | | `CheDoChoi` | Hằng số chế độ chơi và tên hiển thị |
 | `ketqua` | `ManHinhKetQua` | Hiển thị điểm, số câu đúng và đồng bộ kỷ lục lên Firestore |
 | `bangxephang` | `ManHinhBangXepHang` | Chip lọc chế độ, trạng thái trống/lỗi, thẻ "Bạn" ghim cuối màn hình (chỉ trực tuyến) |

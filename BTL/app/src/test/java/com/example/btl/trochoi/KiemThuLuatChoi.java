@@ -17,6 +17,7 @@ public class KiemThuLuatChoi {
 
     @Test
     public void moiCauDeuCoDiemBangNhau() {
+        assertEquals(10, ThangDiem.DIEM_MOI_CAU);
         for (int bac = 1; bac <= 30; bac++) {
             assertEquals("Câu " + bac + " phải có điểm bằng nhau",
                     ThangDiem.DIEM_MOI_CAU, ThangDiem.diemThuong(bac));

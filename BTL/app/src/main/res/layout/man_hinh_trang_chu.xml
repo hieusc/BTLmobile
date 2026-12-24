@@ -147,7 +147,7 @@
                             android:paddingEnd="10dp"
                             android:paddingBottom="3dp"
                             android:drawablePadding="4dp"
-                            android:drawableTint="@color/mau_vang"
+                            app:drawableTint="@color/mau_vang"
                             android:gravity="center_vertical"
                             android:text="@string/chua_co_ky_luc"
                             android:textColor="@color/mau_vang"
@@ -157,6 +157,7 @@
 
                     <ImageView
                         style="@style/MuiTenCaiDat"
+                        android:importantForAccessibility="no"
                         app:tint="@color/mau_vang" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
@@ -213,7 +214,7 @@
                             android:paddingEnd="10dp"
                             android:paddingBottom="3dp"
                             android:drawablePadding="4dp"
-                            android:drawableTint="@color/mau_tim"
+                            app:drawableTint="@color/mau_tim"
                             android:gravity="center_vertical"
                             android:text="@string/chua_co_ky_luc"
                             android:textColor="@color/mau_tim"
@@ -223,6 +224,7 @@
 
                     <ImageView
                         style="@style/MuiTenCaiDat"
+                        android:importantForAccessibility="no"
                         app:tint="@color/mau_tim" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>

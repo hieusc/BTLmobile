@@ -46,8 +46,6 @@ public class ManHinhChoiGame extends AppCompatActivity {
     private static final long TRE_KHOA_MS = 600L;
     private static final long TRE_CHUYEN_CAU_MS = 1_800L;
 
-    private static final int DIEM_CO_BAN_DUOI_HINH = 10;
-
     private static final int GIAI_DOAN_CHO_TRA_LOI = 0;
     private static final int GIAI_DOAN_DA_KHOA = 1;
     private static final int GIAI_DOAN_DA_CONG_BO = 2;
@@ -213,14 +211,10 @@ public class ManHinhChoiGame extends AppCompatActivity {
         tvChuDe.setText(cauHoi.layChuDe());
         if (laLeoThang) {
             tvCauHoi.setText(cauHoi.layNoiDung());
-            tvNhanCauHoi.setVisibility(View.VISIBLE);
-            tvNhanCauHoi.setText(getString(R.string.dinh_dang_gia_tri_cau,
-                    ThangDiem.dinhDangDiem(ThangDiem.diemThuong(chiSoHienTai + 1))));
         } else {
             HinhGoiY.ganHinh(ivHinhAnh, cauHoi.layHinhAnh());
-            tvNhanCauHoi.setVisibility(View.GONE);
         }
-        tvNhanCauHoi.setTextColor(ContextCompat.getColor(this, R.color.mau_vang));
+        tvNhanCauHoi.setVisibility(View.GONE);
 
         for (int viTri = 0; viTri < nutDapAn.length; viTri++) {
             nutDapAn[viTri].setClickable(true);
@@ -399,11 +393,7 @@ public class ManHinhChoiGame extends AppCompatActivity {
 
     private void congDiemKhiDung() {
         int giayConLai = (int) ((thoiGianConLaiMs + 999L) / 1000L);
-        if (laLeoThang) {
-            diemCauVuaRoi = ThangDiem.diemThuong(chiSoHienTai + 1) + giayConLai;
-        } else {
-            diemCauVuaRoi = DIEM_CO_BAN_DUOI_HINH + giayConLai;
-        }
+        diemCauVuaRoi = ThangDiem.diemThuong(chiSoHienTai + 1) + giayConLai;
         diemSo += diemCauVuaRoi;
     }
 

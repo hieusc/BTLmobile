@@ -61,12 +61,11 @@
     <string name="nut_luu">Lưu</string>
     <string name="nut_da_hieu">Đã hiểu</string>
     <string name="da_doi_ten">Đã đổi tên người chơi</string>
-    <string name="noi_dung_luat_choi">Leo thang · Không giới hạn số câu, mỗi câu 30 giây. Mỗi câu đúng được 100 điểm cộng số giây còn lại.\n\nĐuổi hình · Không giới hạn số câu, mỗi câu 20 giây. Mỗi câu đúng được 10 điểm cộng số giây còn lại.\n\nSai, hết giờ hoặc bấm Dừng sẽ chốt điểm hiện có.</string>
+    <string name="noi_dung_luat_choi">Leo thang · Không giới hạn số câu, mỗi câu 30 giây. Mỗi câu đúng được 10 điểm cộng số giây còn lại.\n\nĐuổi hình · Không giới hạn số câu, mỗi câu 20 giây. Mỗi câu đúng được 10 điểm cộng số giây còn lại.\n\nSai, hết giờ hoặc bấm Dừng sẽ chốt điểm hiện có.</string>
 
     <string name="dinh_dang_cau_hien_tai">Câu %1$d</string>
     <string name="dinh_dang_thoi_gian">%1$ds</string>
     <string name="dinh_dang_bac_thang">%1$d · %2$s</string>
-    <string name="dinh_dang_gia_tri_cau">+%1$s điểm + giây</string>
     <string name="dinh_dang_chinh_xac">Đúng +%1$s</string>
     <string name="nhan_tra_loi_sai">Chưa đúng</string>
     <string name="het_gio">Hết giờ</string>

@@ -28,7 +28,6 @@ final class NganHangCauHoi {
     static final String SINH_HOC = "Sinh học";
     static final String DO_LUONG = "Đo lường";
 
-
     private NganHangCauHoi() {
     }
 

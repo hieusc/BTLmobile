@@ -6,7 +6,7 @@ import java.util.Locale;
 
 public final class ThangDiem {
 
-    public static final int DIEM_MOI_CAU = 100;
+    public static final int DIEM_MOI_CAU = 10;
 
     private ThangDiem() {
     }
